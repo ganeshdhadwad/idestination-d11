@@ -1,0 +1,35 @@
+uuid: 46c9ae3c-0e83-4798-8e59-dcd9c8634e88
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_23
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+settings:
+  id: 'block_content:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /products-fullwidth
+      /products-sidebar
+      /content/product/*
+      /cart
+      /wishlist
+      /checkout
+      /checkout/*

@@ -1,0 +1,8 @@
+name: 'ESS'
+type: module
+description: 'Employee Self Service module - displays ESS content filtered by month, year, location, and department.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:taxonomy

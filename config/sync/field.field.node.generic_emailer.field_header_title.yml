@@ -1,0 +1,24 @@
+uuid: 6387098c-48e9-4d98-90bc-e5286914316e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_header_title
+    - node.type.generic_emailer
+  module:
+    - text
+id: node.generic_emailer.field_header_title
+field_name: field_header_title
+entity_type: node
+bundle: generic_emailer
+label: 'Header Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

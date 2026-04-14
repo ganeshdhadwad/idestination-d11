@@ -1,0 +1,30 @@
+uuid: 82458a25-3276-451c-bc53-1e280831ca05
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f0ee12cb-7933-42f6-8844-3f6f772e37a2'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_37
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:f0ee12cb-7933-42f6-8844-3f6f772e37a2'
+settings:
+  id: 'block_content:f0ee12cb-7933-42f6-8844-3f6f772e37a2'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /ifamily-board
+      /portfolio/*

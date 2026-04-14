@@ -1,0 +1,11 @@
+inotes.view:
+  title: 'iNotes View'
+  route_name: inotes.view
+  menu_name: main
+  weight: 30
+
+inotes.reports:
+  title: 'iNotes Reports'
+  route_name: inotes.reports
+  menu_name: main
+  weight: 31

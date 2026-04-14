@@ -1,0 +1,20 @@
+uuid: d923bbe6-001d-458e-8fc9-40e3128a8397
+langcode: und
+status: true
+dependencies:
+  module:
+    - datetime
+    - user
+id: user.field_date_of_joining
+field_name: field_date_of_joining
+entity_type: user
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

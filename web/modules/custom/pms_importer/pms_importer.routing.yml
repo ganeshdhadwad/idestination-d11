@@ -1,0 +1,15 @@
+pms_importer.score_card:
+  path: '/score_card_importer'
+  defaults:
+    _form: '\Drupal\pms_importer\Form\ScoreCardForm'
+    _title: 'Import Data from CSV File'
+  requirements:
+    _permission: 'access import pms content'
+
+pms_importer.employee_data:
+  path: '/employee_data_importer'
+  defaults:
+    _form: '\Drupal\pms_importer\Form\EmployeeDataForm'
+    _title: 'Import Employee Data from CSV File'
+  requirements:
+    _permission: 'access import pms content'

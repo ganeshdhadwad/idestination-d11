@@ -1,0 +1,137 @@
+uuid: dbf61df4-f92a-4fff-8e12-abb7e17e40f3
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_node_complete_induction_slides
+class: Drupal\node\Plugin\migrate\D7NodeTranslation
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'Node complete (Induction Slides)'
+source:
+  plugin: d7_node_complete
+  node_type: induction_slides
+process:
+  nid:
+    -
+      plugin: get
+      source: tnid
+  vid:
+    -
+      plugin: get
+      source: vid
+  langcode:
+    -
+      plugin: default_value
+      source: language
+      default_value: und
+  title:
+    -
+      plugin: get
+      source: title
+  uid:
+    -
+      plugin: get
+      source: node_uid
+  status:
+    -
+      plugin: get
+      source: status
+  created:
+    -
+      plugin: get
+      source: created
+  changed:
+    -
+      plugin: get
+      source: timestamp
+  promote:
+    -
+      plugin: get
+      source: promote
+  sticky:
+    -
+      plugin: get
+      source: sticky
+  revision_uid:
+    -
+      plugin: get
+      source: revision_uid
+  revision_log:
+    -
+      plugin: get
+      source: log
+  revision_timestamp:
+    -
+      plugin: get
+      source: timestamp
+  content_translation_source:
+    -
+      plugin: get
+      source: source_langcode
+  comment_node_induction_slides/0/status:
+    -
+      plugin: get
+      source: comment
+  body:
+    -
+      plugin: get
+      source: body
+  field_induction_image:
+    -
+      plugin: sub_process
+      source: field_induction_image
+      process:
+        target_id: fid
+        alt: alt
+        title: title
+        width: width
+        height: height
+  field_induction_file:
+    -
+      plugin: get
+      source: field_induction_file
+  field_featured_content_homepage:
+    -
+      plugin: get
+      source: field_featured_content_homepage
+  field_redirect:
+    -
+      plugin: get
+      source: field_redirect
+  field_homepage_title:
+    -
+      plugin: get
+      source: field_homepage_title
+  field_introduction_type:
+    -
+      plugin: get
+      source: field_introduction_type
+  field_introductionin_ppt:
+    -
+      plugin: sub_process
+      source: field_introductionin_ppt
+      process:
+        target_id: fid
+        display: display
+        description: description
+  field_introductionin_video:
+    -
+      plugin: get
+      source: field_introductionin_video
+destination:
+  plugin: 'entity_complete:node'
+  translations: true
+  default_bundle: induction_slides
+idMap: {  }
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - upgrade_d7_node_type
+  optional:
+    - upgrade_d7_field_instance
+    - upgrade_d7_comment_field_instance
+include: null

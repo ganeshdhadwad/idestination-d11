@@ -1,0 +1,8 @@
+uuid: 263cb8d0-b939-42bb-bb7d-46a65ac4ce5d
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_deals
+label: 'Deals comment'
+target_entity_type_id: node
+description: null

@@ -1,0 +1,27 @@
+uuid: e2b3520a-e264-46f3-b872-5b179edd9ddc
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_rewards_and_recog
+    - field.field.comment.comment_node_rewards_and_recog.comment_body
+  module:
+    - text
+id: comment.comment_node_rewards_and_recog.default
+targetEntityType: comment
+bundle: comment_node_rewards_and_recog
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

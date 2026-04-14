@@ -1,0 +1,101 @@
+uuid: e6e71873-a2ab-4ff7-bd56-2d63c32a0fdb
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_taxonomy_term_tags
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'Taxonomy terms (Tags)'
+source:
+  plugin: d7_taxonomy_term
+  bundle: tags
+process:
+  tid:
+    -
+      plugin: get
+      source: tid
+  revision_id:
+    -
+      plugin: get
+      source: tid
+  vid:
+    -
+      plugin: migration_lookup
+      migration: upgrade_d7_taxonomy_vocabulary
+      source: vid
+  name:
+    -
+      plugin: get
+      source: name
+  description/value:
+    -
+      plugin: get
+      source: description
+  description/format:
+    -
+      plugin: get
+      source: format
+  weight:
+    -
+      plugin: get
+      source: weight
+  parent_id:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: parent
+    -
+      plugin: migration_lookup
+      migration:
+        - upgrade_d7_taxonomy_term_tags
+        - upgrade_d7_taxonomy_term_portfolio_category
+        - upgrade_d7_taxonomy_term_blog_categories
+        - upgrade_d7_taxonomy_term_product_category
+        - upgrade_d7_taxonomy_term_product_brand
+        - upgrade_d7_taxonomy_term_product_characteristics
+        - upgrade_d7_taxonomy_term_forums
+        - upgrade_d7_taxonomy_term_media
+        - upgrade_d7_taxonomy_term_event_year
+        - upgrade_d7_taxonomy_term_event_type
+        - upgrade_d7_taxonomy_term_my_corner
+        - upgrade_d7_taxonomy_term_department
+        - upgrade_d7_taxonomy_term_designation
+        - upgrade_d7_taxonomy_term_merchops_project_type
+        - upgrade_d7_taxonomy_term_merchops_sub_department
+        - upgrade_d7_taxonomy_term_merchops_categorys
+        - upgrade_d7_taxonomy_term_ess_department
+        - upgrade_d7_taxonomy_term_ess_location
+        - upgrade_d7_taxonomy_term_ess_year
+        - upgrade_d7_taxonomy_term_ess_month
+        - upgrade_d7_taxonomy_term_department_group
+        - upgrade_d7_taxonomy_term_selflearning_options
+        - upgrade_d7_taxonomy_term_team_tag
+  parent:
+    -
+      plugin: default_value
+      default_value: 0
+      source: '@parent_id'
+  changed:
+    -
+      plugin: get
+      source: timestamp
+  langcode:
+    -
+      plugin: get
+      source: language
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: tags
+idMap: {  }
+migration_dependencies:
+  required:
+    - upgrade_d7_taxonomy_vocabulary
+  optional:
+    - upgrade_d7_field_instance
+    - upgrade_d7_taxonomy_vocabulary
+include: null

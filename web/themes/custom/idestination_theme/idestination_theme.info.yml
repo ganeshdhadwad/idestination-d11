@@ -1,0 +1,47 @@
+name: iDestination Theme
+type: theme
+description: 'Custom theme for iDestination, sub-theme of Bootstrap Barrio. Migrated from Drupal 7 Splash theme.'
+core_version_requirement: ^11
+base theme: bootstrap_barrio
+
+logo: logo.png
+
+libraries:
+  - idestination_theme/global-styling
+  - idestination_theme/fontawesome
+  - idestination_theme/custom-scripts
+
+libraries-override:
+  bootstrap_barrio/global-styling:
+    css:
+      component:
+        css/components/variables.css: false
+
+regions:
+  top_header: 'Top Header'
+  header: 'Header'
+  navigation: 'Navigation'
+  search: 'Search'
+  slider: 'Slider'
+  banner: 'Banner / Slider'
+  breadcrumb: 'Breadcrumb'
+  pagetitle: 'Page Title'
+  highlighted: 'Highlighted'
+  content: 'Content'
+  sidebar_first: 'Left Sidebar'
+  sidebar_second: 'Right Sidebar'
+  feature_first: 'Feature'
+  user_first: 'User First'
+  user_second: 'User Second'
+  user_third: 'User Third'
+  user_fourth: 'User Fourth'
+  client: 'Clients'
+  parallax_first: 'Parallax First'
+  parallax_second: 'Parallax Second'
+  featured: 'Featured'
+  footer_first: 'Footer First'
+  footer_second: 'Footer Second'
+  footer_third: 'Footer Third'
+  footer_fourth: 'Footer Fourth'
+  footer_menu: 'Footer Menu'
+  copyright: 'Copyright'

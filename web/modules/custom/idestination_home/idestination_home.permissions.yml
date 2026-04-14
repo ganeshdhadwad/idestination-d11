@@ -1,0 +1,31 @@
+administer idestination page:
+  title: 'Administer Thank You / Sorry / Appreciation Page'
+  description: 'Thank You / Sorry / Appreciation Page Permission'
+
+administer ikitkat page:
+  title: 'Administer iKitkat Page'
+  description: 'iKitkat Page Permission'
+
+administer todays special page:
+  title: 'Administer Todays Special Page'
+  description: 'Todays Special Page Permission'
+
+administer igallery page:
+  title: 'Administer iGallery Page'
+  description: 'Administer iGallery Permission'
+
+administer event years page:
+  title: 'Administer Event Years Page'
+  description: 'Administer Event Years Page Permission'
+
+administer message count download page:
+  title: 'Administer Message Count Download Page'
+  description: 'Administer Message Count Download Permission'
+
+administer node like page:
+  title: 'Administer Node Like Page'
+  description: 'Node Like Page Permission'
+
+administer iconference page:
+  title: 'Administer iConference Page'
+  description: 'iConference Page Permission'

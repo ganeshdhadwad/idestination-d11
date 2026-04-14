@@ -1,0 +1,107 @@
+uuid: de1d9868-005b-4ea4-8eaf-f20ee343ea23
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.dexp_portfolio.body
+    - field.field.node.dexp_portfolio.comment_node_dexp_portfolio
+    - field.field.node.dexp_portfolio.field_featured_content_homepage
+    - field.field.node.dexp_portfolio.field_homepage_title
+    - field.field.node.dexp_portfolio.field_portfolio_categories
+    - field.field.node.dexp_portfolio.field_portfolio_images
+    - field.field.node.dexp_portfolio.field_redirect
+    - node.type.dexp_portfolio
+  module:
+    - comment
+    - path
+    - text
+id: node.dexp_portfolio.default
+targetEntityType: node
+bundle: dexp_portfolio
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 1
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_dexp_portfolio:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 42
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_homepage_title:
+    type: string_textfield
+    weight: 46
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_portfolio_categories:
+    type: options_buttons
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 44
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  field_portfolio_images: true
+  promote: true
+  sticky: true

@@ -1,0 +1,6 @@
+comment_tag:
+  js:
+    js/idestination_comment_tag.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

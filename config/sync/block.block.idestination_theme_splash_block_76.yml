@@ -1,0 +1,30 @@
+uuid: 30f07b5d-b752-4732-b128-e50efbf62fda
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:3d719473-197a-4f4a-99f3-38665027d090'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_76
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:3d719473-197a-4f4a-99f3-38665027d090'
+settings:
+  id: 'block_content:3d719473-197a-4f4a-99f3-38665027d090'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /iconference
+      /iconference/*

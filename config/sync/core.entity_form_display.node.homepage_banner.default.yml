@@ -1,0 +1,93 @@
+uuid: fca46e4b-4903-4e61-b174-e97509c83bf5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.homepage_banner.body
+    - field.field.node.homepage_banner.comment_node_homepage_banner
+    - field.field.node.homepage_banner.field_homepage_banner_image
+    - field.field.node.homepage_banner.field_homepage_banner_url
+    - image.style.thumbnail
+    - node.type.homepage_banner
+  module:
+    - comment
+    - image
+    - path
+    - text
+id: node.homepage_banner.default
+targetEntityType: node
+bundle: homepage_banner
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_homepage_banner:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_homepage_banner_image:
+    type: image_image
+    weight: 41
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_homepage_banner_url:
+    type: string_textfield
+    weight: 42
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

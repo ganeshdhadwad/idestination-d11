@@ -1,0 +1,26 @@
+uuid: 2d2f5e30-b9ce-4886-9f97-f241c57e8dd3
+langcode: und
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - user
+id: user.field_profile_picture
+field_name: field_profile_picture
+entity_type: user
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: true
+  uri_scheme: public
+  default_image:
+    uuid: ''
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+uuid: 5b3359bf-45b0-48f0-a2f0-18abbd17cc15
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_merchops_file
+field_name: field_merchops_file
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

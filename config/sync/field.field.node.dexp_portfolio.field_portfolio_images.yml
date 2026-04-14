@@ -1,0 +1,33 @@
+uuid: 2eb352d8-049c-49f2-ab1e-1f79cd669b31
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_portfolio_images
+    - node.type.dexp_portfolio
+  module:
+    - image
+id: node.dexp_portfolio.field_portfolio_images
+field_name: field_portfolio_images
+entity_type: node
+bundle: dexp_portfolio
+label: Images
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: 'png gif jpg jpeg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: 600x400
+  alt_field: false
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image: 0
+field_type: image

@@ -1,0 +1,14 @@
+uuid: 6dd9727c-ce5a-4d41-893a-c61f16a8189b
+langcode: en
+status: true
+dependencies: {  }
+name: homepage_banner_style
+label: 'Homepage Banner Style'
+effects:
+  25f28340-c7d2-440c-a72b-3e1263d4e55b:
+    uuid: 25f28340-c7d2-440c-a72b-3e1263d4e55b
+    id: image_resize
+    weight: 1
+    data:
+      width: 1190
+      height: 283

@@ -1,0 +1,26 @@
+uuid: d83132c1-6f22-4962-9fca-042b5fc98989
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_brand
+    - node.type.product_display
+    - taxonomy.vocabulary.product_brand
+id: node.product_display.field_brand
+field_name: field_brand
+entity_type: node
+bundle: product_display
+label: Brand
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_brand: product_brand
+    sort:
+      field: _none
+field_type: entity_reference

@@ -1,0 +1,55 @@
+uuid: 9495e07f-d00a-4fe8-b706-be6e92b82ed0
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_iwelcome.default
+    - field.field.node.iwelcome.body
+    - field.field.node.iwelcome.comment_node_iwelcome
+    - field.field.node.iwelcome.field_iwelcome_presentation
+    - field.field.node.iwelcome.field_welcome_presentation_thumb
+    - node.type.iwelcome
+  module:
+    - comment
+    - image
+    - text
+    - user
+id: node.iwelcome.default
+targetEntityType: node
+bundle: iwelcome
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_iwelcome:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_welcome_presentation_thumb:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_iwelcome_presentation: true

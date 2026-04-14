@@ -1,0 +1,21 @@
+uuid: 8d145218-e7c7-4f88-b85c-c5a76d5afe08
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.inotes
+  module:
+    - options
+id: node.inotes.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: inotes
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

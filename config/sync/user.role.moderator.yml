@@ -1,0 +1,9 @@
+uuid: 990a0400-5a03-4965-be0d-0be7f116bdf3
+langcode: en
+status: true
+dependencies: {  }
+id: moderator
+label: Moderator
+weight: 4
+is_admin: false
+permissions: {  }

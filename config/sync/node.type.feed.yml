@@ -1,0 +1,11 @@
+uuid: 34f2cbc2-e3e8-4776-9b5b-7664a1ef1ecd
+langcode: en
+status: true
+dependencies: {  }
+name: Feed
+type: feed
+description: 'Subscribe to RSS or Atom feeds. Creates nodes of the content type "Feed item" from feed content.'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

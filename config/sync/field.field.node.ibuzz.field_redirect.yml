@@ -1,0 +1,19 @@
+uuid: 82ee4e34-fd8d-4ce4-91f3-67c37f507843
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.ibuzz
+id: node.ibuzz.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: ibuzz
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

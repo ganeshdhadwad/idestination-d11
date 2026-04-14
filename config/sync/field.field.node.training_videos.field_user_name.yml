@@ -1,0 +1,19 @@
+uuid: c2f78a86-37b6-4adf-a429-12fc27a1f783
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_user_name
+    - node.type.training_videos
+id: node.training_videos.field_user_name
+field_name: field_user_name
+entity_type: node
+bundle: training_videos
+label: User
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

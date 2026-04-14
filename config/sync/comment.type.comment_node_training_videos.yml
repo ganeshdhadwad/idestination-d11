@@ -1,0 +1,8 @@
+uuid: 43bc7b7f-9e81-4c23-89da-a26b5d96596b
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_training_videos
+label: 'Training Videos comment'
+target_entity_type_id: node
+description: null

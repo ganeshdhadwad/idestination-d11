@@ -1,0 +1,44 @@
+uuid: 5505acaa-6b3a-4dd0-b6ad-a52f7c3b5ef6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.induction_slides.body
+    - field.field.node.induction_slides.comment_node_induction_slides
+    - field.field.node.induction_slides.field_featured_content_homepage
+    - field.field.node.induction_slides.field_homepage_title
+    - field.field.node.induction_slides.field_induction_image
+    - field.field.node.induction_slides.field_introduction_type
+    - field.field.node.induction_slides.field_introductionin_ppt
+    - field.field.node.induction_slides.field_redirect
+    - node.type.induction_slides
+  module:
+    - text
+    - user
+id: node.induction_slides.teaser
+targetEntityType: node
+bundle: induction_slides
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_induction_slides: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_induction_image: true
+  field_introduction_type: true
+  field_introductionin_ppt: true
+  field_redirect: true

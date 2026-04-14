@@ -1,0 +1,19 @@
+uuid: 9606ceb5-0fb5-47c0-8a1a-162b4409cba9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.events
+id: node.events.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: events
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

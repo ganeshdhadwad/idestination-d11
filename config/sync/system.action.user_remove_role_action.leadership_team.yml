@@ -1,0 +1,14 @@
+uuid: 79ed7055-5379-4006-9936-351232356ced
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.leadership_team
+  module:
+    - user
+id: user_remove_role_action.leadership_team
+label: 'Remove the Leadership team role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: leadership_team

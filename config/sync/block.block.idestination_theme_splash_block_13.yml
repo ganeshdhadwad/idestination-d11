@@ -1,0 +1,28 @@
+uuid: 22530b44-cb33-47bb-9f75-ef00048ff594
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:d06f8343-9137-4aa5-8045-68e7bfd97760'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_13
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:d06f8343-9137-4aa5-8045-68e7bfd97760'
+settings:
+  id: 'block_content:d06f8343-9137-4aa5-8045-68e7bfd97760'
+  label: 'Pricing Table 4 columns'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/33

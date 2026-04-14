@@ -1,0 +1,38 @@
+name: Splash
+type: theme
+description: 'Splash - Responsive Multi-Purpose Drupal Theme'
+core_version_requirement: ^10 || ^11
+base theme: false
+
+regions:
+  slider: Slider
+  logo: Logo
+  navigation: Navigation
+  search: Search
+  breadcrumb: Breadcrumb
+  pagetitle: 'Page Title'
+  banner: 'Static Banner'
+  top_left: 'Top Left'
+  top_right: 'Top Right'
+  message: Message
+  content: Content
+  right_sidebar: 'Right sidebar'
+  left_sidebar: 'Left sidebar'
+  feature_first: Feature
+  user_00: 'User 0'
+  user_01: 'User 01'
+  user_02: 'User 02'
+  user_03: 'User 03'
+  user_04: 'User 04'
+  client: Clients
+  parallax_01: 'Parallax 01'
+  parallax_02: 'Parallax 02'
+  bottom_first: 'Bottom First'
+  bottom_second: 'Bottom Second'
+  bottom_third: 'Bottom Third'
+  bottom_fourth: 'Bottom Fourth'
+  copyright: Copyright
+  footer_menu: 'Footer Menu'
+
+libraries:
+  - splash/global-styling

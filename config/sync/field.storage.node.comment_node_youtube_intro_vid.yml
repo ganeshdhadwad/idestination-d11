@@ -1,0 +1,20 @@
+uuid: 69c25b17-459f-4381-98db-b9d7b5d3ef47
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_youtube_intro_vid
+field_name: comment_node_youtube_intro_vid
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_youtube_intro_vid
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

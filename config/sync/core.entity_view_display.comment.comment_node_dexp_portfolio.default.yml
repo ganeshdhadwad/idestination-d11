@@ -1,0 +1,27 @@
+uuid: 64c2919a-53a8-420a-a563-e3101ffd60f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_dexp_portfolio
+    - field.field.comment.comment_node_dexp_portfolio.comment_body
+  module:
+    - text
+id: comment.comment_node_dexp_portfolio.default
+targetEntityType: comment
+bundle: comment_node_dexp_portfolio
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

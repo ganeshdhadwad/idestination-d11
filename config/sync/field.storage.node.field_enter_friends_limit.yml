@@ -1,0 +1,20 @@
+uuid: 3aaa8bf3-bab3-48d8-999e-e769c737e38a
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_enter_friends_limit
+field_name: field_enter_friends_limit
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

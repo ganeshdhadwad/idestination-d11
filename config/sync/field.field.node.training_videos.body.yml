@@ -1,0 +1,24 @@
+uuid: a2323728-6e6b-4156-b6ea-8bfb1ad50565
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.training_videos
+  module:
+    - text
+id: node.training_videos.body
+field_name: body
+entity_type: node
+bundle: training_videos
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

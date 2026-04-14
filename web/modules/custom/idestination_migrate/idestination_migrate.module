@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * iDestination Migration module.
+ *
+ * Provides custom migration plugins and configuration for migrating
+ * D7 iDestination data to D11.
+ *
+ * Usage:
+ *   1. Import D7 database into the 'database_d7' Lando service
+ *   2. Run: drush migrate:upgrade --legacy-db-key=migrate --configure-only
+ *   3. Run: drush migrate:status (to see all available migrations)
+ *   4. Run: drush migrate:import --group=migrate_drupal_7 (standard D7 content)
+ *   5. Run: drush migrate:import --group=idestination_custom (custom tables)
+ */

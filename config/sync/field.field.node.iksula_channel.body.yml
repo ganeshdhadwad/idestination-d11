@@ -1,0 +1,24 @@
+uuid: 007de27d-5ebd-4a47-b4fc-c6110495ba24
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.iksula_channel
+  module:
+    - text
+id: node.iksula_channel.body
+field_name: body
+entity_type: node
+bundle: iksula_channel
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

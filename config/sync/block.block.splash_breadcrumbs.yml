@@ -1,0 +1,22 @@
+uuid: 181c98ca-c0b0-40d0-b1d3-4b6521be13cb
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - splash
+_core:
+  default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
+id: splash_breadcrumbs
+theme: splash
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

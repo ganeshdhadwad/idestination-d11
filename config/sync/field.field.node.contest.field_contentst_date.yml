@@ -1,0 +1,21 @@
+uuid: 8bf4df2a-c0a3-4fd7-bb0a-f8ec9e5d5dd0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_contentst_date
+    - node.type.contest
+  module:
+    - datetime
+id: node.contest.field_contentst_date
+field_name: field_contentst_date
+entity_type: node
+bundle: contest
+label: 'Bill Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

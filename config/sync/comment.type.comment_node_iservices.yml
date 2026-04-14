@@ -1,0 +1,8 @@
+uuid: 52a694e8-36e1-4036-b3f4-d6bd139a5e05
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_iservices
+label: 'iServices comment'
+target_entity_type_id: node
+description: null

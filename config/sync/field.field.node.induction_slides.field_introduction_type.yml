@@ -1,0 +1,23 @@
+uuid: 095b0b9d-a1e0-4f57-abd9-e10c29fcc572
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_introduction_type
+    - node.type.induction_slides
+  module:
+    - options
+id: node.induction_slides.field_introduction_type
+field_name: field_introduction_type
+entity_type: node
+bundle: induction_slides
+label: 'Introduction Type'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: 'ppt '
+default_value_callback: ''
+settings: {  }
+field_type: list_string

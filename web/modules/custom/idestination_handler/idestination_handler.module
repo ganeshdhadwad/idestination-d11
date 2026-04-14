@@ -1,0 +1,178 @@
+<?php
+
+/**
+ * @file
+ * iDestination Handler module - custom Views handlers, event gallery, org hierarchy.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_theme().
+ *
+ * D7: idestination_handler_theme()
+ */
+function idestination_handler_theme($existing, $type, $theme, $path) {
+  return [
+    'organisation_hierarchy' => [
+      'variables' => [
+        'users' => NULL,
+        'datascource' => NULL,
+        'image_path_array' => NULL,
+        'top_user' => NULL,
+        'inotes_view_button' => '',
+        'back_btn' => '',
+        'zoom_img' => '',
+      ],
+      'template' => 'organisation-hierarchy',
+      'path' => $path . '/templates',
+    ],
+    'list_all_events' => [
+      'variables' => ['listing' => NULL],
+      'template' => 'list-all-events',
+      'path' => $path . '/templates',
+    ],
+    'list_filters' => [
+      'variables' => ['list_filters' => NULL],
+      'template' => 'list-filters',
+      'path' => $path . '/templates',
+    ],
+    'list_locations' => [
+      'variables' => ['latest_year' => NULL],
+      'template' => 'list-locations',
+      'path' => $path . '/templates',
+    ],
+    'list_all_event_years' => [
+      'variables' => ['listing_years' => NULL, 'years_node' => NULL],
+      'template' => 'list-all-event-years',
+      'path' => $path . '/templates',
+    ],
+    'list_all_event_years_trial' => [
+      'variables' => ['listing_years' => NULL, 'years_node' => NULL],
+      'template' => 'list-all-event-years-trial',
+      'path' => $path . '/templates',
+    ],
+    'list_all_event_years_listing' => [
+      'variables' => ['listing_years' => NULL, 'data' => NULL],
+      'template' => 'list-all-event-years-listing',
+      'path' => $path . '/templates',
+    ],
+    'list_all_event_years_sections' => [
+      'variables' => ['listing_sections_listing' => NULL, 'node_data_listing' => NULL],
+      'template' => 'list-all-event-years-sections',
+      'path' => $path . '/templates',
+    ],
+    'list_all_event_years_sections_listing' => [
+      'variables' => ['listing_sections' => NULL, 'node_data' => NULL],
+      'template' => 'list-all-event-years-sections-listing',
+      'path' => $path . '/templates',
+    ],
+    'idestination_header_block' => [
+      'variables' => [
+        'user_name' => '',
+        'profile_pic_url' => '',
+        'edit_url' => '',
+        'logout_url' => '',
+        'uid' => 0,
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * D7: idestination_handler_form_alter()
+ */
+function idestination_handler_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $current_user = \Drupal::currentUser();
+
+  if ($form_id === 'user_form') {
+    if (isset($form['user_picture'])) {
+      $form['user_picture']['#title'] = t('Profile Picture');
+    }
+
+    if (in_array('administrator', $current_user->getRoles())) {
+      $route_match = \Drupal::routeMatch();
+      $user = $route_match->getParameter('user');
+      $uid = is_object($user) ? $user->id() : 0;
+
+      if ($uid) {
+        $form['image_download'] = [
+          '#type' => 'button',
+          '#value' => t('Download Image'),
+          '#weight' => 8,
+          '#attributes' => [
+            'onclick' => 'download_image_profile(' . $uid . ');return false;',
+          ],
+        ];
+      }
+    }
+  }
+
+  $form['#attached']['library'][] = 'idestination_handler/custom';
+  return $form;
+}
+
+/**
+ * Implements hook_views_data().
+ *
+ * D7: idestination_handler_views_data()
+ * Provides custom Views field handlers.
+ */
+function idestination_handler_views_data() {
+  $data['idestination_handler']['table']['group'] = t('Operations');
+  $data['idestination_handler']['table']['join'] = [
+    '#global' => [],
+  ];
+
+  $data['idestination_handler']['operations'] = [
+    'title' => t('Operations'),
+    'help' => t('Custom operations field handler.'),
+    'field' => [
+      'id' => 'idestination_handler_operations',
+    ],
+  ];
+
+  return $data;
+}
+
+/**
+ * Helper: Get term name by TID.
+ */
+function idestination_handler_get_term_name($tid) {
+  if (empty($tid)) {
+    return '';
+  }
+  $term = \Drupal\taxonomy\Entity\Term::load($tid);
+  return $term ? $term->getName() : '';
+}
+
+/**
+ * Helper: Get employees under a user (reporting hierarchy).
+ */
+function idestination_handler_get_employees_under_user($uid) {
+  $database = \Drupal::database();
+  $query = $database->select('user__field_reporting', 'fr');
+  $query->join('users_field_data', 'u', 'u.uid = fr.entity_id');
+  $query->fields('fr', ['entity_id']);
+  $query->condition('fr.field_reporting_target_id', $uid);
+  $query->condition('u.status', 1);
+  return $query->execute()->fetchCol();
+}
+
+/**
+ * Helper: Flatten nested employee arrays.
+ */
+function idestination_handler_flatten(array $data): array {
+  $result = [];
+  foreach ($data as $item) {
+    if (is_array($item)) {
+      $result = array_merge($result, idestination_handler_flatten($item));
+    }
+    else {
+      $result[] = $item;
+    }
+  }
+  return $result;
+}

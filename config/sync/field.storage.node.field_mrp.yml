@@ -1,0 +1,20 @@
+uuid: 8e5886a5-2db4-40d6-9339-fd5b7d3cdfb1
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_mrp
+field_name: field_mrp
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

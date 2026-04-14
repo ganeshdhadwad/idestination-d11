@@ -1,0 +1,8 @@
+uuid: 37bf98ec-175b-4f73-a544-4d49d9f98be8
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_upload_your_pictu
+label: 'Upload Your Picture comment'
+target_entity_type_id: node
+description: null

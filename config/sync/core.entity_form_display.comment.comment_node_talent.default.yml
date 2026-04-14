@@ -1,0 +1,29 @@
+uuid: f96a042d-30f3-4182-9742-5a99d17a22c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_talent
+    - field.field.comment.comment_node_talent.comment_body
+  module:
+    - text
+id: comment.comment_node_talent.default
+targetEntityType: comment
+bundle: comment_node_talent
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  subject: true

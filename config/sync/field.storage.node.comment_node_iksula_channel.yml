@@ -1,0 +1,20 @@
+uuid: a4e7112b-d2c8-4af8-9651-13e2aa1d1f92
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_iksula_channel
+field_name: comment_node_iksula_channel
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_iksula_channel
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

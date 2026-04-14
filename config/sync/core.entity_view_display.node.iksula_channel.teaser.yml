@@ -1,0 +1,38 @@
+uuid: 0144eb99-109a-4b2e-a931-e6d869f5b1fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.iksula_channel.body
+    - field.field.node.iksula_channel.comment_node_iksula_channel
+    - field.field.node.iksula_channel.field_featured_content_homepage
+    - field.field.node.iksula_channel.field_homepage_title
+    - field.field.node.iksula_channel.field_redirect
+    - node.type.iksula_channel
+  module:
+    - text
+    - user
+id: node.iksula_channel.teaser
+targetEntityType: node
+bundle: iksula_channel
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_iksula_channel: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

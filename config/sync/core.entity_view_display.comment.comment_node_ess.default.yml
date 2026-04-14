@@ -1,0 +1,27 @@
+uuid: 88c6e2e1-1d57-4918-a762-d52b7a41c169
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_ess
+    - field.field.comment.comment_node_ess.comment_body
+  module:
+    - text
+id: comment.comment_node_ess.default
+targetEntityType: comment
+bundle: comment_node_ess
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

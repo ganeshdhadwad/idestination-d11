@@ -1,0 +1,30 @@
+uuid: 4c472f43-b176-4775-9082-cb5b4c7fcb22
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+  module:
+    - block_content
+    - system
+  theme:
+    - drupalexp
+id: drupalexp_block_5
+theme: drupalexp
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+settings:
+  id: 'block_content:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+  label: 'TEXT WIDGET'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /blog-medium
+      /blog/*

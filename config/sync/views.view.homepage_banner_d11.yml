@@ -1,0 +1,137 @@
+uuid: 7bdca252-b5fd-48a8-b532-9af5cb6fc309
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_banner_image
+    - field.storage.node.field_homepage_banner_url
+    - node.type.homepage_banner
+    - user.role.authenticated
+  module:
+    - image
+    - node
+    - user
+id: homepage_banner_d11
+label: 'Homepage Banner'
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      fields:
+        field_homepage_banner_url:
+          id: field_homepage_banner_url
+          table: node__field_homepage_banner_url
+          field: field_homepage_banner_url
+          plugin_id: field
+          label: ''
+          exclude: true
+          element_label_colon: false
+          type: string
+          settings: {  }
+        field_homepage_banner_image:
+          id: field_homepage_banner_image
+          table: node__field_homepage_banner_image
+          field: field_homepage_banner_image
+          plugin_id: field
+          label: ''
+          exclude: true
+          element_label_colon: false
+          type: image
+          settings:
+            image_link: ''
+            image_style: ''
+        nothing:
+          id: nothing
+          table: views
+          field: nothing
+          plugin_id: custom
+          label: ''
+          alter:
+            alter_text: true
+            text: '<a href="/{{ field_homepage_banner_url }}">{{ field_homepage_banner_image }}</a>'
+          element_label_colon: false
+      pager:
+        type: none
+      access:
+        type: role
+        options:
+          role:
+            authenticated: authenticated
+      cache:
+        type: tag
+      sorts:
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          plugin_id: standard
+          order: ASC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          plugin_id: bundle
+          value:
+            homepage_banner: homepage_banner
+          group: 1
+        field_homepage_banner_image_target_id:
+          id: field_homepage_banner_image_target_id
+          table: node__field_homepage_banner_image
+          field: field_homepage_banner_image_target_id
+          plugin_id: numeric
+          operator: '!='
+          value:
+            value: ''
+          group: 1
+          not: true
+      style:
+        type: default
+      row:
+        type: fields
+        options:
+          default_field_elements: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.roles
+      tags:
+        - 'config:field.storage.node.field_homepage_banner_image'
+        - 'config:field.storage.node.field_homepage_banner_url'
+  block_1:
+    id: block_1
+    display_title: 'Banner Block'
+    display_plugin: block
+    position: 1
+    display_options:
+      display_extenders: {  }
+      block_description: 'Homepage Banner Slider'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.roles
+      tags:
+        - 'config:field.storage.node.field_homepage_banner_image'
+        - 'config:field.storage.node.field_homepage_banner_url'

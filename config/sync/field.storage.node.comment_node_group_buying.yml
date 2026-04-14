@@ -1,0 +1,20 @@
+uuid: dbcfd246-f4f9-4a75-b1ef-7e92c8c2487c
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_group_buying
+field_name: comment_node_group_buying
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_group_buying
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

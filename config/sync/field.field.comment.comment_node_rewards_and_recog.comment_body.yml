@@ -1,0 +1,22 @@
+uuid: 88ae3922-34e6-4902-873e-caf51ed612e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_rewards_and_recog
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_rewards_and_recog.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_rewards_and_recog
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

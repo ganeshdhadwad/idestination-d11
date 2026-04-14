@@ -1,0 +1,31 @@
+id: idestination_social_events_rsvp
+label: 'Migrate Social Events RSVP data from D7'
+migration_group: idestination_custom
+migration_tags:
+  - 'iDestination'
+  - 'Social Events'
+source:
+  plugin: social_events_rsvp
+  key: migrate
+process:
+  id: id
+  nid:
+    plugin: migration_lookup
+    migration: upgrade_d7_node_social_events
+    source: nid
+  uid:
+    plugin: migration_lookup
+    migration: upgrade_d7_user
+    source: uid
+  rsvp_status: rsvp_status
+  created: created
+destination:
+  plugin: 'table'
+  table_name: 'social_events_rsvp'
+  id_fields:
+    id:
+      type: integer
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - upgrade_d7_node_social_events

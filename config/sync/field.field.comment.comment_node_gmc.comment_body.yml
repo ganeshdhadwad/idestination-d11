@@ -1,0 +1,22 @@
+uuid: 536b9f03-d366-463f-a333-c5fb111722d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_gmc
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_gmc.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_gmc
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

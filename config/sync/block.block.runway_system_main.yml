@@ -1,0 +1,20 @@
+uuid: 717894f1-d168-4ffd-ae37-488499d4fb67
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - runway
+id: runway_system_main
+theme: runway
+region: ''
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

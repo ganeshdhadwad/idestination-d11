@@ -1,0 +1,30 @@
+uuid: 7d1da799-28e0-4b2a-b4c4-9a9b0174f0a1
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:0f83ecc3-60a6-4637-8285-a363d107eec4'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_67
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:0f83ecc3-60a6-4637-8285-a363d107eec4'
+settings:
+  id: 'block_content:0f83ecc3-60a6-4637-8285-a363d107eec4'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /ikitkat
+      /ikitkat/*

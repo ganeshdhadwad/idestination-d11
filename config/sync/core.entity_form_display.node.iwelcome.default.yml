@@ -1,0 +1,93 @@
+uuid: 9e04f240-61ca-4ce3-91d1-9f0e99a9ec61
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.iwelcome.body
+    - field.field.node.iwelcome.comment_node_iwelcome
+    - field.field.node.iwelcome.field_iwelcome_presentation
+    - field.field.node.iwelcome.field_welcome_presentation_thumb
+    - image.style.thumbnail
+    - node.type.iwelcome
+  module:
+    - comment
+    - file
+    - image
+    - path
+    - text
+id: node.iwelcome.default
+targetEntityType: node
+bundle: iwelcome
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 3
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_iwelcome:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_iwelcome_presentation:
+    type: file_generic
+    weight: 6
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  field_welcome_presentation_thumb:
+    type: image_image
+    weight: 7
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

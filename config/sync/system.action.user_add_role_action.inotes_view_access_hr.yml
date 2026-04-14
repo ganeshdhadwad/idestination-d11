@@ -1,0 +1,14 @@
+uuid: 53bab700-fca1-48ff-84ec-9993404bdbfd
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.inotes_view_access_hr
+  module:
+    - user
+id: user_add_role_action.inotes_view_access_hr
+label: 'Add the iNotes View Access HR role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: inotes_view_access_hr

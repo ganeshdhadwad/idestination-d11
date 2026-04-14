@@ -1,0 +1,31 @@
+uuid: d3c03636-3d45-49a9-954c-b800d5943493
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:8239c0e4-f28a-4f2c-b080-f0b8d4c008f5'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_78
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:8239c0e4-f28a-4f2c-b080-f0b8d4c008f5'
+settings:
+  id: 'block_content:8239c0e4-f28a-4f2c-b080-f0b8d4c008f5'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /inotes_view
+      /inotes_view/*
+      /feedback_form/*

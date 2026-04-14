@@ -1,0 +1,44 @@
+uuid: df4f7737-7c43-430e-93f3-ff3088296406
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.ess.body
+    - field.field.node.ess.comment_node_ess
+    - field.field.node.ess.field_ess_image
+    - field.field.node.ess.field_ess_thumnail_image
+    - field.field.node.ess.field_essdepartment
+    - field.field.node.ess.field_esslocation
+    - field.field.node.ess.field_essmonth
+    - field.field.node.ess.field_essyear
+    - node.type.ess
+  module:
+    - text
+    - user
+id: node.ess.teaser
+targetEntityType: node
+bundle: ess
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_ess: true
+  field_ess_image: true
+  field_ess_thumnail_image: true
+  field_essdepartment: true
+  field_esslocation: true
+  field_essmonth: true
+  field_essyear: true

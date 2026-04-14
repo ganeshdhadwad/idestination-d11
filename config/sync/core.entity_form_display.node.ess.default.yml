@@ -1,0 +1,105 @@
+uuid: e7e59103-1995-40a1-b203-3f38ff23eb32
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.ess.body
+    - field.field.node.ess.comment_node_ess
+    - field.field.node.ess.field_ess_image
+    - field.field.node.ess.field_ess_thumnail_image
+    - field.field.node.ess.field_essdepartment
+    - field.field.node.ess.field_esslocation
+    - field.field.node.ess.field_essmonth
+    - field.field.node.ess.field_essyear
+    - node.type.ess
+  module:
+    - comment
+    - path
+    - text
+id: node.ess.default
+targetEntityType: node
+bundle: ess
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_ess:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_essdepartment:
+    type: options_select
+    weight: 42
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_esslocation:
+    type: options_select
+    weight: 45
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_essmonth:
+    type: options_select
+    weight: 43
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_essyear:
+    type: options_select
+    weight: 44
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  field_ess_image: true
+  field_ess_thumnail_image: true
+  promote: true
+  sticky: true

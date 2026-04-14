@@ -1,0 +1,98 @@
+uuid: 4bc9a0f0-073c-4165-a848-474d54d35125
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.iksula_channel.body
+    - field.field.node.iksula_channel.comment_node_iksula_channel
+    - field.field.node.iksula_channel.field_featured_content_homepage
+    - field.field.node.iksula_channel.field_homepage_title
+    - field.field.node.iksula_channel.field_redirect
+    - node.type.iksula_channel
+  module:
+    - comment
+    - path
+    - text
+id: node.iksula_channel.default
+targetEntityType: node
+bundle: iksula_channel
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_iksula_channel:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 43
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_homepage_title:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 45
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

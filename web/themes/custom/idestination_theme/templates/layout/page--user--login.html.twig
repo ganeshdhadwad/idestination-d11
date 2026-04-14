@@ -1,0 +1,44 @@
+{#
+/**
+ * @file
+ * Custom login page template matching D7 Splash theme login design.
+ *
+ * Full-width banner with company photo, logo and tagline.
+ * Clean minimal login form below.
+ * No header navigation.
+ */
+#}
+
+<div class="login-page">
+  {# Hero Banner #}
+  <div class="login-banner">
+    <img src="{{ base_path ~ directory ~ '/images/login-banner.jpg' }}" alt="{{ 'iDestination'|t }}" class="login-banner__image" />
+  </div>
+
+  {# Login Form #}
+  <div class="login-form-wrapper">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-lg-5 col-md-7 col-sm-10">
+          {# Tabs: Log in / Request new password #}
+          <div class="login-tabs">
+            <a href="{{ path('user.login') }}" class="login-tabs__tab login-tabs__tab--active">{{ 'Log in'|t }}</a>
+            <a href="{{ path('user.pass') }}" class="login-tabs__tab">{{ 'Request new password'|t }}</a>
+          </div>
+
+          {# Login form content #}
+          <div class="login-form-content">
+            {{ page.content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {# Footer #}
+  <footer class="login-footer">
+    <div class="container text-center">
+      &copy; All rights reserved by <a href="https://www.iksula.com" target="_blank">iksula</a>
+    </div>
+  </footer>
+</div>

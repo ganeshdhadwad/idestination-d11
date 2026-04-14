@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * iDestination Report module for D11.
+ */
+
+/**
+ * Insert an email count entry (called from other modules when emails are sent).
+ */
+function idestination_report_insert_email_entry() {
+  \Drupal::database()->insert('email_count')
+    ->fields(['created_at' => \Drupal::time()->getRequestTime()])
+    ->execute();
+}

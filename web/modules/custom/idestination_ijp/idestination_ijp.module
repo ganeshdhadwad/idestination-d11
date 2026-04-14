@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * @file
+ * iDestination IJP (Internal Job Posting) module for D11.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Session\AccountInterface;
+
+/**
+ * Implements hook_node_access().
+ */
+function idestination_ijp_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  if ($node->getType() === 'recruitment_form' && $op === 'update') {
+    if ($node->hasField('field_job_status')) {
+      $status_tid = $node->get('field_job_status')->target_id;
+      if ($status_tid) {
+        $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($status_tid);
+        if ($term && $term->getName() === 'Close') {
+          return AccessResult::forbidden()->addCacheableDependency($node);
+        }
+      }
+    }
+  }
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function idestination_ijp_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id === 'node_recruitment_form_form' || $form_id === 'node_recruitment_form_edit_form') {
+    // Hide job status field from the form.
+    if (isset($form['field_job_status'])) {
+      $form['field_job_status']['#access'] = FALSE;
+    }
+    // Hide delete button.
+    if (isset($form['actions']['delete'])) {
+      $form['actions']['delete']['#access'] = FALSE;
+    }
+  }
+}

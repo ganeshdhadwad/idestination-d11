@@ -1,0 +1,30 @@
+uuid: 2d494a69-e2f5-4680-87ca-4dc012ea4f1d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:b22d78aa-7b77-48bd-ad51-36cdd3e0de7f'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_80
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:b22d78aa-7b77-48bd-ad51-36cdd3e0de7f'
+settings:
+  id: 'block_content:b22d78aa-7b77-48bd-ad51-36cdd3e0de7f'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /rewards-and-recognition
+      /rewards-and-recognition/*

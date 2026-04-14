@@ -1,0 +1,28 @@
+uuid: 1e23b492-0ba6-4200-bf1e-5219610a5989
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:cc23cd82-e8e6-44a4-9ccc-0bf955e15828'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_12
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:cc23cd82-e8e6-44a4-9ccc-0bf955e15828'
+settings:
+  id: 'block_content:cc23cd82-e8e6-44a4-9ccc-0bf955e15828'
+  label: 'What We Offer'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/33

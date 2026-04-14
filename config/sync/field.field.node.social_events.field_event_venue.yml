@@ -1,0 +1,19 @@
+uuid: e75550f7-d4d4-4489-929c-0963f92dd448
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_venue
+    - node.type.social_events
+id: node.social_events.field_event_venue
+field_name: field_event_venue
+entity_type: node
+bundle: social_events
+label: 'Event Venue'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

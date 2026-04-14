@@ -1,0 +1,22 @@
+uuid: 7a5d2f8a-5a71-451d-9155-d8159f661bf1
+langcode: en
+status: true
+dependencies:
+  theme:
+    - splash
+_core:
+  default_config_hash: ydSxdq7R66I8UMC460rOzlfzvlUL4VRbdwc6z9DWaUI
+id: splash_secondary_local_tasks
+theme: splash
+region: slider
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

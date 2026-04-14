@@ -1,0 +1,8 @@
+uuid: 45eec021-2147-44c0-9a12-71b9763146ff
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_icount
+label: 'icount comment'
+target_entity_type_id: node
+description: null

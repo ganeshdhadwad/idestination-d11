@@ -1,0 +1,28 @@
+uuid: 68daf6d8-7cd1-49c5-b0e5-bdd5e4c97b00
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:33faecf6-df64-4e44-bc5c-26ee9dae27d9'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_11
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:33faecf6-df64-4e44-bc5c-26ee9dae27d9'
+settings:
+  id: 'block_content:33faecf6-df64-4e44-bc5c-26ee9dae27d9'
+  label: 'What We do'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/30

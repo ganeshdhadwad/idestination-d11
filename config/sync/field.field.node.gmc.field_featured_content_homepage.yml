@@ -1,0 +1,21 @@
+uuid: 320bb2af-8f82-4330-a8d6-8ef67f148d64
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.gmc
+  module:
+    - options
+id: node.gmc.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: gmc
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

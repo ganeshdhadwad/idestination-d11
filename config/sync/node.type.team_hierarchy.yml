@@ -1,0 +1,18 @@
+uuid: cc794d90-0f8f-4112-9ee6-43a95cd76981
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Team Hierarchy'
+type: team_hierarchy
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: false

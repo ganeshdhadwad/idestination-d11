@@ -1,0 +1,62 @@
+uuid: f2b398ff-0dd3-4c0b-8ad2-221c3f8c3e9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_homepage_banner.default
+    - field.field.node.homepage_banner.body
+    - field.field.node.homepage_banner.comment_node_homepage_banner
+    - field.field.node.homepage_banner.field_homepage_banner_image
+    - field.field.node.homepage_banner.field_homepage_banner_url
+    - node.type.homepage_banner
+  module:
+    - comment
+    - image
+    - text
+    - user
+id: node.homepage_banner.default
+targetEntityType: node
+bundle: homepage_banner
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_homepage_banner:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_homepage_banner_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_homepage_banner_url:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

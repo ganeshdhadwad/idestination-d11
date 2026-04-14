@@ -1,0 +1,19 @@
+global-styling:
+  css:
+    base:
+      css/drupalexp/drupalexp.css: {}
+      css/fontello.css: {}
+      css/gizmo.css: {}
+      css/picons.css: {}
+      css/jquery.fancybox.css: {}
+      css/jquery.mCustomScrollbar.css: {}
+    theme:
+      css/custom.css: {}
+  js:
+    js/splash.js: {}
+    js/jquery.fancybox.pack.js: {}
+    js/jquery.mCustomScrollbar.concat.min.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once

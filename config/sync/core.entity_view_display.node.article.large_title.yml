@@ -1,0 +1,49 @@
+uuid: 1602bd5a-889b-41e2-ae53-416d003c789b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.large_title
+    - field.field.node.article.body
+    - field.field.node.article.comment
+    - field.field.node.article.comment_node_article
+    - field.field.node.article.field_featured
+    - field.field.node.article.field_featured_content
+    - field.field.node.article.field_featured_content_homepage
+    - field.field.node.article.field_image
+    - field.field.node.article.field_redirect
+    - field.field.node.article.field_tags
+    - field.field.node.article.field_type
+    - field.field.node.article.field_url
+    - node.type.article
+  module:
+    - options
+    - user
+id: node.article.large_title
+targetEntityType: node
+bundle: article
+mode: large_title
+content:
+  field_type:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment: true
+  comment_node_article: true
+  field_featured: true
+  field_featured_content: true
+  field_featured_content_homepage: true
+  field_image: true
+  field_redirect: true
+  field_tags: true
+  field_url: true

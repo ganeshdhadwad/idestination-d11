@@ -1,0 +1,23 @@
+uuid: 2e613ab1-e41f-4d6b-aeda-49eaaa03843f
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:7eb38e0b-e4bb-4357-8ce2-f8d9bfde96e3'
+  module:
+    - block_content
+  theme:
+    - drupalexp
+id: drupalexp_block_6
+theme: drupalexp
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:7eb38e0b-e4bb-4357-8ce2-f8d9bfde96e3'
+settings:
+  id: 'block_content:7eb38e0b-e4bb-4357-8ce2-f8d9bfde96e3'
+  label: 'GET IN TOUCH'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility: {  }

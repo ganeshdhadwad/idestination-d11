@@ -1,0 +1,20 @@
+uuid: 0cda7a95-dc22-4572-9bdf-bfc06be81933
+langcode: en
+status: true
+dependencies:
+  theme:
+    - idestination_theme
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: idestination_theme_page_title
+theme: idestination_theme
+region: content
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

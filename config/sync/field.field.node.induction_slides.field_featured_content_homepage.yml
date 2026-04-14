@@ -1,0 +1,21 @@
+uuid: 2029935f-d89b-4669-a84b-aca26d1f3b21
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.induction_slides
+  module:
+    - options
+id: node.induction_slides.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: induction_slides
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

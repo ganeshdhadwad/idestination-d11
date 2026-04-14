@@ -1,0 +1,47 @@
+uuid: c1f6d227-c45c-4725-b718-34fe162815a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.talent.body
+    - field.field.node.talent.comment_node_talent
+    - field.field.node.talent.field_category
+    - field.field.node.talent.field_featured_content_homepage
+    - field.field.node.talent.field_homepage_title
+    - field.field.node.talent.field_redirect
+    - field.field.node.talent.field_talent_images
+    - field.field.node.talent.field_upload
+    - node.type.talent
+  module:
+    - image
+    - user
+id: node.talent.dexp_portfolio
+targetEntityType: node
+bundle: talent
+mode: dexp_portfolio
+content:
+  field_talent_images:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: talent_and_news
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_talent: true
+  field_category: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_upload: true

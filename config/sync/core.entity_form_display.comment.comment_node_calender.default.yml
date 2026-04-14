@@ -1,0 +1,36 @@
+uuid: 5e128f0d-ec68-4e7a-82c3-25e2dd0601e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_calender
+    - field.field.comment.comment_node_calender.comment_body
+  module:
+    - text
+id: comment.comment_node_calender.default
+targetEntityType: comment
+bundle: comment_node_calender
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

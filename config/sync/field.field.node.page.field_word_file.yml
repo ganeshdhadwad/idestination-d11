@@ -1,0 +1,27 @@
+uuid: e59d3929-7c4e-473b-aa56-049d21b161e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_word_file
+    - node.type.page
+  module:
+    - file
+id: node.page.field_word_file
+field_name: field_word_file
+entity_type: node
+bundle: page
+label: word_file
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: docx
+  max_filesize: ''
+  description_field: false
+field_type: file

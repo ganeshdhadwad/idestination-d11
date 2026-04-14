@@ -1,0 +1,57 @@
+uuid: 339b4b49-f2bb-478d-bd2d-7a9a95a82e3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.user.compact
+    - field.field.user.user.field_birthdate
+    - field.field.user.user.field_date_of_joining
+    - field.field.user.user.field_department
+    - field.field.user.user.field_department_group
+    - field.field.user.user.field_designation
+    - field.field.user.user.field_first_name
+    - field.field.user.user.field_image_gallery
+    - field.field.user.user.field_last_name
+    - field.field.user.user.field_location
+    - field.field.user.user.field_merchops_sub_department
+    - field.field.user.user.field_merchops_team
+    - field.field.user.user.field_profile_picture
+    - field.field.user.user.field_reporting
+    - field.field.user.user.user_picture
+    - image.style.thumbnail
+  module:
+    - image
+    - user
+_core:
+  default_config_hash: 00zr_RBdTjPjBGITD3h4c1ESQZimjdVCcHGt1trLqIY
+id: user.user.compact
+targetEntityType: user
+bundle: user
+mode: compact
+content:
+  user_picture:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: thumbnail
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_birthdate: true
+  field_date_of_joining: true
+  field_department: true
+  field_department_group: true
+  field_designation: true
+  field_first_name: true
+  field_image_gallery: true
+  field_last_name: true
+  field_location: true
+  field_merchops_sub_department: true
+  field_merchops_team: true
+  field_profile_picture: true
+  field_reporting: true
+  member_for: true

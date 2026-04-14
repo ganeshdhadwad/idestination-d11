@@ -1,0 +1,27 @@
+uuid: 4b68c8c2-3ea9-4e09-9fdf-bf3228dfb571
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_field_mail_location
+field_name: field_field_mail_location
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: indore
+      label: Indore
+    -
+      value: mumbai
+      label: Mumbai
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+uuid: f938d24f-c8d2-4aec-afc1-c4ed7ffbd51e
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_event_venue
+field_name: field_event_venue
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

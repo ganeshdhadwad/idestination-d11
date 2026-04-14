@@ -1,0 +1,19 @@
+uuid: b17b968a-c255-4d4e-839e-7fcb8c14258a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.induction_slides
+id: node.induction_slides.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: induction_slides
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

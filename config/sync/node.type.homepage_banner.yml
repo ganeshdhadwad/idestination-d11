@@ -1,0 +1,18 @@
+uuid: cda56a98-3c23-4bc1-b0ff-7175a76bf71d
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Homepage Banner'
+type: homepage_banner
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

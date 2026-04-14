@@ -1,0 +1,24 @@
+uuid: 740e56ce-6f2c-4988-94c0-298d82fc65f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.rewards_and_recognition
+  module:
+    - text
+id: node.rewards_and_recognition.body
+field_name: body
+entity_type: node
+bundle: rewards_and_recognition
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

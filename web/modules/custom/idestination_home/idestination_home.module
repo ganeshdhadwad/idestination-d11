@@ -1,0 +1,363 @@
+<?php
+
+/**
+ * @file
+ * Core module for iDestination.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Url;
+use Drupal\Core\Link;
+
+/**
+ * Implements hook_mail().
+ */
+function idestination_home_mail($key, &$message, $params) {
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+
+  switch ($key) {
+    case 'test_email':
+      $message['subject'] = t('You are tagged');
+      $message['body'][] = t('Someone has tagged you at iDestination. Please follow the link below to see the comment- ');
+      $message['body'][] = $params['name'] ?? '';
+      break;
+
+    case 'weekly_update_email':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = $params['subject'] ?? '';
+      $message['body'][] = $params['body'] ?? '';
+      break;
+
+    case 'birthday_anniversary_email':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = t("Recent Updates & Today's Special");
+      $message['body'][] = $params['body'] ?? '';
+      break;
+
+    case 'merchops_user_mail':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = $params['sub'] ?? '';
+      $message['body'][] = $params['body'] ?? '';
+      break;
+
+    case 'birthday_anniversary_upload_pic_email':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = t('Update Profile Picture');
+      $message['body'][] = $params['body'] ?? '';
+      break;
+
+    case 'social_events_mail':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = $params['subject'] ?? t('Social Event Notification');
+      $message['body'][] = $params['body'] ?? '';
+      break;
+
+    case 'ibuzz_emailer_template':
+    case 'rewards_and_recognition_mail':
+    case 'weekly_update1_email_template':
+      $message['headers']['Content-Type'] = 'text/html; charset=UTF-8; format=flowed';
+      $message['headers']['MIME-Version'] = '1.0';
+      $message['subject'] = $params['subject'] ?? '';
+      $message['body'][] = $params['body'] ?? '';
+      break;
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function idestination_home_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $current_user = \Drupal::currentUser();
+
+  // Talent node form.
+  if ($form_id === 'node_talent_form' || $form_id === 'node_talent_edit_form') {
+    $form['#attached']['library'][] = 'idestination_home/profile_pic';
+    $form['actions']['submit']['#submit'][] = '_idestination_home_talent_submit';
+  }
+
+  // Team node form.
+  if ($form_id === 'node_team_form' || $form_id === 'node_team_edit_form') {
+    $form['#attached']['library'][] = 'idestination_home/profile_pic';
+    $form['actions']['submit']['#submit'][] = '_idestination_home_team_submit';
+  }
+
+  // Portfolio / iFamily Board node form.
+  if ($form_id === 'node_dexp_portfolio_form' || $form_id === 'node_dexp_portfolio_edit_form') {
+    $form['#attached']['library'][] = 'idestination_home/profile_pic';
+    $form['actions']['submit']['#submit'][] = '_idestination_home_portfolio_submit';
+  }
+
+  // Pehchaan Kaun node form.
+  if ($form_id === 'node_pehchaan_kaun_form' || $form_id === 'node_pehchaan_kaun_edit_form') {
+    $form['#attached']['library'][] = 'idestination_home/profile_pic';
+    $form['actions']['submit']['#submit'][] = '_idestination_home_pehchaan_kaun_submit';
+  }
+
+  // Contest node form.
+  if ($form_id === 'node_contest_form' || $form_id === 'node_contest_edit_form') {
+    $form['actions']['submit']['#submit'][] = '_idestination_home_contest_submit';
+  }
+
+  // Induction slides node form.
+  if ($form_id === 'node_induction_slides_form' || $form_id === 'node_induction_slides_edit_form') {
+    $form['actions']['submit']['#submit'][] = '_idestination_home_induction_slides_submit';
+  }
+
+  // User profile form - restrict fields for non-admins.
+  if ($form_id === 'user_form') {
+    $roles = $current_user->getRoles();
+    if (!in_array('administrator', $roles)) {
+      $fields_to_hide = [
+        'field_first_name', 'field_last_name', 'field_birthdate',
+        'field_department', 'field_designation', 'field_location',
+        'field_reporting', 'field_date_of_joining',
+      ];
+      foreach ($fields_to_hide as $field) {
+        if (isset($form[$field])) {
+          $form[$field]['#access'] = FALSE;
+        }
+      }
+      if (isset($form['account']['name'])) {
+        $form['account']['name']['#access'] = FALSE;
+      }
+      if (isset($form['account']['roles'])) {
+        $form['account']['roles']['#access'] = FALSE;
+      }
+      if (isset($form['account']['status'])) {
+        $form['account']['status']['#access'] = FALSE;
+      }
+      if (isset($form['account']['mail'])) {
+        $form['account']['mail']['#access'] = FALSE;
+      }
+      if (isset($form['timezone'])) {
+        $form['timezone']['#access'] = FALSE;
+      }
+    }
+    if (isset($form['user_picture'])) {
+      $form['user_picture']['#access'] = FALSE;
+    }
+    $form['actions']['submit']['#submit'][] = '_idestination_home_redirect_user_previous_path';
+  }
+
+  // Comment form - hide subject.
+  if (in_array($form_id, ['comment_comment_form', 'comment_node_talent_form', 'comment_node_team_form'])) {
+    if (isset($form['subject'])) {
+      $form['subject']['#access'] = FALSE;
+    }
+  }
+
+  // Generic emailer node form.
+  if ($form_id === 'node_generic_emailer_form' || $form_id === 'node_generic_emailer_edit_form') {
+    $form['#attached']['library'][] = 'idestination_home/generic_emailer';
+  }
+
+  // Internal job posting form.
+  if ($form_id === 'node_internal_job_posting_form' || $form_id === 'node_internal_job_posting_edit_form') {
+    $roles = $current_user->getRoles();
+    if (in_array('recruiter', $roles)) {
+      $form['#validate'][] = '_idestination_home_open_till_date_validate';
+      $form['actions']['submit']['#submit'][] = '_idestination_home_ijp_redirect';
+    }
+  }
+
+  // Events node form - restrict fields for non-admins.
+  if ($form_id === 'node_events_form' || $form_id === 'node_events_edit_form') {
+    $roles = $current_user->getRoles();
+    if (!in_array('administrator', $roles)) {
+      $fields_to_hide = [
+        'body', 'field_event_images', 'field_media_type',
+        'field_events_media', 'field_event_thumbnail', 'field_event_span',
+      ];
+      foreach ($fields_to_hide as $field) {
+        if (isset($form[$field])) {
+          $form[$field]['#access'] = FALSE;
+        }
+      }
+      // Filter event type options based on config.
+      $config = \Drupal::config('idestination_home.settings');
+      $selected_event_types = $config->get('select_event_type') ?? [];
+      $selected_event_types = array_filter($selected_event_types);
+      if (!empty($selected_event_types) && isset($form['field_event_type']['widget']['#options'])) {
+        $options = $form['field_event_type']['widget']['#options'];
+        $filtered = array_intersect_key($options, array_flip($selected_event_types));
+        $form['field_event_type']['widget']['#options'] = $filtered;
+      }
+    }
+  }
+
+  return $form;
+}
+
+/**
+ * Implements hook_entity_presave() for nodes.
+ *
+ * Replaces D7 hook_node_presave(). Handles generic emailer node logic.
+ */
+function idestination_home_entity_presave(EntityInterface $entity) {
+  if (!$entity instanceof NodeInterface) {
+    return;
+  }
+
+  if ($entity->bundle() !== 'generic_emailer') {
+    return;
+  }
+
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+  $mail_manager = \Drupal::service('plugin.manager.mail');
+
+  $subject = $entity->get('field_subject')->value ?? '';
+  $email_type = $entity->get('field_emailer_type')->value ?? '';
+  $header_title = $entity->get('field_header_title')->value ?? '';
+
+  // Build email body based on emailer type.
+  // TODO: Migrate the full email template building logic from D7.
+  // The D7 version built HTML email templates for ibuzz, rewards_and_recognition, etc.
+  $mail_key = match ($email_type) {
+    'ibuzz' => 'ibuzz_emailer_template',
+    'rewards_and_recognition' => 'rewards_and_recognition_mail',
+    default => 'weekly_update1_email_template',
+  };
+
+  // Email sending will be handled after the template is built.
+  // The full template logic from D7 idestination_home_node_presave() should be
+  // migrated here with updated file URL generation and entity field access.
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_presave() for comment entities.
+ *
+ * Sends email to tagged users in comments.
+ */
+function idestination_home_comment_presave(\Drupal\comment\CommentInterface $comment) {
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+  $body = $comment->get('comment_body')->value ?? '';
+  $nid = $comment->getCommentedEntityId();
+
+  $url = Url::fromRoute('entity.node.canonical', ['node' => $nid])->setAbsolute()->toString();
+
+  // Extract email addresses from comment body.
+  $pattern = '/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i';
+  preg_match_all($pattern, $body, $matches);
+  $emails = $matches[0] ?? [];
+
+  if (!empty($emails)) {
+    $mail_manager = \Drupal::service('plugin.manager.mail');
+    $params = ['name' => $url];
+    $from = 'idestination1@iksula.com';
+    foreach ($emails as $email) {
+      $mail_manager->mail('idestination_home', 'test_email', $email, 'en', $params, $from);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function idestination_home_preprocess_page(&$variables) {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+  if ($route_name === 'entity.user.canonical' || $route_name === 'entity.user.edit_form') {
+    $user = $route_match->getParameter('user');
+    if ($user && is_object($user)) {
+      $first_name = $user->get('field_first_name')->value ?? '';
+      $last_name = $user->get('field_last_name')->value ?? '';
+      if ($first_name || $last_name) {
+        $variables['#title'] = trim($first_name . ' ' . $last_name);
+      }
+    }
+  }
+}
+
+/**
+ * Custom form submit callbacks.
+ */
+function _idestination_home_talent_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your talent has been sent for approval.'));
+}
+
+function _idestination_home_team_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your Awards & Achievement has been sent for approval.'));
+}
+
+function _idestination_home_portfolio_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your Family Board has been sent for approval.'));
+}
+
+function _idestination_home_pehchaan_kaun_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your picture has been sent for approval.'));
+}
+
+function _idestination_home_contest_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your Bill has been sent for approval.'));
+}
+
+function _idestination_home_induction_slides_submit(&$form, FormStateInterface $form_state) {
+  \Drupal::messenger()->deleteByType('status');
+  \Drupal::messenger()->addStatus(t('Thank you for your submission. Your Presentation has been sent for approval.'));
+}
+
+function _idestination_home_redirect_user_previous_path(&$form, FormStateInterface $form_state) {
+  $session = \Drupal::request()->getSession();
+  $previous_path = $session->get('previous_path');
+  if ($previous_path) {
+    $session->remove('previous_path');
+    if (str_contains($previous_path, 'messages') && (str_contains($previous_path, 'birthday') || str_contains($previous_path, 'anniversary'))) {
+      $form_state->setRedirect('<front>', [], ['query' => ['counter' => 'TRUE']]);
+    }
+    else {
+      $form_state->setRedirectUrl(Url::fromUserInput('/' . $previous_path));
+    }
+  }
+}
+
+function _idestination_home_open_till_date_validate(&$form, FormStateInterface $form_state) {
+  $open_till = $form_state->getValue('field_open_till');
+  if (!empty($open_till[0]['value'])) {
+    $open_till_timestamp = strtotime($open_till[0]['value']);
+    $today_timestamp = strtotime('today midnight');
+    if ($open_till_timestamp < $today_timestamp) {
+      $form_state->setErrorByName('field_open_till', t('Open Till date cannot be past date.'));
+    }
+  }
+}
+
+function _idestination_home_ijp_redirect(&$form, FormStateInterface $form_state) {
+  $form_state->setRedirect('<front>');
+  // TODO: Set redirect to recruiter job listing view page.
+}
+
+/**
+ * Helper: Get user's full name by uid.
+ */
+function idestination_home_get_user_full_name($uid) {
+  $user = \Drupal\user\Entity\User::load($uid);
+  if ($user) {
+    $first = $user->get('field_first_name')->value ?? '';
+    $last = $user->get('field_last_name')->value ?? '';
+    return trim($first . ' ' . $last);
+  }
+  return '';
+}
+
+/**
+ * Helper: Check if user has profile picture uploaded.
+ */
+function idestination_home_user_has_profile_picture($uid) {
+  $user = \Drupal\user\Entity\User::load($uid);
+  if ($user && $user->hasField('field_profile_picture')) {
+    return !$user->get('field_profile_picture')->isEmpty();
+  }
+  return FALSE;
+}

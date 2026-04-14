@@ -1,0 +1,20 @@
+uuid: dba1fcea-c615-47d4-9cde-4ed1bacce008
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_clients
+field_name: comment_node_clients
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_clients
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

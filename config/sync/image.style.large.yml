@@ -1,0 +1,17 @@
+uuid: 1dda1071-cc13-4610-a0c0-6ac06484e90c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: yrvYt4IlFH9AKX1vx-_N6OfeG_6HgylGP7hhB9AMH3k
+name: large
+label: 'Large (480x480)'
+effects:
+  7c6789ba-7c7f-47a2-b386-8b16261ca9e1:
+    uuid: 7c6789ba-7c7f-47a2-b386-8b16261ca9e1
+    id: image_scale
+    weight: 0
+    data:
+      width: 480
+      height: 480
+      upscale: false

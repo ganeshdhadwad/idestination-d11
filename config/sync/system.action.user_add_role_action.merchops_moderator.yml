@@ -1,0 +1,14 @@
+uuid: 2f9022c2-f219-4beb-b662-64202861c001
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.merchops_moderator
+  module:
+    - user
+id: user_add_role_action.merchops_moderator
+label: 'Add the Merchops Moderator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: merchops_moderator

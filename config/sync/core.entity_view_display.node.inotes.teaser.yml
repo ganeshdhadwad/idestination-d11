@@ -1,0 +1,40 @@
+uuid: a6c18d4f-0d54-42e8-ab76-87dbbc930e95
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.inotes.body
+    - field.field.node.inotes.comment_node_inotes
+    - field.field.node.inotes.field_featured_content_homepage
+    - field.field.node.inotes.field_inotes_image
+    - field.field.node.inotes.field_ppt_file
+    - field.field.node.inotes.field_redirect
+    - node.type.inotes
+  module:
+    - text
+    - user
+id: node.inotes.teaser
+targetEntityType: node
+bundle: inotes
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_inotes: true
+  field_featured_content_homepage: true
+  field_inotes_image: true
+  field_ppt_file: true
+  field_redirect: true

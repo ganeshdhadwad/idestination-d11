@@ -1,0 +1,21 @@
+uuid: 901e01a1-f2a9-4cc1-957a-bde6648dbef4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.iksula_channel
+  module:
+    - options
+id: node.iksula_channel.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: iksula_channel
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

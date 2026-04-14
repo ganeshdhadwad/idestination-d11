@@ -1,0 +1,8 @@
+uuid: e02e5f20-a79a-4662-b641-41ce2069c824
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_self_learning
+label: 'Self Learning comment'
+target_entity_type_id: node
+description: null

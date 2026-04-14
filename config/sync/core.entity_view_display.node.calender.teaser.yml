@@ -1,0 +1,38 @@
+uuid: cb5beba1-2c15-4f81-b1ca-7b853d2bd71c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.calender.body
+    - field.field.node.calender.comment_node_calender
+    - field.field.node.calender.field_calender_image
+    - field.field.node.calender.field_featured_content_homepage
+    - field.field.node.calender.field_redirect
+    - node.type.calender
+  module:
+    - text
+    - user
+id: node.calender.teaser
+targetEntityType: node
+bundle: calender
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_calender: true
+  field_calender_image: true
+  field_featured_content_homepage: true
+  field_redirect: true

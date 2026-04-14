@@ -1,0 +1,24 @@
+uuid: fce45db9-3395-4aa1-982e-cd91b110b74c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_title
+    - node.type.emailer_content
+  module:
+    - text
+id: node.emailer_content.field_title
+field_name: field_title
+entity_type: node
+bundle: emailer_content
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -1,0 +1,33 @@
+uuid: 5106ab59-a92b-4009-a093-d43bdb84234f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.comment_node_upload_your_pictu
+    - node.type.upload_your_picture
+  module:
+    - comment
+id: node.upload_your_picture.comment_node_upload_your_pictu
+field_name: comment_node_upload_your_pictu
+entity_type: node
+bundle: upload_your_picture
+label: Comments
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    status: 1
+    cid: 0
+    last_comment_timestamp: 0
+    last_comment_name: null
+    last_comment_uid: 0
+    comment_count: 0
+default_value_callback: ''
+settings:
+  default_mode: 1
+  per_page: 50
+  anonymous: 0
+  form_location: true
+  preview: 1
+field_type: comment

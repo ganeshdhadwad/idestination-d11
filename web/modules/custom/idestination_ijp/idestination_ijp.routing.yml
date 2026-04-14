@@ -1,0 +1,31 @@
+idestination_ijp.status_update:
+  path: '/ijp/status-update/{status}/{node}'
+  defaults:
+    _controller: '\Drupal\idestination_ijp\Controller\IjpController::statusUpdate'
+    _title: 'Action'
+  requirements:
+    _permission: 'access recruitment job detail page'
+  options:
+    parameters:
+      node:
+        type: entity:node
+
+idestination_ijp.apply_job:
+  path: '/apply-jobs/{node}'
+  defaults:
+    _form: '\Drupal\idestination_ijp\Form\UploadCvForm'
+    _title: 'Apply for Job'
+  requirements:
+    _permission: 'access apply for job page'
+  options:
+    parameters:
+      node:
+        type: entity:node
+
+idestination_ijp.cron_status_update:
+  path: '/job-status-update_cron'
+  defaults:
+    _controller: '\Drupal\idestination_ijp\Controller\IjpController::updateStatusCron'
+    _title: 'Update Job status'
+  requirements:
+    _access: 'TRUE'

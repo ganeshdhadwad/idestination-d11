@@ -1,0 +1,43 @@
+idestination_social_events.list:
+  path: '/social_events_list'
+  defaults:
+    _controller: '\Drupal\idestination_social_events\Controller\SocialEventsController::socialEventsList'
+    _title: 'Social Events In Which You Are Invited'
+  requirements:
+    _permission: 'social events access'
+
+idestination_social_events.yes_count:
+  path: '/social-events-yes-count/{nid}'
+  defaults:
+    _controller: '\Drupal\idestination_social_events\Controller\SocialEventsController::yesCount'
+    _title: 'Count of people who says Yes'
+  requirements:
+    _access: 'TRUE'
+    nid: \d+
+
+idestination_social_events.no_count:
+  path: '/social-events-no-count/{nid}'
+  defaults:
+    _controller: '\Drupal\idestination_social_events\Controller\SocialEventsController::noCount'
+    _title: 'Count of people who says No'
+  requirements:
+    _access: 'TRUE'
+    nid: \d+
+
+idestination_social_events.maybe_count:
+  path: '/social-events-maybe-count/{nid}'
+  defaults:
+    _controller: '\Drupal\idestination_social_events\Controller\SocialEventsController::maybeCount'
+    _title: 'Count of people who says Maybe'
+  requirements:
+    _access: 'TRUE'
+    nid: \d+
+
+idestination_social_events.send_mail_participants:
+  path: '/send-mail-participants/{nid}'
+  defaults:
+    _form: '\Drupal\idestination_social_events\Form\SendMailParticipantsForm'
+    _title: 'Send Mail To Participants'
+  requirements:
+    _access: 'TRUE'
+    nid: \d+

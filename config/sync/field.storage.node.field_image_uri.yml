@@ -1,0 +1,19 @@
+uuid: 231971d8-f5e7-491d-9768-52dd7b693d7d
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_image_uri
+field_name: field_image_uri
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

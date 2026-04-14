@@ -1,0 +1,19 @@
+uuid: 7f1b0ef5-33a2-4605-992d-6561516e112f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.icount
+id: node.icount.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: icount
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

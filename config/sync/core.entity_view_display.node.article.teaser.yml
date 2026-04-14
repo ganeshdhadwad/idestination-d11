@@ -1,0 +1,69 @@
+uuid: 068689db-2633-49f9-aea7-663839c296c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.article.body
+    - field.field.node.article.comment
+    - field.field.node.article.comment_node_article
+    - field.field.node.article.field_featured
+    - field.field.node.article.field_featured_content
+    - field.field.node.article.field_featured_content_homepage
+    - field.field.node.article.field_image
+    - field.field.node.article.field_redirect
+    - field.field.node.article.field_tags
+    - field.field.node.article.field_type
+    - field.field.node.article.field_url
+    - image.style.medium
+    - node.type.article
+  module:
+    - image
+    - text
+    - user
+_core:
+  default_config_hash: O8PxzfG8DOHHRu6M23kwR6TDPq_MNfYQ10Mp367ICUQ
+id: node.article.teaser
+targetEntityType: node
+bundle: article
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 250
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  links:
+    weight: 100
+    region: content
+hidden:
+  comment: true
+  comment_node_article: true
+  field_featured: true
+  field_featured_content: true
+  field_featured_content_homepage: true
+  field_redirect: true
+  field_type: true
+  field_url: true

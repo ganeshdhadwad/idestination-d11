@@ -1,0 +1,27 @@
+uuid: b26ccb76-1e3a-47d2-a2d9-2d6706236e20
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_igame
+    - field.field.comment.comment_node_igame.comment_body
+  module:
+    - text
+id: comment.comment_node_igame.default
+targetEntityType: comment
+bundle: comment_node_igame
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

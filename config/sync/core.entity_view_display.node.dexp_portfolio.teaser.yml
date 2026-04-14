@@ -1,0 +1,54 @@
+uuid: 6e914dde-ffdc-4c23-a278-2b6147db28b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.dexp_portfolio.body
+    - field.field.node.dexp_portfolio.comment_node_dexp_portfolio
+    - field.field.node.dexp_portfolio.field_featured_content_homepage
+    - field.field.node.dexp_portfolio.field_homepage_title
+    - field.field.node.dexp_portfolio.field_portfolio_categories
+    - field.field.node.dexp_portfolio.field_portfolio_images
+    - field.field.node.dexp_portfolio.field_redirect
+    - image.style.large
+    - node.type.dexp_portfolio
+  module:
+    - image
+    - text
+    - user
+id: node.dexp_portfolio.teaser
+targetEntityType: node
+bundle: dexp_portfolio
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_portfolio_images:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_dexp_portfolio: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_portfolio_categories: true
+  field_redirect: true

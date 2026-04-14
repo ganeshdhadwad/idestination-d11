@@ -1,0 +1,27 @@
+uuid: efe36bf6-fe4a-4aea-9d2f-28be15be8595
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_self_learning
+    - field.field.comment.comment_node_self_learning.comment_body
+  module:
+    - text
+id: comment.comment_node_self_learning.default
+targetEntityType: comment
+bundle: comment_node_self_learning
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

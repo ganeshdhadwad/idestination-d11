@@ -1,0 +1,30 @@
+uuid: 7922479c-c182-407d-878e-7cdbf613b831
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_email_content
+    - node.type.emailer_content
+    - node.type.generic_emailer
+id: node.generic_emailer.field_email_content
+field_name: field_email_content
+entity_type: node
+bundle: generic_emailer
+label: 'Email Content'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      emailer_content: emailer_content
+    sort:
+      field: _none
+      direction: ASC
+    behaviors:
+      views-select-list:
+        status: 0
+field_type: entity_reference

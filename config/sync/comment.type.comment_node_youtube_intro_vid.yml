@@ -1,0 +1,8 @@
+uuid: 22d6af0c-1eea-4e6c-82de-4fe275e6928b
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_youtube_intro_vid
+label: 'YouTube Intro Videos comment'
+target_entity_type_id: node
+description: null

@@ -1,0 +1,30 @@
+uuid: eb17db9f-6400-4c39-8bdb-8681f3a42b9b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.iksula_channel.body
+    - field.field.node.iksula_channel.comment_node_iksula_channel
+    - field.field.node.iksula_channel.field_featured_content_homepage
+    - field.field.node.iksula_channel.field_homepage_title
+    - field.field.node.iksula_channel.field_redirect
+    - node.type.iksula_channel
+  module:
+    - user
+id: node.iksula_channel.dexp_portfolio
+targetEntityType: node
+bundle: iksula_channel
+mode: dexp_portfolio
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_iksula_channel: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

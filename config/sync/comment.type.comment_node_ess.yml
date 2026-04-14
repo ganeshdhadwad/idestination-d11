@@ -1,0 +1,8 @@
+uuid: 59e323dd-926b-492d-903e-d79a7899c19a
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_ess
+label: 'ESS comment'
+target_entity_type_id: node
+description: null

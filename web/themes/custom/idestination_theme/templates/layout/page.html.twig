@@ -1,0 +1,293 @@
+{#
+/**
+ * @file
+ * iDestination Theme - page template matching D7 Splash theme layout.
+ *
+ * Sections map to the D7 splash theme structure:
+ *   section-top -> top_header
+ *   section-header -> header + navigation + search
+ *   section-slider -> slider
+ *   section-banner -> banner
+ *   section-page-title -> pagetitle + breadcrumb
+ *   section-main-content -> content + sidebars
+ *   section-feature -> feature_first
+ *   section-user -> user_first..user_fourth
+ *   section-client -> client
+ *   section-parallax -> parallax_first, parallax_second
+ *   section-bottom -> footer_first..footer_fourth
+ *   section-copyright -> copyright
+ *   section-footer -> footer_menu
+ */
+#}
+
+{% set container = theme.settings.fluid_container ? 'container-fluid' : 'container' %}
+
+<div class="dexp-body-inner">
+
+{# ===== SECTION: TOP ===== #}
+{% if page.top_header %}
+  <div id="section-top" class="top-header{{ logged_in ? ' top-header--logged-in' : '' }}">
+    <div class="{{ container }}">
+      <div class="row">
+        <div class="col-12 d-flex justify-content-end align-items-center">
+          {% if logged_in and user_display_name %}
+            <span class="top-header__greeting">
+              <i class="fas fa-user-circle"></i> Hello, {{ user_display_name }}
+            </span>
+          {% endif %}
+          {{ page.top_header }}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{# ===== SECTION: HEADER ===== #}
+<header id="section-header" class="header dexp-sticky" role="banner" aria-label="{{ 'Site header'|t }}">
+  <div class="{{ container }}">
+    <div class="row align-items-center">
+      <div class="col-lg-2 col-md-3 col-sm-12">
+        <div class="site-branding region-logo">
+          {% if page.header %}
+            {{ page.header }}
+          {% else %}
+            <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home" class="site-logo">
+              <img src="{{ base_path ~ directory ~ '/logo.png' }}" alt="{{ site_name }}" />
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-9 col-md-7 col-sm-12">
+        {% if page.navigation %}
+          <nav class="navbar navbar-expand-lg" id="navbar-main" aria-label="{{ 'Main navigation'|t }}">
+            <button class="navbar-toggler dexp-menu-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="{{ 'Toggle navigation'|t }}">
+              <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse region-navigation" id="navbar-collapse">
+              {{ page.navigation }}
+            </div>
+          </nav>
+        {% endif %}
+      </div>
+      <div class="col-lg-1 col-md-2 col-sm-12">
+        {% if page.search %}
+          <div class="header-search">
+            <span class="search-toggle"><i class="fas fa-search"></i></span>
+            <div class="region-search">
+              {{ page.search }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+{# ===== SECTION: SLIDER ===== #}
+{% if page.slider %}
+  <section id="section-slider" class="section-slider">
+    {{ page.slider }}
+  </section>
+{% endif %}
+
+{# ===== SECTION: BANNER ===== #}
+{% if page.banner %}
+  <section id="section-banner" class="banner-region">
+    {{ page.banner }}
+  </section>
+{% endif %}
+
+{# ===== SECTION: PAGE TITLE + BREADCRUMB ===== #}
+{% if page.pagetitle or (page.breadcrumb and not is_front) %}
+  <div id="section-page-title">
+    <div class="{{ container }}">
+      <div class="row">
+        {% if page.banner or page.slider %}
+          <div class="col-md-6 region-banner">
+            {# Banner text rendered via block #}
+          </div>
+        {% endif %}
+        {% if page.pagetitle %}
+          <div class="col-md-6 region-pagetitle">
+            {{ page.pagetitle }}
+          </div>
+        {% endif %}
+      </div>
+      {% if page.breadcrumb and not is_front %}
+        <div class="row">
+          <div class="col-12">
+            {{ page.breadcrumb }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{# ===== SECTION: HIGHLIGHTED / MESSAGES ===== #}
+{% if page.highlighted %}
+  <div class="highlighted">
+    <aside class="{{ container }}" role="complementary">
+      {{ page.highlighted }}
+    </aside>
+  </div>
+{% endif %}
+
+{# ===== SECTION: MAIN CONTENT ===== #}
+<main id="section-main-content" class="main-wrapper" role="main">
+  <a id="main-content" tabindex="-1"></a>
+  <div class="{{ container }}">
+    <div class="row">
+      {# Left sidebar #}
+      {% if page.sidebar_first %}
+        <aside class="col-lg-3 col-md-4 order-lg-first sidebar sidebar-first region-left-sidebar" role="complementary">
+          {{ page.sidebar_first }}
+        </aside>
+      {% endif %}
+
+      {# Content #}
+      {% set content_classes = [
+        page.sidebar_first and page.sidebar_second ? 'col-lg-6 col-md-4',
+        page.sidebar_first and not page.sidebar_second ? 'col-lg-9 col-md-8',
+        not page.sidebar_first and page.sidebar_second ? 'col-lg-9 col-md-8',
+        not page.sidebar_first and not page.sidebar_second ? 'col-12',
+      ] %}
+      <section{{ create_attribute().addClass(content_classes) }}>
+        {{ page.content }}
+      </section>
+
+      {# Right sidebar #}
+      {% if page.sidebar_second %}
+        <aside class="col-lg-3 col-md-4 sidebar sidebar-second region-right-sidebar" role="complementary">
+          {{ page.sidebar_second }}
+        </aside>
+      {% endif %}
+    </div>
+  </div>
+</main>
+
+{# ===== SECTION: FEATURE ===== #}
+{% if page.feature_first %}
+  <section id="section-feature" class="section-feature">
+    <div class="{{ container }}">
+      {{ page.feature_first }}
+    </div>
+  </section>
+{% endif %}
+
+{# ===== SECTION: USER REGIONS ===== #}
+{% if page.user_first or page.user_second or page.user_third or page.user_fourth %}
+  <section id="section-user" class="section-user">
+    <div class="{{ container }}">
+      <div class="row">
+        {% if page.user_first %}
+          <div class="col-lg-3 col-md-6 col-sm-12 region-user">
+            {{ page.user_first }}
+          </div>
+        {% endif %}
+        {% if page.user_second %}
+          <div class="col-lg-3 col-md-6 col-sm-12 region-user">
+            {{ page.user_second }}
+          </div>
+        {% endif %}
+        {% if page.user_third %}
+          <div class="col-lg-3 col-md-6 col-sm-12 region-user">
+            {{ page.user_third }}
+          </div>
+        {% endif %}
+        {% if page.user_fourth %}
+          <div class="col-lg-3 col-md-6 col-sm-12 region-user">
+            {{ page.user_fourth }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{# ===== SECTION: CLIENTS ===== #}
+{% if page.client %}
+  <section id="section-client" class="section-client">
+    <div class="{{ container }}">
+      {{ page.client }}
+    </div>
+  </section>
+{% endif %}
+
+{# ===== SECTION: PARALLAX ===== #}
+{% if page.parallax_first %}
+  <section id="section-parallax-01" class="section-parallax parallax-section">
+    {{ page.parallax_first }}
+  </section>
+{% endif %}
+
+{% if page.parallax_second %}
+  <section id="section-parallax-02" class="section-parallax parallax-section">
+    {{ page.parallax_second }}
+  </section>
+{% endif %}
+
+{# ===== SECTION: FEATURED ===== #}
+{% if page.featured %}
+  <section id="section-featured" class="featured-region">
+    <div class="{{ container }}">
+      {{ page.featured }}
+    </div>
+  </section>
+{% endif %}
+
+{# ===== SECTION: BOTTOM / FOOTER COLUMNS ===== #}
+<footer id="section-footer" class="site-footer" role="contentinfo">
+  {% if page.footer_first or page.footer_second or page.footer_third or page.footer_fourth %}
+    <div id="section-bottom" class="footer-top">
+      <div class="{{ container }}">
+        <div class="row">
+          {% if page.footer_first %}
+            <div class="col-lg-3 col-md-6 col-sm-12 region-bottom-first">
+              {{ page.footer_first }}
+            </div>
+          {% endif %}
+          {% if page.footer_second %}
+            <div class="col-lg-3 col-md-6 col-sm-12 region-bottom-second">
+              {{ page.footer_second }}
+            </div>
+          {% endif %}
+          {% if page.footer_third %}
+            <div class="col-lg-3 col-md-6 col-sm-12 region-bottom-third">
+              {{ page.footer_third }}
+            </div>
+          {% endif %}
+          {% if page.footer_fourth %}
+            <div class="col-lg-3 col-md-6 col-sm-12 region-bottom-fourth">
+              {{ page.footer_fourth }}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {# ===== SECTION: COPYRIGHT ===== #}
+  {% if page.copyright %}
+    <div id="section-copyright" class="footer-bottom">
+      <div class="{{ container }}">
+        <div class="row">
+          <div class="col-12 text-center">
+            {{ page.copyright }}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  {# ===== SECTION: FOOTER MENU ===== #}
+  {% if page.footer_menu %}
+    <div class="footer-menu">
+      <div class="{{ container }}">
+        {{ page.footer_menu }}
+      </div>
+    </div>
+  {% endif %}
+</footer>
+
+</div>{# /.dexp-body-inner #}

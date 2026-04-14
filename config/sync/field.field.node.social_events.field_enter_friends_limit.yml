@@ -1,0 +1,23 @@
+uuid: 35675dd3-46cf-415b-85a3-4eede95c163b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_enter_friends_limit
+    - node.type.social_events
+id: node.social_events.field_enter_friends_limit
+field_name: field_enter_friends_limit
+entity_type: node
+bundle: social_events
+label: 'Max how many people can be invited in total?'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

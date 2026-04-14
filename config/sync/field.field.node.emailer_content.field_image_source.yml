@@ -1,0 +1,21 @@
+uuid: 48a2178c-d070-4619-a869-30458a30bdee
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image_source
+    - node.type.emailer_content
+  module:
+    - options
+id: node.emailer_content.field_image_source
+field_name: field_image_source
+entity_type: node
+bundle: emailer_content
+label: 'Image Source'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

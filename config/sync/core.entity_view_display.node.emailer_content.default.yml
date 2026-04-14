@@ -1,0 +1,104 @@
+uuid: 7e787ed3-1bad-4cd3-b904-6158a5b04b4a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_emailer_content.default
+    - field.field.node.emailer_content.comment_node_emailer_content
+    - field.field.node.emailer_content.field_description
+    - field.field.node.emailer_content.field_field_mail_location
+    - field.field.node.emailer_content.field_image_source
+    - field.field.node.emailer_content.field_image_upload
+    - field.field.node.emailer_content.field_mail_url
+    - field.field.node.emailer_content.field_node
+    - field.field.node.emailer_content.field_sub_title
+    - field.field.node.emailer_content.field_title
+    - node.type.emailer_content
+  module:
+    - comment
+    - image
+    - options
+    - text
+    - user
+id: node.emailer_content.default
+targetEntityType: node
+bundle: emailer_content
+mode: default
+content:
+  comment_node_emailer_content:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_field_mail_location:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_image_source:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_image_upload:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_mail_url:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_node:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sub_title:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_title:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

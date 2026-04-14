@@ -1,0 +1,9 @@
+name: 'iNotes'
+type: module
+description: 'Internal notes system for employee feedback and reporting with Excel export.'
+package: iDestination
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:views

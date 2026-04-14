@@ -1,0 +1,39 @@
+uuid: f33f868b-736e-400f-91ff-269edab7f197
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:6ee3e246-7480-4c43-8f0a-c82d0c7360bb'
+  module:
+    - block_content
+    - system
+    - user
+  theme:
+    - splash
+id: splash_splash_block_47
+theme: splash
+region: content
+weight: -71
+provider: null
+plugin: 'block_content:6ee3e246-7480-4c43-8f0a-c82d0c7360bb'
+settings:
+  id: 'block_content:6ee3e246-7480-4c43-8f0a-c82d0c7360bb'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
+      administrator: administrator
+      employee: employee
+      moderator: moderator
+  request_path:
+    id: request_path
+    negate: false
+    pages: /content/events-calender

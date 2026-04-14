@@ -1,0 +1,9 @@
+uuid: 14966a0f-ebb3-435e-a398-d9c8b8ffd7ca
+langcode: en
+status: true
+dependencies: {  }
+name: 'Department Group'
+vid: department_group
+description: null
+weight: 0
+new_revision: false

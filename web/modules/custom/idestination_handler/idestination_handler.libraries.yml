@@ -1,0 +1,27 @@
+custom:
+  js:
+    js/idestination_handler_custom.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+hierarchy:
+  js:
+    js/jquery.orgchart.js: {}
+    js/hierarchy.js: {}
+    js/idestination_location_filter.js: {}
+  css:
+    component:
+      css/jquery.orgchart.css: {}
+      css/style.css: {}
+      css/style_1.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/drupalSettings
+
+isotope:
+  js:
+    js/isotope.pkgd.min.js: {}
+  dependencies:
+    - core/jquery

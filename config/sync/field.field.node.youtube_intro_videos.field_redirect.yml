@@ -1,0 +1,19 @@
+uuid: 84c976dd-6952-42b5-9963-3c23362731b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.youtube_intro_videos
+id: node.youtube_intro_videos.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: youtube_intro_videos
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

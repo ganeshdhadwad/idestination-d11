@@ -1,0 +1,8 @@
+uuid: a37db4ae-b604-409b-9cc7-a0f79845d5ca
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_merch_ops_project
+label: 'Merch-Ops Projects comment'
+target_entity_type_id: node
+description: null

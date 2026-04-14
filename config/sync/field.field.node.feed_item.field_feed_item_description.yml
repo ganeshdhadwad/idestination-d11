@@ -1,0 +1,24 @@
+uuid: 0e420fe9-0a63-48b7-a170-2a047450bf16
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_feed_item_description
+    - node.type.feed_item
+  module:
+    - text
+id: node.feed_item.field_feed_item_description
+field_name: field_feed_item_description
+entity_type: node
+bundle: feed_item
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

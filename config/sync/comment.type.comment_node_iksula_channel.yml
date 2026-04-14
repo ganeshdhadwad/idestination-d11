@@ -1,0 +1,8 @@
+uuid: 2e7e6bf6-920f-42ab-9e77-eb6c35cae6c3
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_iksula_channel
+label: 'Iksula Channel comment'
+target_entity_type_id: node
+description: null

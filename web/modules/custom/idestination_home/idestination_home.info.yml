@@ -1,0 +1,10 @@
+name: 'iDestination Home'
+type: module
+description: 'Core module for iDestination - handles homepage, messaging, birthday/anniversary emails, iKitkat, iConference, and todays special features.'
+package: iDestination
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:views
+  - drupal:block

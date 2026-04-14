@@ -1,0 +1,22 @@
+uuid: d19a11bb-6b1d-4b35-8cc4-c13cef77d3bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_emailer_content
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_emailer_content.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_emailer_content
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

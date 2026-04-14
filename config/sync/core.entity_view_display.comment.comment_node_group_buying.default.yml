@@ -1,0 +1,27 @@
+uuid: 1f8b5bd1-8001-40e6-81f4-f365d703884e
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_group_buying
+    - field.field.comment.comment_node_group_buying.comment_body
+  module:
+    - text
+id: comment.comment_node_group_buying.default
+targetEntityType: comment
+bundle: comment_node_group_buying
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

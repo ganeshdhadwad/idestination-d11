@@ -1,0 +1,8 @@
+uuid: 7b8a5761-29d6-4d46-b13b-0fd8ebbd4b78
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_product_display
+label: 'Product Display comment'
+target_entity_type_id: node
+description: null

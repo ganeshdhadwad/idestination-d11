@@ -1,0 +1,20 @@
+uuid: a9164228-2b90-457f-8bfa-e34c286727bf
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_gmc
+field_name: comment_node_gmc
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_gmc
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

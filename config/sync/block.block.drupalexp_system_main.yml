@@ -1,0 +1,20 @@
+uuid: 9aa0a050-7a7a-4079-985c-28e3670f75fe
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - drupalexp
+id: drupalexp_system_main
+theme: drupalexp
+region: ''
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

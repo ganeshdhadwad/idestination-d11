@@ -1,0 +1,26 @@
+uuid: a639c664-0943-4b6e-b456-7adf6e3a358b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_essdepartment
+    - node.type.ess
+    - taxonomy.vocabulary.ess_department
+id: node.ess.field_essdepartment
+field_name: field_essdepartment
+entity_type: node
+bundle: ess
+label: Department
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ess_department: ess_department
+    sort:
+      field: _none
+field_type: entity_reference

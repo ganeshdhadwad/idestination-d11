@@ -1,0 +1,18 @@
+uuid: 17f4cc63-7d38-417a-a509-3c8c26e02e4f
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Generic Emailer'
+type: generic_emailer
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,104 @@
+idestination_handler.organisation_hierarchy:
+  path: '/organisation_hierarchy'
+  defaults:
+    _form: '\Drupal\idestination_handler\Form\HierarchyForm'
+    _title: 'Organisation Hierarchy'
+  requirements:
+    _permission: 'access organization hierarchy'
+
+idestination_handler.autocomplete_user:
+  path: '/find-autocomplete-user'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::autocompleteUser'
+  requirements:
+    _permission: 'access content'
+
+idestination_handler.admin_org_hierarchy:
+  path: '/admin/config/org_hierarchy'
+  defaults:
+    _form: '\Drupal\idestination_handler\Form\TopUserForm'
+    _title: 'Organisation Hierarchy Configuration'
+  requirements:
+    _permission: 'access administration pages'
+
+idestination_handler.admin_todays_special:
+  path: '/admin/config/todays_special'
+  defaults:
+    _form: '\Drupal\idestination_handler\Form\TodaysSpecialConfigForm'
+    _title: 'Todays Special Mail Configuration'
+  requirements:
+    _permission: 'access administration pages'
+
+idestination_handler.all_year_events:
+  path: '/all-year-events/{term_id}'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listAllYearEvents'
+    _title: 'All Year Events'
+  requirements:
+    _access: 'TRUE'
+    term_id: \d+
+
+idestination_handler.all_events:
+  path: '/all_events'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listAllEvents'
+    _title: 'All Events'
+  requirements:
+    _permission: 'administer igallery page'
+
+idestination_handler.event_years:
+  path: '/all_events/{term_id}/event_years'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listEventYears'
+    _title: 'Event Years'
+  requirements:
+    _permission: 'administer event years page'
+    term_id: \d+
+
+idestination_handler.event_years_listing:
+  path: '/all_events/{term_id}/event_years/{year_id}'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listEventYearsListing'
+    _title: 'Event Listing'
+  requirements:
+    _access: 'TRUE'
+    term_id: \d+
+    year_id: \d+
+
+idestination_handler.event_years_type_listing:
+  path: '/all_events/{term_id}/event_years/{year_id}/type'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listEventYearsTypeListing'
+    _title: 'Event Type Listing'
+  requirements:
+    _access: 'TRUE'
+    term_id: \d+
+    year_id: \d+
+
+idestination_handler.event_years_type:
+  path: '/all_events/{term_id}/event_years/{year_id}/type/{type_id}'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::listEventYearsType'
+    _title: 'Event Type'
+  requirements:
+    _access: 'TRUE'
+    term_id: \d+
+    year_id: \d+
+    type_id: \d+
+
+idestination_handler.profile_download_image:
+  path: '/profile-download-image/{uid}'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::profileDownloadImage'
+    _title: 'Download Images'
+  requirements:
+    _access: 'TRUE'
+    uid: \d+
+
+idestination_handler.image_gallery:
+  path: '/image-gallery'
+  defaults:
+    _controller: '\Drupal\idestination_handler\Controller\HandlerController::imageGallery'
+    _title: 'Image Gallery'
+  requirements:
+    _access: 'TRUE'

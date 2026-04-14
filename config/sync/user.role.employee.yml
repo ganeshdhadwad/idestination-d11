@@ -1,0 +1,9 @@
+uuid: 1ad10ce9-8ca7-41f1-8373-f983d75ad52c
+langcode: en
+status: true
+dependencies: {  }
+id: employee
+label: Employee
+weight: 3
+is_admin: false
+permissions: {  }

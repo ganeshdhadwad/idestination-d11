@@ -1,0 +1,90 @@
+uuid: 451bf17c-52a9-4e22-ab95-f709c08c6fa9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_induction_slides.default
+    - field.field.node.induction_slides.body
+    - field.field.node.induction_slides.comment_node_induction_slides
+    - field.field.node.induction_slides.field_featured_content_homepage
+    - field.field.node.induction_slides.field_homepage_title
+    - field.field.node.induction_slides.field_induction_image
+    - field.field.node.induction_slides.field_introduction_type
+    - field.field.node.induction_slides.field_introductionin_ppt
+    - field.field.node.induction_slides.field_redirect
+    - node.type.induction_slides
+  module:
+    - comment
+    - image
+    - options
+    - text
+    - user
+id: node.induction_slides.default
+targetEntityType: node
+bundle: induction_slides
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_induction_slides:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_homepage_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_induction_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_introduction_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_introductionin_ppt: true

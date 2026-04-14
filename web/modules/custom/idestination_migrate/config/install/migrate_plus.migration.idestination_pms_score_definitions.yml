@@ -1,0 +1,27 @@
+id: idestination_pms_score_definitions
+label: 'Migrate PMS Score Card Definitions from D7'
+migration_group: idestination_custom
+migration_tags:
+  - 'iDestination'
+  - 'PMS'
+source:
+  plugin: pms_score_card_definition
+  key: migrate
+process:
+  id: id
+  score_card_id:
+    plugin: migration_lookup
+    migration: idestination_pms_score_cards
+    source: score_card_id
+  definition_name: definition_name
+  definition_weight: definition_weight
+  definition_status: definition_status
+destination:
+  plugin: 'table'
+  table_name: 'pms_score_card_definition'
+  id_fields:
+    id:
+      type: integer
+migration_dependencies:
+  required:
+    - idestination_pms_score_cards

@@ -1,0 +1,19 @@
+uuid: 956cec75-0895-4ff8-a76b-6d452f476955
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_url
+    - node.type.article
+id: node.article.field_url
+field_name: field_url
+entity_type: node
+bundle: article
+label: URL
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

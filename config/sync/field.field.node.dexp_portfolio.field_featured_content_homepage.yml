@@ -1,0 +1,21 @@
+uuid: 1f0e7100-1822-4252-8424-dcbbddc1aa4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.dexp_portfolio
+  module:
+    - options
+id: node.dexp_portfolio.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: dexp_portfolio
+label: "Featured Content Homepage\t"
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

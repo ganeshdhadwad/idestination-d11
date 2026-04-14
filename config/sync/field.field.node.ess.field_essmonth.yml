@@ -1,0 +1,26 @@
+uuid: 8cf5517c-4d16-430c-b4f3-6c76b2b95279
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_essmonth
+    - node.type.ess
+    - taxonomy.vocabulary.ess_month
+id: node.ess.field_essmonth
+field_name: field_essmonth
+entity_type: node
+bundle: ess
+label: Month
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ess_month: ess_month
+    sort:
+      field: _none
+field_type: entity_reference

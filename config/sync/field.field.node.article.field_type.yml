@@ -1,0 +1,23 @@
+uuid: 69f531b6-6f5e-4f35-a6c0-d6c267269baf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_type
+    - node.type.article
+  module:
+    - options
+id: node.article.field_type
+field_name: field_type
+entity_type: node
+bundle: article
+label: Type
+description: 'Choose blog type will display a icon correspond at each article'
+required: false
+translatable: true
+default_value:
+  -
+    value: fa-pencil
+default_value_callback: ''
+settings: {  }
+field_type: list_string

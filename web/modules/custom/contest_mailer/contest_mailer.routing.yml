@@ -1,0 +1,7 @@
+contest_mailer.icontest:
+  path: '/icontest'
+  defaults:
+    _controller: '\Drupal\contest_mailer\Controller\ContestMailerController::icontestCallback'
+    _title: 'iContest'
+  requirements:
+    _permission: 'icontest access'

@@ -1,0 +1,92 @@
+uuid: a6631085-b35c-4836-85d5-6dc9c819025d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_deals.default
+    - field.field.node.deals.body
+    - field.field.node.deals.comment_node_deals
+    - field.field.node.deals.field_coupon_code
+    - field.field.node.deals.field_deals_image
+    - field.field.node.deals.field_featured_content_homepage
+    - field.field.node.deals.field_homepage_title
+    - field.field.node.deals.field_redirect
+    - field.field.node.deals.field_shop_from_this_url
+    - node.type.deals
+  module:
+    - comment
+    - link
+    - options
+    - text
+    - user
+id: node.deals.default
+targetEntityType: node
+bundle: deals
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_deals:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_coupon_code:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_homepage_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_shop_from_this_url:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_deals_image: true

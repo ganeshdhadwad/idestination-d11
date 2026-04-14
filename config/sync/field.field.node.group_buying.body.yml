@@ -1,0 +1,24 @@
+uuid: 1d517caa-7a98-4428-b69e-c5906075e7d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.group_buying
+  module:
+    - text
+id: node.group_buying.body
+field_name: body
+entity_type: node
+bundle: group_buying
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

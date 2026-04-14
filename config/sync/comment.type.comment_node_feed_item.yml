@@ -1,0 +1,8 @@
+uuid: 09ab3351-b6eb-4fc1-b75e-2fa032201b7f
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_feed_item
+label: 'Feed item comment'
+target_entity_type_id: node
+description: null

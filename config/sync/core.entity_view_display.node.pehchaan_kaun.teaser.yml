@@ -1,0 +1,41 @@
+uuid: e5228ed4-1aa3-4dae-8316-142d04b10df8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.pehchaan_kaun.comment_node_pehchaan_kaun
+    - field.field.node.pehchaan_kaun.field_featured_content_homepage
+    - field.field.node.pehchaan_kaun.field_homepage_title
+    - field.field.node.pehchaan_kaun.field_pehchan_kaun_images
+    - field.field.node.pehchaan_kaun.field_redirect
+    - node.type.pehchaan_kaun
+  module:
+    - image
+    - user
+id: node.pehchaan_kaun.teaser
+targetEntityType: node
+bundle: pehchaan_kaun
+mode: teaser
+content:
+  field_pehchan_kaun_images:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: masonry
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_pehchaan_kaun: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

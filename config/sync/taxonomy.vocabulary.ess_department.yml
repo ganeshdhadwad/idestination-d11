@@ -1,0 +1,9 @@
+uuid: da01c8e6-5e41-4a84-8c90-27dbe93baefb
+langcode: en
+status: true
+dependencies: {  }
+name: 'ESS Department'
+vid: ess_department
+description: null
+weight: 0
+new_revision: false

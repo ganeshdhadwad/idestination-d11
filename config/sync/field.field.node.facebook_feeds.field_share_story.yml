@@ -1,0 +1,19 @@
+uuid: f2fca34d-d630-471c-bf43-135ae9db83ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_share_story
+    - node.type.facebook_feeds
+id: node.facebook_feeds.field_share_story
+field_name: field_share_story
+entity_type: node
+bundle: facebook_feeds
+label: share_story
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

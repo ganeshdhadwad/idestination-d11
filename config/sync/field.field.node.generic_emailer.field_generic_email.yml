@@ -1,0 +1,21 @@
+uuid: 27032376-b07d-441e-a80e-a02c5a7217c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_generic_email
+    - node.type.generic_emailer
+  module:
+    - options
+id: node.generic_emailer.field_generic_email
+field_name: field_generic_email
+entity_type: node
+bundle: generic_emailer
+label: 'Generic Email'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

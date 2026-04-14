@@ -1,0 +1,15 @@
+uuid: 9c566b52-d274-41ca-9753-b2bdd4d0399c
+langcode: en
+status: true
+dependencies: {  }
+name: talent_and_news
+label: 'Talent and News'
+effects:
+  d171866f-8f11-46c3-857b-c98a075bdc60:
+    uuid: d171866f-8f11-46c3-857b-c98a075bdc60
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 366
+      height: 209
+      anchor: center-center

@@ -1,0 +1,31 @@
+uuid: cecb3317-d506-438a-b37c-618ded18a851
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:123ed91c-33e1-41a1-b0fd-c185273a25d4'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_60
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:123ed91c-33e1-41a1-b0fd-c185273a25d4'
+settings:
+  id: 'block_content:123ed91c-33e1-41a1-b0fd-c185273a25d4'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /ibuzz
+      /ibuzz/*
+      /more-ibuzz

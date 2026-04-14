@@ -1,0 +1,27 @@
+uuid: 5ead4414-34fa-4213-a7fe-05bf7dc24b73
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_gmc
+    - field.field.comment.comment_node_gmc.comment_body
+  module:
+    - text
+id: comment.comment_node_gmc.default
+targetEntityType: comment
+bundle: comment_node_gmc
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

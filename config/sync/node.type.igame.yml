@@ -1,0 +1,18 @@
+uuid: 080f7340-6f3a-47d3-b6f4-af27fb51350a
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: igame
+type: igame
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

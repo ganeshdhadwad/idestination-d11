@@ -1,0 +1,17 @@
+idestination_home.set_quarter:
+  title: 'Set Your Quarter'
+  route_name: idestination_home.set_quarter
+  parent: system.admin_config
+  weight: 10
+
+idestination_home.upcoming_events_setting:
+  title: 'Upcoming Events Setting'
+  route_name: idestination_home.upcoming_events_setting
+  parent: system.admin_config
+  weight: 11
+
+idestination_home.msg_count_download:
+  title: 'Message Count Download'
+  route_name: idestination_home.msg_count_download
+  parent: system.admin_config
+  weight: 12

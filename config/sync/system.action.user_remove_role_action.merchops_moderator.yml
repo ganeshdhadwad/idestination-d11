@@ -1,0 +1,14 @@
+uuid: fd003f5a-e53b-41a1-820d-cd9b8ca98315
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.merchops_moderator
+  module:
+    - user
+id: user_remove_role_action.merchops_moderator
+label: 'Remove the Merchops Moderator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: merchops_moderator

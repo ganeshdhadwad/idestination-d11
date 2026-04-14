@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * PMS - Performance Management System module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_cron().
+ *
+ * D7: pms_cron() - handles periodic PMS tasks.
+ */
+function pms_cron() {
+  // TODO: Migrate cron logic from D7 pms_cron().
+  // The D7 version handled periodic PMS-related tasks.
+}

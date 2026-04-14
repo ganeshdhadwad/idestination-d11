@@ -1,0 +1,23 @@
+uuid: d9c88a18-4e53-4200-a3ec-267c34e3f9e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_discounted_price
+    - node.type.group_buying
+id: node.group_buying.field_discounted_price
+field_name: field_discounted_price
+entity_type: node
+bundle: group_buying
+label: 'Discounted Price'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: 'Rs '
+  suffix: ''
+field_type: integer

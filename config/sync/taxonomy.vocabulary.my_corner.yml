@@ -1,0 +1,9 @@
+uuid: 09305a63-6368-4d02-86d2-e4210bfd9ed5
+langcode: en
+status: true
+dependencies: {  }
+name: 'My Corner'
+vid: my_corner
+description: null
+weight: 0
+new_revision: false

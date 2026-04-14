@@ -1,0 +1,39 @@
+uuid: 77d29003-824e-4364-9761-0e5ca0ffc737
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.hover_image
+    - field.field.node.team.body
+    - field.field.node.team.comment_node_team
+    - field.field.node.team.field_featured_content_homepage
+    - field.field.node.team.field_homepage_title
+    - field.field.node.team.field_redirect
+    - field.field.node.team.field_team_image
+    - node.type.team
+  module:
+    - text
+    - user
+id: node.team.hover_image
+targetEntityType: node
+bundle: team
+mode: hover_image
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_team: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_team_image: true

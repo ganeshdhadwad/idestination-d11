@@ -1,0 +1,8 @@
+uuid: 3d7d2468-51dc-42f8-97cc-85a04c3d9e50
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_todays_special
+label: 'Todays Special comment'
+target_entity_type_id: node
+description: null

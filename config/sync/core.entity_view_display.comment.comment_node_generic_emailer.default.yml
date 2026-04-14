@@ -1,0 +1,27 @@
+uuid: 976d5cc7-1e98-4928-bce7-5abaf1535e9f
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_generic_emailer
+    - field.field.comment.comment_node_generic_emailer.comment_body
+  module:
+    - text
+id: comment.comment_node_generic_emailer.default
+targetEntityType: comment
+bundle: comment_node_generic_emailer
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

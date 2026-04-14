@@ -1,0 +1,15 @@
+uuid: 63c2ea42-2f0a-4090-87a7-8ea0db9d0654
+langcode: en
+status: true
+dependencies: {  }
+name: pdp_image
+label: 'PDP Image'
+effects:
+  2b1afcac-610e-4b58-b49a-edcae0a2cf9f:
+    uuid: 2b1afcac-610e-4b58-b49a-edcae0a2cf9f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 390
+      height: 221
+      anchor: center-center

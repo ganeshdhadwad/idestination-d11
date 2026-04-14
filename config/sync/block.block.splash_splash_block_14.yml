@@ -1,0 +1,28 @@
+uuid: b1ae1652-9f74-4b21-9a28-4c2c36e7b0ce
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:23420126-2897-4fa0-91ff-24536eaa6603'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_14
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:23420126-2897-4fa0-91ff-24536eaa6603'
+settings:
+  id: 'block_content:23420126-2897-4fa0-91ff-24536eaa6603'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/33

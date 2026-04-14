@@ -1,0 +1,104 @@
+idestination_home.set_quarter:
+  path: '/set_date_quaterly'
+  defaults:
+    _form: '\Drupal\idestination_home\Form\SetQuarterForm'
+    _title: 'Set Your Quarter'
+  requirements:
+    _permission: 'access content'
+
+idestination_home.sent_receive_msg:
+  path: '/sent_receive_msg'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::sentReceiveMsg'
+    _title: 'Thank you / Sorry / Appreciation'
+  requirements:
+    _permission: 'administer idestination page'
+
+idestination_home.icount_login:
+  path: '/icount_login'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::icountLoginPage'
+    _title: 'icount'
+  requirements:
+    _access: 'TRUE'
+
+idestination_home.user_logout:
+  path: '/user-logout'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::userIcountLogout'
+    _title: 'user-logout'
+  requirements:
+    _access: 'TRUE'
+
+idestination_home.user_kitkat_logout:
+  path: '/user-kitkat-logout'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::userKitkatLogout'
+    _title: 'Logout Page'
+  requirements:
+    _access: 'TRUE'
+
+idestination_home.ikitkat:
+  path: '/ikitkat'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::ikitkatCallback'
+    _title: 'iKitkat'
+  requirements:
+    _permission: 'administer ikitkat page'
+
+idestination_home.todays_special:
+  path: '/todays_special'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::todaysSpecialPage'
+    _title: 'Todays Special'
+  requirements:
+    _permission: 'administer todays special page'
+
+idestination_home.msg_count_download:
+  path: '/msg_count_download'
+  defaults:
+    _form: '\Drupal\idestination_home\Form\MsgCountDownloadForm'
+    _title: 'Message Count Download Form'
+  requirements:
+    _permission: 'administer message count download page'
+
+idestination_home.birthday_anniversary_email:
+  path: '/birthday_anniversary_email'
+  defaults:
+    _form: '\Drupal\idestination_home\Form\BirthdayAnniversaryEmailForm'
+    _title: 'Birthday Anniversary Email'
+  requirements:
+    _access: 'TRUE'
+
+idestination_home.node_like:
+  path: '/nodelike/{node}'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::nodeLikeCallback'
+    _title: ''
+  requirements:
+    _permission: 'administer node like page'
+    node: \d+
+
+idestination_home.iconference:
+  path: '/iconference'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::iconferenceCallback'
+    _title: 'iConference'
+  requirements:
+    _permission: 'administer iconference page'
+
+idestination_home.todays_special_cron:
+  path: '/todays_special_updated_cron'
+  defaults:
+    _controller: '\Drupal\idestination_home\Controller\HomeController::todaysSpecialUpdatedCron'
+    _title: ''
+  requirements:
+    _access: 'TRUE'
+
+idestination_home.upcoming_events_setting:
+  path: '/upcoming_events_setting'
+  defaults:
+    _form: '\Drupal\idestination_home\Form\UpcomingEventsSettingForm'
+    _title: 'Upcoming Events Setting'
+  requirements:
+    _permission: 'administer idestination page'

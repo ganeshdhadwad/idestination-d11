@@ -1,0 +1,23 @@
+uuid: 605b70f6-ae9b-4358-bd60-86849c60842d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_send_email
+    - node.type.merch_ops_projects
+id: node.merch_ops_projects.field_send_email
+field_name: field_send_email
+entity_type: node
+bundle: merch_ops_projects
+label: 'Send Email'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'yes'
+  off_label: 'no'
+field_type: boolean

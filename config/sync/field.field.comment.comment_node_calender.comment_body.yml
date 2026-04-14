@@ -1,0 +1,22 @@
+uuid: 6a6ae0b4-47fe-4a30-9cfb-710cc29f77da
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_calender
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_calender.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_calender
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

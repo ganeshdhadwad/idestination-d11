@@ -1,0 +1,9 @@
+uuid: 3764d065-74a8-49cb-acd8-9476e590776f
+langcode: en
+status: true
+dependencies: {  }
+name: 'Product Category'
+vid: product_category
+description: 'Categories of Product'
+weight: 0
+new_revision: false

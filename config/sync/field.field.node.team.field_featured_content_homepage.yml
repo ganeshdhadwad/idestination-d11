@@ -1,0 +1,21 @@
+uuid: 91c8535b-367e-46f8-9483-1f81b78b90db
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.team
+  module:
+    - options
+id: node.team.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: team
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

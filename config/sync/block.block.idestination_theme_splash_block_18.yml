@@ -1,0 +1,28 @@
+uuid: ee8ae3a9-cc4b-4355-8de4-2f816de879cd
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:822d6cd1-7647-469f-affc-9a762735529f'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_18
+theme: idestination_theme
+region: content
+weight: -76
+provider: null
+plugin: 'block_content:822d6cd1-7647-469f-affc-9a762735529f'
+settings:
+  id: 'block_content:822d6cd1-7647-469f-affc-9a762735529f'
+  label: ''
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contact

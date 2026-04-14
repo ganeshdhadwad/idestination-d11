@@ -1,0 +1,48 @@
+uuid: 60459e4b-ed63-4052-82be-d9b6050a57fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.hover_image
+    - field.field.node.merch_ops_projects.body
+    - field.field.node.merch_ops_projects.comment_node_merch_ops_project
+    - field.field.node.merch_ops_projects.field_document_type
+    - field.field.node.merch_ops_projects.field_merchops_categories
+    - field.field.node.merch_ops_projects.field_merchops_file
+    - field.field.node.merch_ops_projects.field_merchops_project_date
+    - field.field.node.merch_ops_projects.field_merchops_project_departmen
+    - field.field.node.merch_ops_projects.field_merchops_project_image
+    - field.field.node.merch_ops_projects.field_merchops_project_type
+    - field.field.node.merch_ops_projects.field_merchops_section
+    - field.field.node.merch_ops_projects.field_noticeboard
+    - field.field.node.merch_ops_projects.field_project_file
+    - field.field.node.merch_ops_projects.field_send_email
+    - field.field.node.merch_ops_projects.field_team_tag
+    - node.type.merch_ops_projects
+  module:
+    - user
+id: node.merch_ops_projects.hover_image
+targetEntityType: node
+bundle: merch_ops_projects
+mode: hover_image
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_merch_ops_project: true
+  field_document_type: true
+  field_merchops_categories: true
+  field_merchops_file: true
+  field_merchops_project_date: true
+  field_merchops_project_departmen: true
+  field_merchops_project_image: true
+  field_merchops_project_type: true
+  field_merchops_section: true
+  field_noticeboard: true
+  field_project_file: true
+  field_send_email: true
+  field_team_tag: true

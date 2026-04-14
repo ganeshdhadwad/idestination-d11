@@ -1,0 +1,28 @@
+uuid: 29e19b03-6f1a-4e63-bb58-1771b778e7e6
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:23420126-2897-4fa0-91ff-24536eaa6603'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_14
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:23420126-2897-4fa0-91ff-24536eaa6603'
+settings:
+  id: 'block_content:23420126-2897-4fa0-91ff-24536eaa6603'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/33

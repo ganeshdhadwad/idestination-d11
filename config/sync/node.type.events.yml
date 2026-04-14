@@ -1,0 +1,18 @@
+uuid: 90ebe3d5-cc61-4197-a86c-2c55d8cbb942
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: Events
+type: events
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

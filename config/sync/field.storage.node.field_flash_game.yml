@@ -1,0 +1,23 @@
+uuid: d0bc2794-c2d5-4524-8f13-3e35be58e7f3
+langcode: und
+status: true
+dependencies:
+  module:
+    - file
+    - node
+id: node.field_flash_game
+field_name: field_flash_game
+entity_type: node
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

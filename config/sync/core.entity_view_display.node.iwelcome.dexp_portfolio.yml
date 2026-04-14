@@ -1,0 +1,39 @@
+uuid: 26ba1da7-9645-483b-b82d-a8aab9bb23f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.iwelcome.body
+    - field.field.node.iwelcome.comment_node_iwelcome
+    - field.field.node.iwelcome.field_iwelcome_presentation
+    - field.field.node.iwelcome.field_welcome_presentation_thumb
+    - node.type.iwelcome
+  module:
+    - image
+    - user
+id: node.iwelcome.dexp_portfolio
+targetEntityType: node
+bundle: iwelcome
+mode: dexp_portfolio
+content:
+  field_welcome_presentation_thumb:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_iwelcome: true
+  field_iwelcome_presentation: true

@@ -1,0 +1,9 @@
+uuid: cb4e096e-51c6-4127-8248-9d7e764d2b2e
+langcode: en
+status: true
+dependencies: {  }
+name: Department
+vid: department
+description: null
+weight: 0
+new_revision: false

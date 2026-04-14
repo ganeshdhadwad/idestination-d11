@@ -1,0 +1,24 @@
+uuid: a5a15656-8de2-4e47-89ee-1e544c0b4989
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.iwelcome
+  module:
+    - text
+id: node.iwelcome.body
+field_name: body
+entity_type: node
+bundle: iwelcome
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

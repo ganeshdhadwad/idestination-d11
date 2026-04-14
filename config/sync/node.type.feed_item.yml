@@ -1,0 +1,11 @@
+uuid: fa3633d3-c812-4873-8f67-626c6ff1128e
+langcode: en
+status: true
+dependencies: {  }
+name: 'Feed item'
+type: feed_item
+description: 'This content type is being used for automatically aggregated content from feeds.'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

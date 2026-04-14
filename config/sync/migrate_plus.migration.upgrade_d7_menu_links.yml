@@ -1,0 +1,160 @@
+uuid: 0a770998-36f5-46d4-8f9b-4354f0ff174c
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_menu_links
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'Menu links'
+source:
+  plugin: menu_link
+  constants:
+    bundle: menu_link_content
+process:
+  skip_translation:
+    -
+      plugin: skip_on_empty
+      method: row
+      source: skip_translation
+  id:
+    -
+      plugin: get
+      source: mlid
+  langcode:
+    -
+      plugin: default_value
+      source: language
+      default_value: und
+  bundle:
+    -
+      plugin: get
+      source: constants/bundle
+  title:
+    -
+      plugin: get
+      source: link_title
+  description:
+    -
+      plugin: get
+      source: description
+  menu_name:
+    -
+      plugin: migration_lookup
+      migration: upgrade_d7_menu
+      source: menu_name
+    -
+      plugin: skip_on_empty
+      method: row
+  link/uri:
+    -
+      plugin: link_uri
+      source: link_path
+  link/options:
+    -
+      plugin: get
+      source: options
+  route:
+    -
+      plugin: route
+      source:
+        - link_path
+        - options
+  route_name:
+    -
+      plugin: get
+      source: '@route/route_name'
+  route_parameters:
+    -
+      plugin: get
+      source: '@route/route_parameters'
+  url:
+    -
+      plugin: get
+      source: '@route/url'
+  options:
+    -
+      plugin: get
+      source: '@route/options'
+  external:
+    -
+      plugin: get
+      source: external
+  weight:
+    -
+      plugin: get
+      source: weight
+  expanded:
+    -
+      plugin: get
+      source: expanded
+  enabled:
+    -
+      plugin: get
+      source: enabled
+  parent:
+    -
+      plugin: menu_link_parent
+      source:
+        - plid
+        - '@menu_name'
+        - parent_link_path
+  changed:
+    -
+      plugin: get
+      source: updated
+destination:
+  plugin: 'entity:menu_link_content'
+  no_stub: true
+idMap: {  }
+migration_dependencies:
+  required:
+    - upgrade_d7_menu
+  optional:
+    - upgrade_d7_node_complete_article
+    - upgrade_d7_node_complete_calender
+    - upgrade_d7_node_complete_clients
+    - upgrade_d7_node_complete_contest
+    - upgrade_d7_node_complete_deals
+    - upgrade_d7_node_complete_dexp_portfolio
+    - upgrade_d7_node_complete_emailer_content
+    - upgrade_d7_node_complete_ess
+    - upgrade_d7_node_complete_events
+    - upgrade_d7_node_complete_facebook_feeds
+    - upgrade_d7_node_complete_feed
+    - upgrade_d7_node_complete_feed_item
+    - upgrade_d7_node_complete_forum
+    - upgrade_d7_node_complete_generic_emailer
+    - upgrade_d7_node_complete_gmc
+    - upgrade_d7_node_complete_group_buying
+    - upgrade_d7_node_complete_homepage_banner
+    - upgrade_d7_node_complete_ibuzz
+    - upgrade_d7_node_complete_icount
+    - upgrade_d7_node_complete_igame
+    - upgrade_d7_node_complete_iksula_channel
+    - upgrade_d7_node_complete_induction_slides
+    - upgrade_d7_node_complete_inotes
+    - upgrade_d7_node_complete_iservices
+    - upgrade_d7_node_complete_iwelcome
+    - upgrade_d7_node_complete_latest_news
+    - upgrade_d7_node_complete_merch_ops_projects
+    - upgrade_d7_node_complete_page
+    - upgrade_d7_node_complete_pehchaan_kaun
+    - upgrade_d7_node_complete_product_display
+    - upgrade_d7_node_complete_rewards_and_recognition
+    - upgrade_d7_node_complete_self_learning
+    - upgrade_d7_node_complete_social_events
+    - upgrade_d7_node_complete_talent
+    - upgrade_d7_node_complete_team
+    - upgrade_d7_node_complete_team_hierarchy
+    - upgrade_d7_node_complete_test_content
+    - upgrade_d7_node_complete_todays_special
+    - upgrade_d7_node_complete_training_videos
+    - upgrade_d7_node_complete_upload_your_picture
+    - upgrade_d7_node_complete_youtube_intro_videos
+    - upgrade_d7_menu
+include: null

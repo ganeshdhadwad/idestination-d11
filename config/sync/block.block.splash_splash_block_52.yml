@@ -1,0 +1,31 @@
+uuid: 581d3965-a212-40b8-b5a5-f53ef9dc9863
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:65a86171-4485-47ab-9603-4bfc4ec9c18b'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_52
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:65a86171-4485-47ab-9603-4bfc4ec9c18b'
+settings:
+  id: 'block_content:65a86171-4485-47ab-9603-4bfc4ec9c18b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /group-buying
+      /group-buying/*
+      /optin-user-list

@@ -1,0 +1,33 @@
+uuid: 26b544bb-0259-4376-b02f-725ba8c50bbd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.comment_node_merch_ops_project
+    - node.type.merch_ops_projects
+  module:
+    - comment
+id: node.merch_ops_projects.comment_node_merch_ops_project
+field_name: comment_node_merch_ops_project
+entity_type: node
+bundle: merch_ops_projects
+label: Comments
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    status: 2
+    cid: 0
+    last_comment_timestamp: 0
+    last_comment_name: null
+    last_comment_uid: 0
+    comment_count: 0
+default_value_callback: ''
+settings:
+  default_mode: 1
+  per_page: 50
+  anonymous: 0
+  form_location: true
+  preview: 1
+field_type: comment

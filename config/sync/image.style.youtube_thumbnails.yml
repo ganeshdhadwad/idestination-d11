@@ -1,0 +1,15 @@
+uuid: c33257fb-af76-4cfe-8b19-5be3e08bfbec
+langcode: en
+status: true
+dependencies: {  }
+name: youtube_thumbnails
+label: 'youtube thumbnails'
+effects:
+  da9cef38-0c8c-47eb-90ff-e1b6befe6616:
+    uuid: da9cef38-0c8c-47eb-90ff-e1b6befe6616
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: 480
+      upscale: false

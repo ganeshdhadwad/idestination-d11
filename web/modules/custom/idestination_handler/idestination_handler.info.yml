@@ -1,0 +1,11 @@
+name: 'iDestination Handler'
+type: module
+description: 'Custom Views handlers, organisation hierarchy, event gallery, and image download features.'
+package: iDestination
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:views
+  - drupal:taxonomy
+  - drupal:block

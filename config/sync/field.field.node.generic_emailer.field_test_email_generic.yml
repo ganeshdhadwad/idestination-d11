@@ -1,0 +1,32 @@
+uuid: 8efe7a27-fd5d-4800-8946-6a1ca95cf375
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_test_email_generic
+    - node.type.generic_emailer
+id: node.generic_emailer.field_test_email_generic
+field_name: field_test_email_generic
+entity_type: node
+bundle: generic_emailer
+label: 'Test Email Generic'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    view:
+      view_name: user_reference
+      display_name: entityreference_1
+      args: {  }
+    behaviors:
+      views-select-list:
+        status: 0
+field_type: entity_reference

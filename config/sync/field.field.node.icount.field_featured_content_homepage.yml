@@ -1,0 +1,21 @@
+uuid: ea60acbf-9bd8-4dec-b151-adc6fc37785f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.icount
+  module:
+    - options
+id: node.icount.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: icount
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

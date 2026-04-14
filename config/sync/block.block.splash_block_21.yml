@@ -1,0 +1,28 @@
+uuid: 77061711-2dd6-4a0e-a8ec-9949e315b03a
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:66b27741-4111-499d-98f1-21edcd09fc86'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_21
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:66b27741-4111-499d-98f1-21edcd09fc86'
+settings:
+  id: 'block_content:66b27741-4111-499d-98f1-21edcd09fc86'
+  label: 'My Eductions'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/40

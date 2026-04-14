@@ -1,0 +1,33 @@
+uuid: 6422865b-a3ba-449d-b3bd-4543401fe8b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_feed_item.default
+    - field.field.node.feed_item.comment_node_feed_item
+    - field.field.node.feed_item.field_feed_item_description
+    - node.type.feed_item
+  module:
+    - comment
+    - user
+id: node.feed_item.default
+targetEntityType: node
+bundle: feed_item
+mode: default
+content:
+  comment_node_feed_item:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_feed_item_description: true

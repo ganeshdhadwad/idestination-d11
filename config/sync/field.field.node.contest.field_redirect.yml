@@ -1,0 +1,19 @@
+uuid: 350cbc76-556b-4af1-bcb2-9c8fb2833f6b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.contest
+id: node.contest.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: contest
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

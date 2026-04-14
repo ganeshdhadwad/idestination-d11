@@ -1,0 +1,33 @@
+uuid: aadf99f2-e1d9-4595-b4b7-0e5c057e8a76
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_profile_picture
+  module:
+    - image
+    - user
+id: user.user.field_profile_picture
+field_name: field_profile_picture
+entity_type: user
+bundle: user
+label: 'Profile Picture'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: 'png gif jpg jpeg'
+  max_filesize: ''
+  max_resolution: 800x800
+  min_resolution: ''
+  alt_field: false
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image: 0
+field_type: image

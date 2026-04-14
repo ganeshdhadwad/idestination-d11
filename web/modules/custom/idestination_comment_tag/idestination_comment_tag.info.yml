@@ -1,0 +1,8 @@
+name: 'iDestination Comment Tag'
+type: module
+description: 'Allows users to tag other users in comments using @ mentions and sends email notifications.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:comment
+  - drupal:user

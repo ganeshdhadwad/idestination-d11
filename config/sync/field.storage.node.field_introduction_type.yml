@@ -1,0 +1,27 @@
+uuid: af22b5c0-16c3-4231-99a6-a1a8fe5f60de
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_introduction_type
+field_name: field_introduction_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'ppt '
+      label: ' PPT'
+    -
+      value: 'video '
+      label: ' VIDEO'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

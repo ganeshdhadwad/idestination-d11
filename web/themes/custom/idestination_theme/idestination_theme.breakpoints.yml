@@ -1,0 +1,41 @@
+idestination_theme.xs:
+  label: 'Extra Small'
+  mediaQuery: ''
+  weight: 0
+  multipliers:
+    - 1x
+
+idestination_theme.sm:
+  label: 'Small'
+  mediaQuery: '(min-width: 576px)'
+  weight: 1
+  multipliers:
+    - 1x
+
+idestination_theme.md:
+  label: 'Medium'
+  mediaQuery: '(min-width: 768px)'
+  weight: 2
+  multipliers:
+    - 1x
+
+idestination_theme.lg:
+  label: 'Large'
+  mediaQuery: '(min-width: 992px)'
+  weight: 3
+  multipliers:
+    - 1x
+
+idestination_theme.xl:
+  label: 'Extra Large'
+  mediaQuery: '(min-width: 1200px)'
+  weight: 4
+  multipliers:
+    - 1x
+
+idestination_theme.xxl:
+  label: 'Extra Extra Large'
+  mediaQuery: '(min-width: 1400px)'
+  weight: 5
+  multipliers:
+    - 1x

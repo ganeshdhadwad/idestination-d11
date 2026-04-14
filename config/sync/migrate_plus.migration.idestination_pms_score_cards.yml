@@ -1,0 +1,32 @@
+uuid: d33e7218-da42-4418-ade0-aca0f3895bd1
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: aVx3aUsDuJ8MwdHb9c6drBT_NF4fNjgqtiNJYzHl1jI
+id: idestination_pms_score_cards
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - iDestination
+  - PMS
+migration_group: idestination_custom
+label: 'Migrate PMS Score Cards from D7'
+source:
+  plugin: pms_score_card
+  key: migrate
+process:
+  id: id
+  score_card_name: score_card_name
+  score_card_weight: score_card_weight
+  score_card_status: score_card_status
+destination:
+  plugin: table
+  table_name: pms_score_card
+  id_fields:
+    id:
+      type: integer
+migration_dependencies: {  }
+include: null

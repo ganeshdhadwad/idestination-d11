@@ -1,0 +1,162 @@
+uuid: 62670951-cc7f-411a-b257-91701fb91f95
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.filtered_html
+    - filter.format.full_html
+    - filter.format.iframe
+    - node.type.article
+    - node.type.calender
+    - node.type.contest
+    - node.type.dexp_portfolio
+    - node.type.group_buying
+    - node.type.ibuzz
+    - node.type.iksula_channel
+    - node.type.induction_slides
+    - node.type.merch_ops_projects
+    - node.type.page
+    - node.type.pehchaan_kaun
+    - node.type.self_learning
+    - node.type.social_events
+    - node.type.talent
+    - node.type.team
+    - node.type.upload_your_picture
+    - node.type.youtube_intro_videos
+  module:
+    - block
+    - comment
+    - contextual
+    - filter
+    - image
+    - node
+    - path
+    - search
+    - shortcut
+    - system
+    - taxonomy
+    - toolbar
+    - views_ui
+_core:
+  default_config_hash: OeKGIkmZA_c-t6QLH81WNQx8gDCc1MRmxaTuQgxBByU
+id: administrator
+label: administrator
+weight: 2
+is_admin: true
+permissions:
+  - 'access administration pages'
+  - 'access comments'
+  - 'access content'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access site in maintenance mode'
+  - 'access site reports'
+  - 'access toolbar'
+  - 'access user profiles'
+  - 'administer actions'
+  - 'administer blocks'
+  - 'administer comments'
+  - 'administer content types'
+  - 'administer filters'
+  - 'administer image styles'
+  - 'administer menu'
+  - 'administer modules'
+  - 'administer nodes'
+  - 'administer permissions'
+  - 'administer search'
+  - 'administer shortcuts'
+  - 'administer site configuration'
+  - 'administer software updates'
+  - 'administer taxonomy'
+  - 'administer themes'
+  - 'administer url aliases'
+  - 'administer users'
+  - 'administer views'
+  - 'bypass node access'
+  - 'cancel account'
+  - 'change own username'
+  - 'create article content'
+  - 'create calender content'
+  - 'create dexp_portfolio content'
+  - 'create group_buying content'
+  - 'create ibuzz content'
+  - 'create iksula_channel content'
+  - 'create induction_slides content'
+  - 'create merch_ops_projects content'
+  - 'create page content'
+  - 'create pehchaan_kaun content'
+  - 'create self_learning content'
+  - 'create url aliases'
+  - 'create youtube_intro_videos content'
+  - 'customize shortcut links'
+  - 'delete any article content'
+  - 'delete any calender content'
+  - 'delete any contest content'
+  - 'delete any dexp_portfolio content'
+  - 'delete any group_buying content'
+  - 'delete any ibuzz content'
+  - 'delete any iksula_channel content'
+  - 'delete any induction_slides content'
+  - 'delete any merch_ops_projects content'
+  - 'delete any page content'
+  - 'delete any pehchaan_kaun content'
+  - 'delete any self_learning content'
+  - 'delete any social_events content'
+  - 'delete any talent content'
+  - 'delete any team content'
+  - 'delete any upload_your_picture content'
+  - 'delete any youtube_intro_videos content'
+  - 'delete own article content'
+  - 'delete own calender content'
+  - 'delete own contest content'
+  - 'delete own dexp_portfolio content'
+  - 'delete own group_buying content'
+  - 'delete own ibuzz content'
+  - 'delete own iksula_channel content'
+  - 'delete own induction_slides content'
+  - 'delete own merch_ops_projects content'
+  - 'delete own page content'
+  - 'delete own pehchaan_kaun content'
+  - 'delete own self_learning content'
+  - 'delete own youtube_intro_videos content'
+  - 'edit any article content'
+  - 'edit any calender content'
+  - 'edit any contest content'
+  - 'edit any dexp_portfolio content'
+  - 'edit any group_buying content'
+  - 'edit any ibuzz content'
+  - 'edit any iksula_channel content'
+  - 'edit any induction_slides content'
+  - 'edit any merch_ops_projects content'
+  - 'edit any page content'
+  - 'edit any pehchaan_kaun content'
+  - 'edit any self_learning content'
+  - 'edit any talent content'
+  - 'edit any team content'
+  - 'edit any upload_your_picture content'
+  - 'edit any youtube_intro_videos content'
+  - 'edit own article content'
+  - 'edit own calender content'
+  - 'edit own comments'
+  - 'edit own dexp_portfolio content'
+  - 'edit own group_buying content'
+  - 'edit own ibuzz content'
+  - 'edit own iksula_channel content'
+  - 'edit own induction_slides content'
+  - 'edit own merch_ops_projects content'
+  - 'edit own page content'
+  - 'edit own pehchaan_kaun content'
+  - 'edit own self_learning content'
+  - 'edit own talent content'
+  - 'edit own youtube_intro_videos content'
+  - 'post comments'
+  - 'search content'
+  - 'select account cancellation method'
+  - 'skip comment approval'
+  - 'switch shortcut sets'
+  - 'use advanced search'
+  - 'use text format filtered_html'
+  - 'use text format full_html'
+  - 'use text format iframe'
+  - 'view own unpublished content'
+  - 'view the administration theme'

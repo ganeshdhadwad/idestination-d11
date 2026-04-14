@@ -1,0 +1,15 @@
+uuid: 042c1bf1-9d4a-40a0-8740-932e8d4ab5ee
+langcode: en
+status: true
+dependencies: {  }
+name: detail_page
+label: 'Detail page'
+effects:
+  a116eb11-9a25-4191-8cf5-2bdba5b2acb3:
+    uuid: a116eb11-9a25-4191-8cf5-2bdba5b2acb3
+    id: image_scale
+    weight: 1
+    data:
+      width: 640
+      height: null
+      upscale: true

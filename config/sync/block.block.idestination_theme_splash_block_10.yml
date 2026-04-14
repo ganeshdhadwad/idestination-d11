@@ -1,0 +1,30 @@
+uuid: 6a4b7064-4940-4019-ab8e-aeb5fd19aac7
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_10
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+settings:
+  id: 'block_content:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /awards-achievements
+      /awards-and-achievement/*

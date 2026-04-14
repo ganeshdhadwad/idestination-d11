@@ -1,0 +1,21 @@
+uuid: a2a81da8-ca01-4f6b-99fa-bc98ba68ba19
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_merchops_team
+  module:
+    - options
+    - user
+id: user.user.field_merchops_team
+field_name: field_merchops_team
+entity_type: user
+bundle: user
+label: Team
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

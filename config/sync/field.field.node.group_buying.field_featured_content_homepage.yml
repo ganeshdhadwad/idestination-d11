@@ -1,0 +1,21 @@
+uuid: 9684b81a-b541-42d3-8534-3d9bf5807706
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.group_buying
+  module:
+    - options
+id: node.group_buying.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: group_buying
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

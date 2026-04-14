@@ -1,0 +1,57 @@
+@font-face{
+    font-family: 'Proxima Nova';
+    src: url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.eot'),
+        url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.svg'),
+        url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.ttf'),
+        url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.woff'),
+        url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.woff2');
+}
+body{
+	font-family: 'Proxima Nova' !important;
+	font-size: 13px;
+  	font-weight: 400;
+ }
+  .ui-dialog.ui-widget.ui-widget-content.ui-corner-all.ui-front.ui-draggable.ui-resizable.ui-dialog-buttons {
+    position: fixed!important;
+    left: 50%!important;
+    top: 50%!important;
+    transform: translate(-50%,-50%);
+    width: 300px!important;
+    background: #fff!important;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid #ccc;
+}
+.ui-widget-header {
+    border: 0;
+    background: transparent;
+    color: #222;
+    font-weight: 400;
+    margin: 0 0 10px;
+    border-bottom: 1px solid #ccc;
+    border-radius: 0!important;
+    padding: 0 0 10px;
+}
+div#dialog {
+    border: 0;
+    background: transparent;
+    min-height: inherit!important;
+    margin: 0 0 20px;
+}
+.ui-widget-content {
+    border: 0;
+    background: transparent;
+    color: #222;
+}
+.ui-icon, .ui-widget-content .ui-icon {
+	display: none;
+}
+.ui-widget button {
+    border: 0;
+    background: #ccc;
+    margin: 0 10px;
+    padding: 0px 20px;
+}
+.ui-resizable-handle.ui-resizable-se.ui-icon.ui-icon-gripsmall-diagonal-se {
+    display: none!important;
+}

@@ -1,0 +1,7 @@
+ess access:
+  title: 'Administer ESS Page'
+  description: 'ESS Page Permission'
+
+ess display access:
+  title: 'Administer ESS display Page'
+  description: 'ESS display Page Permission'

@@ -1,0 +1,23 @@
+uuid: 3c25bc5e-74f3-4b2e-8ff6-0abc5f5cef46
+langcode: und
+status: true
+dependencies:
+  module:
+    - file
+    - node
+id: node.field_word_file
+field_name: field_word_file
+entity_type: node
+type: file
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+module: file
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

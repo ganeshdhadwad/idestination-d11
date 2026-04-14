@@ -1,0 +1,11 @@
+uuid: cb7f8d78-c2fe-4687-9959-0ac28e0ef429
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.medium
+label: medium
+description: null
+targetEntityType: node
+cache: true

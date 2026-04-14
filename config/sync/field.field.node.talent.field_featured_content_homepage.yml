@@ -1,0 +1,21 @@
+uuid: 660d54ae-16e0-41cb-a276-5cc177286bad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.talent
+  module:
+    - options
+id: node.talent.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: talent
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

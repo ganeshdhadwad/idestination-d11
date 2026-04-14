@@ -1,0 +1,8 @@
+uuid: e2561f30-36e0-422b-81a7-8df849e029f2
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_social_events
+label: 'Social Events comment'
+target_entity_type_id: node
+description: null

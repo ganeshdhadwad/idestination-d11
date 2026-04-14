@@ -1,0 +1,8 @@
+uuid: 446f3caf-93e2-4deb-9402-7433b9221d5f
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_contest
+label: 'Contest comment'
+target_entity_type_id: node
+description: null

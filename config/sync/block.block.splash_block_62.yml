@@ -1,0 +1,32 @@
+uuid: 878f5d35-3f29-48e3-a773-d9a737f5e2c4
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:dde5649c-41b8-4c64-9547-04406890949f'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_62
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:dde5649c-41b8-4c64-9547-04406890949f'
+settings:
+  id: 'block_content:dde5649c-41b8-4c64-9547-04406890949f'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /events
+      /events/*
+      /all_events
+      /all_events/*

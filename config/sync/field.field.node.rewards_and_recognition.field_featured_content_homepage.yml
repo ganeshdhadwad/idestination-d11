@@ -1,0 +1,21 @@
+uuid: 6e794c9a-c229-4cca-aced-37e15d4ca019
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.rewards_and_recognition
+  module:
+    - options
+id: node.rewards_and_recognition.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: rewards_and_recognition
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

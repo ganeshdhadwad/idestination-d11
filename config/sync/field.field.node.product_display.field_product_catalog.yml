@@ -1,0 +1,26 @@
+uuid: bf8cc00b-7db6-48e6-8d22-12a67e8580b3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_product_catalog
+    - node.type.product_display
+    - taxonomy.vocabulary.product_category
+id: node.product_display.field_product_catalog
+field_name: field_product_catalog
+entity_type: node
+bundle: product_display
+label: 'Product Catalog'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      product_category: product_category
+    sort:
+      field: _none
+field_type: entity_reference

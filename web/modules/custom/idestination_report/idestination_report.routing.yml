@@ -1,0 +1,23 @@
+idestination_report.custom_report:
+  path: '/idestination_custom_report'
+  defaults:
+    _controller: '\Drupal\idestination_report\Controller\ReportController::reportCallback'
+    _title: 'Idestination Reports'
+  requirements:
+    _permission: 'access idestination reports'
+
+idestination_report.win_cash_report:
+  path: '/contest/win_cash/report'
+  defaults:
+    _controller: '\Drupal\idestination_report\Controller\ReportController::winCashReport'
+    _title: 'Contest to Win Cash Report'
+  requirements:
+    _permission: 'access idestination reports'
+
+idestination_report.win_cash_settings:
+  path: '/contest/win_cash/report/settings'
+  defaults:
+    _form: '\Drupal\idestination_report\Form\WinCashReportSettingForm'
+    _title: 'Win cash setting form'
+  requirements:
+    _permission: 'win cash setting form'

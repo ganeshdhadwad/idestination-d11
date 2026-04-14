@@ -1,0 +1,21 @@
+uuid: 85aed748-dcb6-46d2-9ef0-d860c3f92951
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.self_learning
+  module:
+    - options
+id: node.self_learning.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: self_learning
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

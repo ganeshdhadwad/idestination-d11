@@ -1,0 +1,27 @@
+uuid: 64add3db-801f-4614-bd86-86f303d291e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_events
+    - field.field.comment.comment_node_events.comment_body
+  module:
+    - text
+id: comment.comment_node_events.default
+targetEntityType: comment
+bundle: comment_node_events
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

@@ -1,0 +1,21 @@
+uuid: aa0257b5-4a65-4f9b-b1d5-dc48daa1f204
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ibuzz_date
+    - node.type.ibuzz
+  module:
+    - datetime
+id: node.ibuzz.field_ibuzz_date
+field_name: field_ibuzz_date
+entity_type: node
+bundle: ibuzz
+label: 'ibuzz Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

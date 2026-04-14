@@ -1,0 +1,8 @@
+uuid: 64cfb927-e4a1-435d-838e-522bf62c4fdd
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_iwelcome
+label: 'iWelcome comment'
+target_entity_type_id: node
+description: null

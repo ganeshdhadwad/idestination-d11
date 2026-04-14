@@ -1,0 +1,27 @@
+uuid: 372f9cad-7b46-4a1f-9f62-4da8ba097383
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_todays_special
+    - field.field.comment.comment_node_todays_special.comment_body
+  module:
+    - text
+id: comment.comment_node_todays_special.default
+targetEntityType: comment
+bundle: comment_node_todays_special
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

@@ -1,0 +1,36 @@
+uuid: 22f2b792-74bc-4b82-9778-90fc1b15e70c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.training_videos.body
+    - field.field.node.training_videos.comment_node_training_videos
+    - field.field.node.training_videos.field_type_of_video
+    - field.field.node.training_videos.field_user_name
+    - node.type.training_videos
+  module:
+    - text
+    - user
+id: node.training_videos.teaser
+targetEntityType: node
+bundle: training_videos
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_training_videos: true
+  field_type_of_video: true
+  field_user_name: true

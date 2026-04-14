@@ -1,0 +1,67 @@
+uuid: 303f0d7f-1967-4d4d-9314-e825a0ee15f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_iksula_channel.default
+    - field.field.node.iksula_channel.body
+    - field.field.node.iksula_channel.comment_node_iksula_channel
+    - field.field.node.iksula_channel.field_featured_content_homepage
+    - field.field.node.iksula_channel.field_homepage_title
+    - field.field.node.iksula_channel.field_redirect
+    - node.type.iksula_channel
+  module:
+    - comment
+    - options
+    - text
+    - user
+id: node.iksula_channel.default
+targetEntityType: node
+bundle: iksula_channel
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  comment_node_iksula_channel:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_homepage_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

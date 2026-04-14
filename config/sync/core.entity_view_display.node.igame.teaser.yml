@@ -1,0 +1,34 @@
+uuid: afc91cd1-2fd2-4b5a-a093-f2d031c3f654
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.igame.body
+    - field.field.node.igame.comment_node_igame
+    - field.field.node.igame.field_flash_game
+    - node.type.igame
+  module:
+    - text
+    - user
+id: node.igame.teaser
+targetEntityType: node
+bundle: igame
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_igame: true
+  field_flash_game: true

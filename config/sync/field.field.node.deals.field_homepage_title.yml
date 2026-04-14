@@ -1,0 +1,19 @@
+uuid: 15c0c3ed-f973-4bec-8479-76d23da4d6e0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.deals
+id: node.deals.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: deals
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

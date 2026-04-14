@@ -1,0 +1,21 @@
+uuid: 193a31f3-2beb-4e08-b351-5de5c32c8aa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.calender
+  module:
+    - options
+id: node.calender.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: calender
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

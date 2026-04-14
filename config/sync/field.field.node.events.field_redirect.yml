@@ -1,0 +1,19 @@
+uuid: 5a3c7234-c9b6-4ed0-a733-c96b3b64a0ea
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.events
+id: node.events.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: events
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

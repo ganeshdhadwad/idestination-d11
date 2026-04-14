@@ -1,0 +1,8 @@
+uuid: 37b9ebfd-ed57-47ec-a063-fd78577565a7
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_rewards_and_recog
+label: 'Rewards and recognition comment'
+target_entity_type_id: node
+description: null

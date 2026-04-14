@@ -1,0 +1,48 @@
+uuid: 442f8d69-0b77-4083-9424-9893ba29488f
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: uOp32iM5d_mM5KuyFiwgyKCJnI4fmeUKUnpNrK-ohns
+id: idestination_pms_employee_scores
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - iDestination
+  - PMS
+migration_group: idestination_custom
+label: 'Migrate PMS Employee Scores from D7'
+source:
+  plugin: pms_employee_score
+  key: migrate
+process:
+  id: id
+  uid:
+    plugin: migration_lookup
+    migration: upgrade_d7_user
+    source: uid
+  score_card_id:
+    plugin: migration_lookup
+    migration: idestination_pms_score_cards
+    source: score_card_id
+  definition_id:
+    plugin: migration_lookup
+    migration: idestination_pms_score_definitions
+    source: definition_id
+  score: score
+  year: year
+  quarter: quarter
+destination:
+  plugin: table
+  table_name: pms_employee_score
+  id_fields:
+    id:
+      type: integer
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - idestination_pms_score_cards
+    - idestination_pms_score_definitions
+include: null

@@ -1,0 +1,8 @@
+uuid: 282b3d2c-dc65-4c78-a3e5-a9519be5b8a9
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_pehchaan_kaun
+label: 'Pehchaan Kaun comment'
+target_entity_type_id: node
+description: null

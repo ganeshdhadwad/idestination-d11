@@ -1,0 +1,37 @@
+id: idestination_pms_employee_scores
+label: 'Migrate PMS Employee Scores from D7'
+migration_group: idestination_custom
+migration_tags:
+  - 'iDestination'
+  - 'PMS'
+source:
+  plugin: pms_employee_score
+  key: migrate
+process:
+  id: id
+  uid:
+    plugin: migration_lookup
+    migration: upgrade_d7_user
+    source: uid
+  score_card_id:
+    plugin: migration_lookup
+    migration: idestination_pms_score_cards
+    source: score_card_id
+  definition_id:
+    plugin: migration_lookup
+    migration: idestination_pms_score_definitions
+    source: definition_id
+  score: score
+  year: year
+  quarter: quarter
+destination:
+  plugin: 'table'
+  table_name: 'pms_employee_score'
+  id_fields:
+    id:
+      type: integer
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - idestination_pms_score_cards
+    - idestination_pms_score_definitions

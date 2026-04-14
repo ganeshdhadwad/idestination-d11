@@ -1,0 +1,22 @@
+uuid: faa275a9-f0f3-4906-b482-cf242361e22e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_merchops_file
+    - node.type.merch_ops_projects
+  module:
+    - text
+id: node.merch_ops_projects.field_merchops_file
+field_name: field_merchops_file
+entity_type: node
+bundle: merch_ops_projects
+label: 'Update File'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,11 @@
+uuid: 2bcc92c8-467f-44d2-9f93-9e626110bba6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.large_title
+label: large_title
+description: null
+targetEntityType: node
+cache: true

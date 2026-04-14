@@ -1,0 +1,109 @@
+uuid: 3dad8028-a2a3-4b57-b25b-d2a0fd47328e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.inotes.body
+    - field.field.node.inotes.comment_node_inotes
+    - field.field.node.inotes.field_featured_content_homepage
+    - field.field.node.inotes.field_inotes_image
+    - field.field.node.inotes.field_ppt_file
+    - field.field.node.inotes.field_redirect
+    - image.style.thumbnail
+    - node.type.inotes
+  module:
+    - comment
+    - file
+    - image
+    - path
+    - text
+id: node.inotes.default
+targetEntityType: node
+bundle: inotes
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_inotes:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 43
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_inotes_image:
+    type: image_image
+    weight: 41
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_ppt_file:
+    type: file_generic
+    weight: 46
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 45
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

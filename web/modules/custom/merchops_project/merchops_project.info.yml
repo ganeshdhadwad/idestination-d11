@@ -1,0 +1,9 @@
+name: 'MerchOps Project'
+type: module
+description: 'Manages MerchOps projects with department-based access, understood/not-understood tracking, and email notifications.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:taxonomy

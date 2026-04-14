@@ -1,0 +1,27 @@
+uuid: 9a9377ca-e02d-4bac-bbf8-7dec390fa60d
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_iksula_channel
+    - field.field.comment.comment_node_iksula_channel.comment_body
+  module:
+    - text
+id: comment.comment_node_iksula_channel.default
+targetEntityType: comment
+bundle: comment_node_iksula_channel
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

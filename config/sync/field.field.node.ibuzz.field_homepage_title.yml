@@ -1,0 +1,19 @@
+uuid: ecd8508e-b0ab-4124-9020-df905ad46881
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.ibuzz
+id: node.ibuzz.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: ibuzz
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

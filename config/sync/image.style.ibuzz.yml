@@ -1,0 +1,15 @@
+uuid: 9157d957-4a5d-490d-acda-70c503886bc8
+langcode: en
+status: true
+dependencies: {  }
+name: ibuzz
+label: iBuzz
+effects:
+  2c261db7-a4db-423f-8c3c-1a0ea319a203:
+    uuid: 2c261db7-a4db-423f-8c3c-1a0ea319a203
+    id: image_scale
+    weight: 1
+    data:
+      width: 600
+      height: 600
+      upscale: false

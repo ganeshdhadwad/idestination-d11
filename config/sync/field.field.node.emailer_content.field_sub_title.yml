@@ -1,0 +1,24 @@
+uuid: da2d5c97-07b9-45cd-a055-f36c17d09b62
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sub_title
+    - node.type.emailer_content
+  module:
+    - text
+id: node.emailer_content.field_sub_title
+field_name: field_sub_title
+entity_type: node
+bundle: emailer_content
+label: 'Sub Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

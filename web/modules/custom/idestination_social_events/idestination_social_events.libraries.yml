@@ -1,0 +1,9 @@
+social_events:
+  js:
+    js/social_events.js: {}
+  css:
+    component:
+      css/events_picture.css: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

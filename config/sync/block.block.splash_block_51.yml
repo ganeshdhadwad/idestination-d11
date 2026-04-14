@@ -1,0 +1,28 @@
+uuid: d17f96bf-8a85-47a3-91d7-e3ecb1086a5b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:c7de83b0-4025-4705-aa01-cf69795d1996'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_51
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:c7de83b0-4025-4705-aa01-cf69795d1996'
+settings:
+  id: 'block_content:c7de83b0-4025-4705-aa01-cf69795d1996'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /content/events-calender

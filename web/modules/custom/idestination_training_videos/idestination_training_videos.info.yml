@@ -1,0 +1,8 @@
+name: 'iDestination Training Videos'
+type: module
+description: 'Manages POSH training video tracking - records start/end times for user video viewing.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:user

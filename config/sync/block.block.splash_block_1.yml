@@ -1,0 +1,23 @@
+uuid: 489906cd-695b-46b1-aa75-6bcab5ac6038
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  module:
+    - block_content
+  theme:
+    - olivero
+id: splash_block_1
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+settings:
+  id: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

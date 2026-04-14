@@ -1,0 +1,27 @@
+uuid: 1bd38b94-932e-4dcf-844d-602eb712f166
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_iwelcome_presentation
+    - node.type.iwelcome
+  module:
+    - file
+id: node.iwelcome.field_iwelcome_presentation
+field_name: field_iwelcome_presentation
+entity_type: node
+bundle: iwelcome
+label: 'Welcome Presentation'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: 'ppt pptx'
+  max_filesize: ''
+  description_field: false
+field_type: file

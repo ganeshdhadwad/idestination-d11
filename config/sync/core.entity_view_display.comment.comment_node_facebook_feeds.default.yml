@@ -1,0 +1,27 @@
+uuid: 46672b18-d8e1-48d7-ba2d-2596fb6e3e35
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_facebook_feeds
+    - field.field.comment.comment_node_facebook_feeds.comment_body
+  module:
+    - text
+id: comment.comment_node_facebook_feeds.default
+targetEntityType: comment
+bundle: comment_node_facebook_feeds
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

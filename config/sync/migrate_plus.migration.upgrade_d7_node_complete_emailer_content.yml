@@ -1,0 +1,131 @@
+uuid: 8f57aa92-3c65-44d7-9b98-aab48a222837
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_node_complete_emailer_content
+class: Drupal\node\Plugin\migrate\D7NodeTranslation
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'Node complete (Emailer Content)'
+source:
+  plugin: d7_node_complete
+  node_type: emailer_content
+process:
+  nid:
+    -
+      plugin: get
+      source: tnid
+  vid:
+    -
+      plugin: get
+      source: vid
+  langcode:
+    -
+      plugin: default_value
+      source: language
+      default_value: und
+  title:
+    -
+      plugin: get
+      source: title
+  uid:
+    -
+      plugin: get
+      source: node_uid
+  status:
+    -
+      plugin: get
+      source: status
+  created:
+    -
+      plugin: get
+      source: created
+  changed:
+    -
+      plugin: get
+      source: timestamp
+  promote:
+    -
+      plugin: get
+      source: promote
+  sticky:
+    -
+      plugin: get
+      source: sticky
+  revision_uid:
+    -
+      plugin: get
+      source: revision_uid
+  revision_log:
+    -
+      plugin: get
+      source: log
+  revision_timestamp:
+    -
+      plugin: get
+      source: timestamp
+  content_translation_source:
+    -
+      plugin: get
+      source: source_langcode
+  comment_node_emailer_content/0/status:
+    -
+      plugin: get
+      source: comment
+  field_image_source:
+    -
+      plugin: get
+      source: field_image_source
+  field_node:
+    -
+      plugin: sub_process
+      source: field_node
+      process:
+        target_id: nid
+  field_title:
+    -
+      plugin: get
+      source: field_title
+  field_description:
+    -
+      plugin: get
+      source: field_description
+  field_field_mail_location:
+    -
+      plugin: get
+      source: field_field_mail_location
+  field_mail_url:
+    -
+      plugin: get
+      source: field_mail_url
+  field_sub_title:
+    -
+      plugin: get
+      source: field_sub_title
+  field_image_upload:
+    -
+      plugin: sub_process
+      source: field_image_upload
+      process:
+        target_id: fid
+        alt: alt
+        title: title
+        width: width
+        height: height
+destination:
+  plugin: 'entity_complete:node'
+  translations: true
+  default_bundle: emailer_content
+idMap: {  }
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - upgrade_d7_node_type
+  optional:
+    - upgrade_d7_field_instance
+    - upgrade_d7_comment_field_instance
+include: null

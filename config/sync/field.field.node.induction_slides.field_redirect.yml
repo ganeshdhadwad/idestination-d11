@@ -1,0 +1,19 @@
+uuid: 302c0edd-f3c6-496b-961e-93faf66dc78b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.induction_slides
+id: node.induction_slides.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: induction_slides
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

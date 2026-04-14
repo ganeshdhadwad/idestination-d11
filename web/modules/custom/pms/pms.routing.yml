@@ -1,0 +1,109 @@
+pms.employee_list:
+  path: '/employee-list'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::employeeList'
+    _title: 'Employee List'
+  requirements:
+    _permission: 'access content'
+
+pms.score_card_view:
+  path: '/score-card-table/view'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::scoreCardTable'
+    _title: 'View Score Card Table'
+  requirements:
+    _permission: 'access score card table content'
+
+pms.score_card_add:
+  path: '/score-card-table/add'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardAddForm'
+    _title: 'Add Score Card'
+  requirements:
+    _permission: 'access score card table content'
+
+pms.score_card_edit:
+  path: '/score-card-table/edit/{id}'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardEditForm'
+    _title: 'Edit Score Card Table'
+  requirements:
+    _permission: 'access score card table content'
+    id: \d+
+
+pms.score_card_delete:
+  path: '/score-card-table/delete/{id}'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardDeleteForm'
+    _title: 'Delete Score Card Table Entry'
+  requirements:
+    _permission: 'access score card table content'
+    id: \d+
+
+pms.score_definition_add:
+  path: '/score-card-definition/add'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardDefinitionForm'
+    _title: 'Add Score Card Definition'
+  requirements:
+    _permission: 'access score card definition content'
+
+pms.score_definition_view:
+  path: '/score-card-definition/view'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::scoreCardDefinitionList'
+    _title: 'View Score Card Definition List'
+  requirements:
+    _permission: 'access score card definition content'
+
+pms.score_definition_edit:
+  path: '/score-card-definition/edit/{id}'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardDefinitionEditForm'
+    _title: 'Edit Score Card Definition'
+  requirements:
+    _permission: 'access score card definition content'
+    id: \d+
+
+pms.score_definition_delete:
+  path: '/score-card-definition/delete/{id}'
+  defaults:
+    _form: '\Drupal\pms\Form\ScoreCardDefinitionDeleteForm'
+    _title: 'Delete Score Card Definition'
+  requirements:
+    _permission: 'access score card definition content'
+    id: \d+
+
+pms.employee_score_view:
+  path: '/employee-score-table/view'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::employeeScoreTable'
+    _title: 'View Score Table'
+  requirements:
+    _permission: 'access content'
+
+pms.employee_score_edit:
+  path: '/employee-score-table/edit/{uid}/{score_card_id}'
+  defaults:
+    _form: '\Drupal\pms\Form\EditEmployeeScoreForm'
+    _title: 'Edit Employee Score Table'
+  requirements:
+    _permission: 'access content'
+    uid: \d+
+    score_card_id: \d+
+
+pms.employee_score_definition_view:
+  path: '/employee-score-card-definition/view'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::employeeScoreCardDefinitionList'
+    _title: 'View Employee Score Card Definition List'
+  requirements:
+    _permission: 'access content'
+
+pms.employee_score_report:
+  path: '/employee-score-report/view'
+  defaults:
+    _controller: '\Drupal\pms\Controller\PmsController::employeeScoreReport'
+    _title: 'View Employee Total Score Report'
+  requirements:
+    _permission: 'access content'

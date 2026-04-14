@@ -1,0 +1,30 @@
+uuid: c199372f-8896-4374-bc5a-2604cfe122f3
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_10
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+settings:
+  id: 'block_content:e6832401-b09f-4f2c-97a3-a8c906fecca5'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /awards-achievements
+      /awards-and-achievement/*

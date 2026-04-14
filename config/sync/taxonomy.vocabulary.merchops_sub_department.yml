@@ -1,0 +1,9 @@
+uuid: 6d5aa27c-5604-4214-8168-555f658df411
+langcode: en
+status: true
+dependencies: {  }
+name: 'Merchops Sub Department'
+vid: merchops_sub_department
+description: null
+weight: 0
+new_revision: false

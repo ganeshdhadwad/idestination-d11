@@ -1,0 +1,19 @@
+uuid: f86cd6cb-a662-4ad3-bc73-3da50a80fbe3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_banner_url
+    - node.type.homepage_banner
+id: node.homepage_banner.field_homepage_banner_url
+field_name: field_homepage_banner_url
+entity_type: node
+bundle: homepage_banner
+label: 'Homepage Banner Url'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

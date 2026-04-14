@@ -1,0 +1,23 @@
+uuid: aec245d8-b808-44fb-a319-81ddcef26b57
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_noticeboard
+    - node.type.merch_ops_projects
+id: node.merch_ops_projects.field_noticeboard
+field_name: field_noticeboard
+entity_type: node
+bundle: merch_ops_projects
+label: 'Show On Noticeboard'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'yes'
+  off_label: 'no'
+field_type: boolean

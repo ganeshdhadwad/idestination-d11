@@ -1,0 +1,73 @@
+uuid: e263a62d-6b46-4b64-a969-0ba378f9e6a9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_inotes.default
+    - field.field.node.inotes.body
+    - field.field.node.inotes.comment_node_inotes
+    - field.field.node.inotes.field_featured_content_homepage
+    - field.field.node.inotes.field_inotes_image
+    - field.field.node.inotes.field_ppt_file
+    - field.field.node.inotes.field_redirect
+    - node.type.inotes
+  module:
+    - comment
+    - image
+    - options
+    - text
+    - user
+id: node.inotes.default
+targetEntityType: node
+bundle: inotes
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_inotes:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_inotes_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_ppt_file: true

@@ -1,0 +1,22 @@
+uuid: f7e24a74-5604-44b0-bf1c-1b02ddcd5453
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_induction_slides
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_induction_slides.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_induction_slides
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

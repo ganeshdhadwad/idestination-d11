@@ -1,0 +1,27 @@
+uuid: fc9fdd02-715b-446e-86d3-0e33fc0a2655
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_iservices
+    - field.field.comment.comment_node_iservices.comment_body
+  module:
+    - text
+id: comment.comment_node_iservices.default
+targetEntityType: comment
+bundle: comment_node_iservices
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

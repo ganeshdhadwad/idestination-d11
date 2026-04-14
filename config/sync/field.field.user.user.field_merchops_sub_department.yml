@@ -1,0 +1,27 @@
+uuid: 3868ac76-b40e-4bb3-84bf-afadd85ddd8c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_merchops_sub_department
+    - taxonomy.vocabulary.merchops_sub_department
+  module:
+    - user
+id: user.user.field_merchops_sub_department
+field_name: field_merchops_sub_department
+entity_type: user
+bundle: user
+label: 'Merchops Sub Department'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      merchops_sub_department: merchops_sub_department
+    sort:
+      field: _none
+field_type: entity_reference

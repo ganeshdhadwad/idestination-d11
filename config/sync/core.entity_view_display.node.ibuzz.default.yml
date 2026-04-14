@@ -1,0 +1,50 @@
+uuid: 65df06cc-d69d-487f-9c58-8e73e789782d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_ibuzz.default
+    - field.field.node.ibuzz.body
+    - field.field.node.ibuzz.comment_node_ibuzz
+    - field.field.node.ibuzz.field_featured_content_homepage
+    - field.field.node.ibuzz.field_homepage_title
+    - field.field.node.ibuzz.field_ibuzz_date
+    - field.field.node.ibuzz.field_ibuzz_image
+    - field.field.node.ibuzz.field_redirect
+    - node.type.ibuzz
+  module:
+    - comment
+    - text
+    - user
+id: node.ibuzz.default
+targetEntityType: node
+bundle: ibuzz
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_ibuzz:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_ibuzz_date: true
+  field_ibuzz_image: true
+  field_redirect: true

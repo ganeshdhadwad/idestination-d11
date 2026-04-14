@@ -1,0 +1,8 @@
+uuid: 819c3bac-af38-4ab2-921a-b89ac781585f
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_ibuzz
+label: 'IBuzz comment'
+target_entity_type_id: node
+description: null

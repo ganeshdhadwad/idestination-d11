@@ -1,0 +1,30 @@
+uuid: 673e78c3-7c28-40e5-89e6-9597ef1cd58e
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:890fe093-80f3-4464-96b8-7d1fc78e6531'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_77
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:890fe093-80f3-4464-96b8-7d1fc78e6531'
+settings:
+  id: 'block_content:890fe093-80f3-4464-96b8-7d1fc78e6531'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /social_events_list
+      /social_events_list/*

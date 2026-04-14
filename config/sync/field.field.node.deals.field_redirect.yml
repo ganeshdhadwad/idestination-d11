@@ -1,0 +1,19 @@
+uuid: 24e92df0-ffd2-4cf6-9a2e-e121ca1315e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.deals
+id: node.deals.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: deals
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

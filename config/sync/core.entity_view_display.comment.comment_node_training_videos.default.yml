@@ -1,0 +1,27 @@
+uuid: 78aed57c-c9f9-492b-acd0-a6d426f07455
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_training_videos
+    - field.field.comment.comment_node_training_videos.comment_body
+  module:
+    - text
+id: comment.comment_node_training_videos.default
+targetEntityType: comment
+bundle: comment_node_training_videos
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

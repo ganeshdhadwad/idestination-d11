@@ -1,0 +1,30 @@
+uuid: 3da80733-847a-4d0c-b889-7153c1a09e6b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:d29f3c31-586f-4bc7-9cda-c3c7ca002706'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_70
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:d29f3c31-586f-4bc7-9cda-c3c7ca002706'
+settings:
+  id: 'block_content:d29f3c31-586f-4bc7-9cda-c3c7ca002706'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /organisation_hierarchy
+      /organisation_hierarchy/*

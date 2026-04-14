@@ -1,0 +1,22 @@
+uuid: 39168f1c-3df6-48d9-bc2e-6f46626805e4
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - splash
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: splash_help
+theme: splash
+region: slider
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

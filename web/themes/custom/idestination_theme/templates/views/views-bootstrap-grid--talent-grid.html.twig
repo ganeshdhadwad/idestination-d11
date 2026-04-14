@@ -1,0 +1,20 @@
+{#
+/**
+ * Talent grid - 3 column card layout matching D7 DrupalExp Portfolio.
+ * Uses Bootstrap grid columns with data-category for JS filtering.
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+<div {{ attributes.addClass('views-view-grid', 'dexp-portfolio-grid') }}>
+  <div class="row">
+    {% for key, row in rows %}
+      <div class="col-12 col-sm-6 col-md-4 col-lg-4 dexp-grid-item" data-category="{{ row_categories[key]|default('') }}">
+        <div class="portfolio-card">
+          {{ row }}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

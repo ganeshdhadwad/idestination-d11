@@ -1,0 +1,28 @@
+uuid: a9276423-5b55-4f8a-abc6-87b80e14e309
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:b33f64e1-f71f-4172-9fe4-69e7442a0afe'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_43
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:b33f64e1-f71f-4172-9fe4-69e7442a0afe'
+settings:
+  id: 'block_content:b33f64e1-f71f-4172-9fe4-69e7442a0afe'
+  label: 'What We Offers'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/65

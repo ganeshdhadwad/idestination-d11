@@ -1,0 +1,21 @@
+uuid: 414edf28-ba4c-435b-99a0-1e609669dba2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_emailer_type
+    - node.type.generic_emailer
+  module:
+    - options
+id: node.generic_emailer.field_emailer_type
+field_name: field_emailer_type
+entity_type: node
+bundle: generic_emailer
+label: 'Emailer Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

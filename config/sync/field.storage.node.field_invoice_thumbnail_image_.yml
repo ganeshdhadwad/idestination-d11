@@ -1,0 +1,26 @@
+uuid: 658e19ff-da6b-4380-a3e3-1ce28190f7ee
+langcode: und
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - node
+id: node.field_invoice_thumbnail_image_
+field_name: field_invoice_thumbnail_image_
+entity_type: node
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: true
+  uri_scheme: public
+  default_image:
+    uuid: ''
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

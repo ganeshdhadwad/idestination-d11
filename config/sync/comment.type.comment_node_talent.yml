@@ -1,0 +1,8 @@
+uuid: cc4a3a3a-ff0c-4cf7-adcc-1a67568bdfb2
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_talent
+label: 'Talent comment'
+target_entity_type_id: node
+description: null

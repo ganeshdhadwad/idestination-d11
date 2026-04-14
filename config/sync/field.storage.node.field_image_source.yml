@@ -1,0 +1,27 @@
+uuid: e8425df7-e0ec-4336-b013-3ad149536c5d
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_image_source
+field_name: field_image_source
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: node
+      label: Node
+    -
+      value: file_upload
+      label: 'File Upload'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,9 @@
+uuid: 366bdc49-55f8-46f2-a93f-1b135bf92105
+langcode: en
+status: true
+dependencies: {  }
+name: 'Merchops Categorys'
+vid: merchops_categorys
+description: null
+weight: 0
+new_revision: false

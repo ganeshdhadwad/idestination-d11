@@ -1,0 +1,884 @@
+/**
+ * @file
+ * iDestination Theme - Main SCSS file.
+ *
+ * Splash theme design adapted for Bootstrap Barrio / Drupal 11.
+ *
+ * Structure:
+ * 1. Font-face & Variables
+ * 2. Base / Typography
+ * 3. Top Header
+ * 4. Header & Navigation
+ * 5. Banner / Slider
+ * 6. Content areas
+ * 7. Sidebar & Blocks
+ * 8. Events
+ * 9. Buttons & Forms
+ * 10. Footer
+ * 11. Utilities & Responsive
+ */
+
+// ==========================================================================
+// 1. Font-face & Variables
+// ==========================================================================
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap');
+
+@font-face {
+  font-family: 'Proxima Nova';
+  src: url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.eot');
+  src: url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.eot?#iefix') format('embedded-opentype'),
+       url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.woff2') format('woff2'),
+       url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.woff') format('woff'),
+       url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.ttf') format('truetype'),
+       url('../fonts/bf9f5d50c1b928ff21436517a1a95ad9.svg') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+$primary:        #cd2832;
+$primary-dark:   darken(#cd2832, 10%);
+$secondary:      #6c757d;
+$body-color:     #666666;
+$heading-color:  #2D3237;
+$dark:           #282828;
+$darker:         #000000;
+$light:          #f6f6f6;
+$border-color:   #e5e5e5;
+
+$font-family-base: 'Open Sans', sans-serif;
+$font-family-alt:  'Proxima Nova', Georgia, 'Times New Roman', Times, serif;
+$font-size-base:   13px;
+$line-height-base: 24px;
+
+$header-height:    110px;
+$header-scrolled:  70px;
+
+// ==========================================================================
+// 2. Base / Typography
+// ==========================================================================
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: 400;
+  line-height: $line-height-base;
+  color: $body-color;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $heading-color;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: $primary;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover,
+  &:focus {
+    color: $primary;
+    text-decoration: none;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin: 0 0 15px;
+}
+
+hr {
+  border: none;
+  border-bottom: 1px solid $border-color;
+  padding-bottom: 30px;
+  margin-bottom: 60px;
+}
+
+// ==========================================================================
+// 3. Top Header
+// ==========================================================================
+
+.top-header {
+  border-bottom: 1px solid #eceef0;
+  line-height: 35px;
+  font-size: 11px;
+  background: #fff;
+  color: $body-color;
+  padding: 0;
+
+  a {
+    color: $body-color;
+    font-size: 11px;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  i {
+    color: $primary;
+  }
+
+  .hotline {
+    font-size: 11px;
+
+    address {
+      margin-bottom: 0;
+
+      span {
+        display: inline-block;
+        line-height: 36px;
+      }
+    }
+  }
+
+  // Color variant: top header with primary background
+  &.top-header--colored {
+    border-bottom: 0;
+    background: $primary;
+
+    a, i, span {
+      color: #fff;
+    }
+  }
+
+  // Dark variant
+  &.top-header--dark {
+    border-bottom: 0;
+    background: #000;
+
+    a, i, span {
+      color: #fff;
+    }
+  }
+}
+
+// ==========================================================================
+// 4. Header & Navigation
+// ==========================================================================
+
+#header {
+  background: #fff;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  transition: all 0.3s linear;
+
+  .site-branding {
+    .site-logo {
+      display: inline-block;
+      line-height: $header-height;
+      transition: line-height 0.3s linear;
+
+      img {
+        max-height: 60px;
+        width: auto;
+        vertical-align: middle;
+      }
+    }
+
+    .site-name a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $heading-color;
+      text-decoration: none;
+    }
+  }
+
+  // Scrolled / fixed state
+  &.header--scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 3px 3px rgba(0, 0, 0, 0.05);
+
+    .site-branding .site-logo {
+      line-height: $header-scrolled;
+    }
+
+    #navbar-main .navbar-nav .nav-link {
+      line-height: $header-scrolled;
+    }
+
+    .header-search .search-toggle {
+      line-height: $header-scrolled;
+    }
+  }
+}
+
+#navbar-main {
+  .navbar-nav {
+    .nav-link {
+      color: #000;
+      font-weight: 300;
+      font-size: 13px;
+      text-transform: uppercase;
+      padding: 0 15px;
+      line-height: $header-height;
+      position: relative;
+      transition: line-height 0.3s linear, color 0.2s ease;
+
+      // Animated underline on hover
+      &:after {
+        content: "";
+        width: 0;
+        height: 1px;
+        background: $primary;
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        margin-left: -7px;
+        transition: width 0.3s linear;
+      }
+
+      &:hover,
+      &.active {
+        color: $primary;
+
+        &:after {
+          width: 16px;
+        }
+      }
+    }
+
+    .dropdown-menu {
+      background: #fff;
+      border: none;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      border-radius: 0;
+      padding: 0;
+
+      .dropdown-item {
+        line-height: 40px;
+        padding: 0 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        font-size: 13px;
+        color: #000;
+
+        &:hover,
+        &.active {
+          color: $primary;
+          background: transparent;
+        }
+      }
+    }
+  }
+}
+
+// Search toggle
+.header-search {
+  .search-toggle {
+    display: inline-block;
+    line-height: $header-height;
+    cursor: pointer;
+    color: #999;
+    font-size: 16px;
+    transition: line-height 0.3s linear;
+    background: none;
+    border: none;
+    padding: 0;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  // Full-width search overlay
+  .search-overlay {
+    background: #fff;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    z-index: 999;
+    height: $header-height;
+    display: none;
+    transition: all 0.3s ease-in-out;
+
+    .form-control {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 0;
+      color: #b9bec3;
+      font-size: 30px;
+      font-weight: 300;
+      height: 53px;
+      line-height: 36px;
+      padding: 7px 20px;
+      position: absolute;
+      top: 30px;
+      width: 100%;
+
+      &:focus {
+        outline: none;
+        box-shadow: none;
+      }
+    }
+
+    .search-close {
+      font-size: 25px;
+      line-height: $header-height;
+      display: block;
+      text-align: center;
+      color: #b9bec3;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  }
+
+  // Standard search input
+  .form-control {
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    padding: 0.375rem 1rem;
+  }
+}
+
+// ==========================================================================
+// 5. Banner / Slider
+// ==========================================================================
+
+.banner-region {
+  position: relative;
+  overflow: hidden;
+
+  .slick-slide img {
+    width: 100%;
+    height: auto;
+  }
+
+  .slick-dots {
+    bottom: 15px;
+
+    li button:before {
+      font-size: 12px;
+      color: #fff;
+    }
+  }
+}
+
+// Page title / banner area (Splash style)
+.page-title-region {
+  position: relative;
+
+  .region-pagetitle {
+    text-align: right;
+    padding-top: 60px;
+
+    h1 {
+      font-size: 25px;
+      text-transform: uppercase;
+      padding-right: 13px;
+    }
+  }
+}
+
+// ==========================================================================
+// 6. Content Areas
+// ==========================================================================
+
+.main-wrapper {
+  padding: 40px 0;
+  min-height: 60vh;
+}
+
+.breadcrumb-region {
+  background: $light;
+  padding: 10px 0;
+  border-bottom: 1px solid #e9ecef;
+
+  .breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+    padding: 0;
+    color: #ccc;
+
+    a {
+      color: #ccc;
+      font-family: $font-family-alt;
+      font-style: italic;
+      padding: 0 5px;
+    }
+
+    .breadcrumb-item + .breadcrumb-item::before {
+      content: '>';
+      color: #ccc;
+    }
+  }
+}
+
+.highlighted {
+  padding: 20px 0;
+  background: #d1ecf1;
+}
+
+.featured-region {
+  padding: 40px 0;
+  background: $light;
+}
+
+// Node styles
+.node {
+  margin-bottom: 2rem;
+
+  &__title a {
+    color: $heading-color;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  &__meta {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: $secondary;
+
+    .field--name-uid,
+    .field--name-created {
+      margin-right: 1rem;
+    }
+
+    i {
+      margin-right: 0.25rem;
+    }
+  }
+
+  &__content {
+    margin-bottom: 1.5rem;
+  }
+}
+
+// Title styles (Splash pattern)
+.block-title,
+.block__title {
+  position: relative;
+  text-transform: uppercase;
+  font-size: 25px;
+  font-weight: 300;
+  color: $heading-color;
+}
+
+.block-subtitle {
+  padding-bottom: 30px;
+  color: $body-color;
+}
+
+.title-center {
+  text-align: center;
+
+  .block-title,
+  .block__title {
+    &:after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 1px;
+      background: $primary;
+      margin: 15px auto 0;
+    }
+  }
+}
+
+// ==========================================================================
+// 7. Sidebar & Blocks
+// ==========================================================================
+
+.sidebar {
+  .block {
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 3px;
+
+    .block__title {
+      font-size: 1.15rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid $primary;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 600;
+
+      &:after {
+        display: none;
+      }
+    }
+  }
+}
+
+// ==========================================================================
+// 8. Events
+// ==========================================================================
+
+.node-event {
+  .event-type-badge {
+    margin-bottom: 1rem;
+  }
+
+  .event-gallery {
+    margin-top: 2rem;
+
+    h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .event-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+
+    img {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+
+    &:hover .gallery-overlay {
+      opacity: 1;
+    }
+  }
+
+  .event-videos {
+    margin-top: 2rem;
+
+    h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+
+    video {
+      border-radius: 3px;
+      background: #000;
+    }
+  }
+}
+
+// ==========================================================================
+// 9. Buttons & Forms
+// ==========================================================================
+
+.btn,
+.btn-submit,
+.btn-primary,
+.form-submit {
+  background: $primary;
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  color: #fff !important;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 14px 20px 13px;
+  position: relative;
+  text-shadow: none;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  text-decoration: none !important;
+
+  &:before {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    content: "";
+    display: block;
+    height: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transition: height 0.15s ease-out;
+    width: 100%;
+  }
+
+  &:hover {
+    color: $heading-color !important;
+
+    &:before {
+      height: 100%;
+    }
+  }
+}
+
+.btn-large {
+  padding: 18px 24px;
+}
+
+.btn-white {
+  background: rgba(255, 255, 255, 0.5);
+  color: $heading-color !important;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background: #f0f0f0 !important;
+  }
+}
+
+// Form elements (Splash style)
+select,
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  background: transparent;
+  border: 1px solid $border-color;
+  border-radius: 0;
+  box-shadow: none;
+  color: #999;
+  font-size: 14px;
+  line-height: 25px;
+  padding: 10px;
+  transition: all 0.3s ease;
+  width: 100%;
+
+  &:focus {
+    border-color: #ccc;
+    background: none;
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+// ==========================================================================
+// 10. Footer
+// ==========================================================================
+
+.site-footer {
+  background: $dark;
+  color: #ccc;
+  margin-top: 0;
+
+  a {
+    color: #ccc;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .footer-top {
+    padding: 35px 0 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .block__title {
+      color: #fff;
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid $primary;
+
+      &:after {
+        display: none;
+      }
+    }
+  }
+
+  .footer-menu {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      li {
+        margin: 0 15px;
+      }
+    }
+  }
+
+  .footer-bottom {
+    background: $darker;
+    padding: 12px 0;
+    font-size: 0.85rem;
+    color: #ccc;
+    text-align: center;
+
+    a {
+      color: #ccc;
+      text-decoration: underline;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+}
+
+// Social icons (Splash style)
+.social {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  li {
+    display: inline-block;
+    margin-right: 5px;
+
+    a i {
+      text-align: center;
+      display: inline-block;
+      vertical-align: middle;
+      color: #aaa;
+      border: 1px solid #000;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      font-size: 12px;
+      border-radius: 3px;
+      transition: all 200ms ease-in;
+    }
+  }
+}
+
+// ==========================================================================
+// 11. Back to Top Button
+// ==========================================================================
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $primary;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-2px);
+  }
+}
+
+// ==========================================================================
+// 12. Responsive
+// ==========================================================================
+
+@media (max-width: 991.98px) {
+  #header {
+    box-shadow: 0 2px 4px -3px gray;
+
+    .site-branding {
+      text-align: center;
+      margin-bottom: 0;
+
+      .site-logo {
+        line-height: $header-scrolled;
+      }
+    }
+  }
+
+  #navbar-main {
+    .navbar-nav {
+      text-align: center;
+
+      .nav-link {
+        line-height: 40px;
+      }
+    }
+
+    .navbar-collapse {
+      background: #333;
+      padding: 15px;
+
+      .nav-link {
+        color: #fff !important;
+
+        &:hover,
+        &.active {
+          color: $primary !important;
+        }
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .header-search {
+    margin-top: 0;
+
+    .search-toggle {
+      line-height: $header-scrolled;
+    }
+  }
+
+  .navbar-toggler {
+    border: 1px solid #f5f5f5;
+    color: #999;
+    padding: 5px 10px;
+
+    .navbar-toggler-icon {
+      width: 1.2em;
+      height: 1.2em;
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .main-wrapper {
+    padding: 20px 0;
+  }
+
+  .site-footer {
+    .footer-menu .menu {
+      flex-direction: column;
+      text-align: center;
+
+      li {
+        margin: 5px 0;
+      }
+    }
+  }
+
+  .node-event {
+    .event-gallery-item {
+      margin-bottom: 15px;
+    }
+  }
+}

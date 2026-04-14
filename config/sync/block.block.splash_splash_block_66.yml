@@ -1,0 +1,28 @@
+uuid: 9e7a4335-05bf-419a-81ea-7321b81a0c3b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7ddba93c-9bc8-4e04-999c-3c891a237cfe'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_66
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:7ddba93c-9bc8-4e04-999c-3c891a237cfe'
+settings:
+  id: 'block_content:7ddba93c-9bc8-4e04-999c-3c891a237cfe'
+  label: GMC
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /content/gmc

@@ -1,0 +1,23 @@
+uuid: 97b6f2c2-c1f5-4f68-a332-82c822701c50
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  module:
+    - block_content
+  theme:
+    - jollyness
+id: jollyness_block_1
+theme: jollyness
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+settings:
+  id: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

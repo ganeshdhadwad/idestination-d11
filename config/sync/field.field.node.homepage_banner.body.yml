@@ -1,0 +1,24 @@
+uuid: 2b5c1405-3edb-42eb-95f8-57ad45c49907
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.homepage_banner
+  module:
+    - text
+id: node.homepage_banner.body
+field_name: body
+entity_type: node
+bundle: homepage_banner
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

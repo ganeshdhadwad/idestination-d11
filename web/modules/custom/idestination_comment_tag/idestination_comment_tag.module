@@ -1,0 +1,111 @@
+<?php
+
+/**
+ * @file
+ * iDestination Comment Tag module for D11.
+ *
+ * Allows tagging users in comments with @ mention and sends email notifications.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function idestination_comment_tag_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Target comment forms for specific content types.
+  $target_forms = [
+    'comment_comment_form',
+    'comment_node_talent_form',
+    'comment_node_team_form',
+    'comment_node_pehchaan_kaun_form',
+    'comment_node_dexp_portfolio_form',
+    'comment_node_events_form',
+    'comment_node_article_form',
+  ];
+
+  if (in_array($form_id, $target_forms) || str_starts_with($form_id, 'comment_comment_')) {
+    $form['typehead_suggestions'] = [
+      '#type' => 'markup',
+      '#markup' => '<div role="listbox" class="dropdown-menu typeahead" id="typeahead-dropdown" style="display: none;"></div>',
+    ];
+
+    $form['comment_body']['#suffix'] = '<div style="font-size:14px">Note: Now you can tag someone in your comment by using "@<b>Person Name</b>".</div>';
+
+    $module_path = \Drupal::service('extension.list.module')->getPath('idestination_comment_tag');
+    $form['#attached']['library'][] = 'idestination_comment_tag/comment_tag';
+
+    $form['#submit'][] = 'idestination_comment_tag_form_submit_handler';
+  }
+}
+
+/**
+ * Custom submit handler for comment form to send emails to tagged users.
+ */
+function idestination_comment_tag_form_submit_handler(array &$form, FormStateInterface $form_state) {
+  $current_user = \Drupal::currentUser();
+  $user = \Drupal::entityTypeManager()->getStorage('user')->load($current_user->id());
+
+  $fn = $user->hasField('field_first_name') ? ($user->get('field_first_name')->value ?? '') : '';
+  $ln = $user->hasField('field_last_name') ? ($user->get('field_last_name')->value ?? '') : '';
+  $tagged_by = trim($fn . ' ' . $ln);
+
+  $comment_body = $form_state->getValue(['comment_body', 0, 'value']) ?? '';
+
+  // Extract tagged users from comment body (using # format).
+  preg_match_all('/(?<!\w)#\w+/', $comment_body, $matches);
+
+  if (empty($matches[0])) {
+    return;
+  }
+
+  $mailManager = \Drupal::service('plugin.manager.mail');
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+  $from = $user->getEmail();
+
+  foreach ($matches[0] as $tag) {
+    $name = str_replace('#', '', $tag);
+    $parts = explode('_', $name);
+    $first_name = $parts[0] ?? '';
+    $last_name = $parts[1] ?? '';
+
+    $email = _idestination_comment_tag_get_email($first_name, $last_name);
+    if ($email) {
+      $mailManager->mail('idestination_comment_tag', 'tag_users', $email, 'en', [
+        'tagged_by' => $tagged_by,
+        'comment_url' => $base_url,
+      ], $from);
+    }
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function idestination_comment_tag_mail($key, &$message, $params) {
+  if ($key === 'tag_users') {
+    $message['subject'] = ($params['tagged_by'] ?? 'Someone') . ' tagged you on iDestination';
+    $message['body'][] = ($params['tagged_by'] ?? 'Someone') . ' has tagged you at iDestination. Please follow the link below to see the comment:';
+    $message['body'][] = $params['comment_url'] ?? '';
+  }
+}
+
+/**
+ * Get user email by first name and last name.
+ */
+function _idestination_comment_tag_get_email($first_name, $last_name) {
+  if (empty($first_name)) {
+    return '';
+  }
+  $database = \Drupal::database();
+  $query = $database->select('users_field_data', 'u');
+  $query->join('user__field_first_name', 'fn', 'fn.entity_id = u.uid');
+  $query->leftJoin('user__field_last_name', 'ln', 'fn.entity_id = ln.entity_id');
+  $query->fields('u', ['mail']);
+  $query->condition('fn.field_first_name_value', $first_name, 'LIKE');
+  if ($last_name) {
+    $query->condition('ln.field_last_name_value', $last_name, 'LIKE');
+  }
+  $query->range(0, 1);
+  return $query->execute()->fetchField();
+}

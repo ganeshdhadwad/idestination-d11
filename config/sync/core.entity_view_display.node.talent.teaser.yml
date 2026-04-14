@@ -1,0 +1,44 @@
+uuid: 4d5f7111-4198-4472-8bae-af4bd316c5c2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.talent.body
+    - field.field.node.talent.comment_node_talent
+    - field.field.node.talent.field_category
+    - field.field.node.talent.field_featured_content_homepage
+    - field.field.node.talent.field_homepage_title
+    - field.field.node.talent.field_redirect
+    - field.field.node.talent.field_talent_images
+    - field.field.node.talent.field_upload
+    - node.type.talent
+  module:
+    - text
+    - user
+id: node.talent.teaser
+targetEntityType: node
+bundle: talent
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 300
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_talent: true
+  field_category: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_talent_images: true
+  field_upload: true

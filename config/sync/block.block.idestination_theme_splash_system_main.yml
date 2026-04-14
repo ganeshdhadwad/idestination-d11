@@ -1,0 +1,22 @@
+uuid: 54698db9-cd1b-455f-8c80-bb975b745d0f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - idestination_theme
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: idestination_theme_splash_system_main
+theme: idestination_theme
+region: content
+weight: -74
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

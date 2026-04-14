@@ -1,0 +1,8 @@
+uuid: 6479c546-a5d5-4199-91cd-eec28689e1b4
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_events
+label: 'Events comment'
+target_entity_type_id: node
+description: null

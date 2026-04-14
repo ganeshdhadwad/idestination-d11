@@ -1,0 +1,101 @@
+<?php
+
+/**
+ * @file
+ * Drupal to Slack module for iDestination D11.
+ *
+ * Sends Slack notifications when specific content types are submitted.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function drupal_to_slack_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $config = \Drupal::config('drupal_to_slack.settings');
+  $types = $config->get('node_to_notify_on_slack') ?? [];
+  $filtered_types = array_filter($types);
+
+  if (empty($filtered_types)) {
+    return;
+  }
+
+  // Build expected form IDs from content types.
+  $target_form_ids = [];
+  foreach ($filtered_types as $type) {
+    $target_form_ids[] = 'node_' . $type . '_form';
+    $target_form_ids[] = 'node_' . $type . '_edit_form';
+  }
+
+  if (in_array($form_id, $target_form_ids)) {
+    $form['actions']['submit']['#submit'][] = '_drupal_to_slack_custom_form_submit';
+  }
+}
+
+/**
+ * Custom form submit handler to send Slack notification.
+ */
+function _drupal_to_slack_custom_form_submit(array &$form, FormStateInterface $form_state) {
+  $node = $form_state->getFormObject()->getEntity();
+  if (!$node) {
+    return;
+  }
+
+  $config = \Drupal::config('drupal_to_slack.settings');
+  $notify_types = array_filter($config->get('node_to_notify_on_slack') ?? []);
+
+  if (!in_array($node->getType(), $notify_types)) {
+    return;
+  }
+
+  $slack_url = $config->get('drupal_to_slack_incoming_webhook_url');
+  $channel = $config->get('drupal_to_slack_channel_for_message');
+
+  if (empty($slack_url) || empty($channel)) {
+    return;
+  }
+
+  $current_user = \Drupal::currentUser();
+  $user = \Drupal::entityTypeManager()->getStorage('user')->load($current_user->id());
+  $fn = $user && $user->hasField('field_first_name') ? ($user->get('field_first_name')->value ?? '') : '';
+  $ln = $user && $user->hasField('field_last_name') ? ($user->get('field_last_name')->value ?? '') : '';
+  $full_name = trim($fn . ' ' . $ln) ?: $current_user->getAccountName();
+
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+  $url_path = $base_url . $node->toUrl()->toString();
+
+  $attachments = [
+    [
+      'fallback' => 'Hey! See this message',
+      'color' => '#ff6600',
+      'fields' => [
+        [
+          'title' => 'view more',
+          'value' => $url_path,
+          'short' => TRUE,
+        ],
+      ],
+    ],
+  ];
+
+  $payload = json_encode([
+    'text' => $node->getTitle(),
+    'username' => $full_name,
+    'channel' => '#' . $channel,
+    'attachments' => $attachments,
+  ]);
+
+  try {
+    $client = \Drupal::httpClient();
+    $client->post($slack_url, [
+      'body' => 'payload=' . $payload,
+      'headers' => [
+        'Content-Type' => 'application/x-www-form-urlencoded',
+      ],
+    ]);
+  }
+  catch (\Exception $e) {
+    \Drupal::logger('drupal_to_slack')->error('Failed to send Slack notification: @error', ['@error' => $e->getMessage()]);
+  }
+}

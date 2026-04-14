@@ -1,0 +1,21 @@
+uuid: 5b4e866f-17cb-47af-a58a-b6121922c896
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_rnr_date
+    - node.type.rewards_and_recognition
+  module:
+    - datetime
+id: node.rewards_and_recognition.field_rnr_date
+field_name: field_rnr_date
+entity_type: node
+bundle: rewards_and_recognition
+label: 'RNR date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

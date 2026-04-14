@@ -1,0 +1,320 @@
+<?php
+
+/**
+ * @file
+ * iDestination Social Events module.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_node_access().
+ *
+ * D7: idestination_social_events_node_access()
+ * Controls view/update access for social_events nodes based on invitation status.
+ */
+function idestination_social_events_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  if ($node->bundle() !== 'social_events') {
+    return AccessResult::neutral();
+  }
+
+  $current_uid = $account->id();
+  $node_author = $node->getOwnerId();
+
+  // Get invite type (All or Only Tagged).
+  $invite_value = '';
+  if ($node->hasField('field_invite') && !$node->get('field_invite')->isEmpty()) {
+    $invite_value = trim($node->get('field_invite')->value ?? '');
+  }
+
+  // Get open invitation setting.
+  $open_invitation = '';
+  if ($node->hasField('field_open_invitation') && !$node->get('field_open_invitation')->isEmpty()) {
+    $open_invitation = trim($node->get('field_open_invitation')->value ?? '');
+  }
+
+  if ($op === 'view') {
+    // Author can always view.
+    if ($current_uid == $node_author) {
+      return AccessResult::allowed()->addCacheableDependency($node);
+    }
+
+    // All invited - everyone can view.
+    if ($invite_value === 'All') {
+      return AccessResult::allowed()->addCacheableDependency($node);
+    }
+
+    // Check if user is in the invited people field.
+    if ($node->hasField('field_invite_people') && !$node->get('field_invite_people')->isEmpty()) {
+      foreach ($node->get('field_invite_people') as $item) {
+        if ($item->target_id == $current_uid) {
+          return AccessResult::allowed()->addCacheableDependency($node);
+        }
+      }
+    }
+
+    // Check if user was invited via social_events_table.
+    $database = \Drupal::database();
+    $invited = $database->select('social_events_table', 's')
+      ->fields('s', ['invited_friends_uid'])
+      ->condition('s.node_id', $node->id())
+      ->execute()
+      ->fetchAll();
+
+    foreach ($invited as $row) {
+      $friends = explode(',', $row->invited_friends_uid);
+      if (in_array($current_uid, $friends)) {
+        return AccessResult::allowed()->addCacheableDependency($node);
+      }
+    }
+
+    // Not invited - deny and redirect handled by controller.
+    return AccessResult::forbidden()->addCacheableDependency($node);
+  }
+
+  if ($op === 'update') {
+    // Only author can update, unless open invitation allows it.
+    if ($current_uid == $node_author) {
+      return AccessResult::allowed()->addCacheableDependency($node);
+    }
+    if ($open_invitation === 'No' || $invite_value === 'All') {
+      return AccessResult::forbidden()->addCacheableDependency($node);
+    }
+  }
+
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * D7: idestination_social_events_form_alter()
+ */
+function idestination_social_events_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (!in_array($form_id, ['node_social_events_form', 'node_social_events_edit_form'])) {
+    return;
+  }
+
+  $current_user = \Drupal::currentUser();
+  $uid = $current_user->id();
+
+  $form['#attached']['library'][] = 'idestination_social_events/social_events';
+
+  // Get node author if editing.
+  $node_author_id = 0;
+  $route_match = \Drupal::routeMatch();
+  $node = $route_match->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $node_author_id = $node->getOwnerId();
+  }
+
+  // If editing and not the author, hide title.
+  $is_edit = $route_match->getRouteName() === 'entity.node.edit_form';
+  if ($is_edit && $uid != $node_author_id) {
+    if (isset($form['title'])) {
+      $form['title']['#access'] = FALSE;
+    }
+  }
+
+  // If author, hide the "invite other peoples" field.
+  if ($uid == $node_author_id || !$is_edit) {
+    if (isset($form['field_invite_other_peoples'])) {
+      $form['field_invite_other_peoples']['#access'] = FALSE;
+    }
+  }
+
+  // Clear default value for invite_other_peoples.
+  if (isset($form['field_invite_other_peoples'])) {
+    // Store default in form state for merge later.
+    $form_state->set('default_invite_other_people',
+      $form['field_invite_other_peoples']['widget']['#default_value'] ?? []);
+    $form['field_invite_other_peoples']['widget']['#default_value'] = [];
+  }
+
+  // Add custom validation and submit handlers.
+  $form['#validate'][] = '_idestination_social_events_form_validate';
+  $form['actions']['submit']['#submit'][] = '_idestination_social_events_after_submission';
+}
+
+/**
+ * Validation handler for social events form.
+ *
+ * D7: idestination_social_events_form_validate()
+ */
+function _idestination_social_events_form_validate(&$form, FormStateInterface $form_state) {
+  $invite = $form_state->getValue('field_invite');
+  $invite_value = '';
+  if (isset($invite[0]['value'])) {
+    $invite_value = trim($invite[0]['value']);
+  }
+
+  $invite_people = $form_state->getValue('field_invite_people');
+  $has_invitees = FALSE;
+  if (!empty($invite_people)) {
+    foreach ($invite_people as $item) {
+      if (!empty($item['target_id'])) {
+        $has_invitees = TRUE;
+        break;
+      }
+    }
+  }
+
+  if ($invite_value === 'Only Tagged' && !$has_invitees) {
+    $form_state->setErrorByName('field_invite_people', t('Please invite your friends.'));
+  }
+}
+
+/**
+ * Submit handler for social events - saves invited friends and sends emails.
+ *
+ * D7: social_events_node_after_submission()
+ */
+function _idestination_social_events_after_submission(&$form, FormStateInterface $form_state) {
+  $current_user = \Drupal::currentUser();
+  $uid = $current_user->id();
+  $database = \Drupal::database();
+  $mail_manager = \Drupal::service('plugin.manager.mail');
+
+  $nid = $form_state->getValue('nid');
+  if (!$nid) {
+    // For new nodes, get it from form state storage.
+    $node = $form_state->getFormObject()->getEntity();
+    $nid = $node->id();
+  }
+
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+  if (!$node) {
+    return;
+  }
+
+  $node_title = $node->getTitle();
+  $node_author = $node->getOwnerId();
+
+  // Get newly invited friends.
+  $new_invite_other_friends = [];
+  $invite_others = $form_state->getValue('field_invite_other_peoples') ?? [];
+  foreach ($invite_others as $item) {
+    if (!empty($item['target_id'])) {
+      $new_invite_other_friends[] = $item['target_id'];
+    }
+  }
+
+  // If not the author, save invited friends to social_events_table.
+  if ($node_author != $uid && !empty($new_invite_other_friends)) {
+    $invited_friends = implode(',', $new_invite_other_friends);
+
+    $existing = $database->select('social_events_table', 's')
+      ->fields('s')
+      ->condition('s.node_id', $nid)
+      ->condition('s.node_edit_user_uid', $uid)
+      ->execute()
+      ->fetchAll();
+
+    if (!empty($existing)) {
+      $friends_id = explode(',', $existing[0]->invited_friends_uid);
+      $updated = array_merge($friends_id, $new_invite_other_friends);
+      $update_friends = implode(',', array_unique($updated));
+
+      $database->update('social_events_table')
+        ->fields(['invited_friends_uid' => $update_friends])
+        ->condition('node_id', $nid)
+        ->condition('node_edit_user_uid', $uid)
+        ->execute();
+    }
+    else {
+      $default_image = 'public://default_images/header-social-events.jpg';
+      $node_image = $default_image;
+      if ($node->hasField('field_social_event_image') && !$node->get('field_social_event_image')->isEmpty()) {
+        $file = $node->get('field_social_event_image')->entity;
+        if ($file) {
+          $node_image = $file->getFileUri();
+        }
+      }
+
+      $database->insert('social_events_table')
+        ->fields([
+          'node_id' => $nid,
+          'node_title' => $node_title,
+          'node_image' => $node_image,
+          'node_author_uid' => $node_author,
+          'node_edit_user_uid' => $uid,
+          'invited_friends_uid' => $invited_friends,
+        ])
+        ->execute();
+    }
+  }
+
+  // Send email notifications.
+  $invite_value = '';
+  if ($node->hasField('field_invite') && !$node->get('field_invite')->isEmpty()) {
+    $invite_value = trim($node->get('field_invite')->value ?? '');
+  }
+
+  $users_mails = [];
+  if ($invite_value === 'Only Tagged') {
+    if ($node_author == $uid) {
+      // Author - send to all tagged people.
+      if ($node->hasField('field_invite_people')) {
+        foreach ($node->get('field_invite_people') as $item) {
+          $invitee = \Drupal\user\Entity\User::load($item->target_id);
+          if ($invitee) {
+            $users_mails[] = $invitee->getEmail();
+          }
+        }
+      }
+    }
+    else {
+      // Non-author - send to newly invited friends.
+      foreach ($new_invite_other_friends as $friend_uid) {
+        $friend = \Drupal\user\Entity\User::load($friend_uid);
+        if ($friend) {
+          $users_mails[] = $friend->getEmail();
+        }
+      }
+    }
+  }
+  else {
+    // All users - get all active user emails.
+    $query = $database->select('users_field_data', 'u');
+    $query->fields('u', ['mail']);
+    $query->condition('u.status', 1);
+    $query->condition('u.uid', 0, '>');
+    $users_mails = $query->execute()->fetchCol();
+  }
+
+  $from = 'idestination1@iksula.com';
+  foreach ($users_mails as $email) {
+    if (!$email) {
+      continue;
+    }
+    $params = [
+      'body' => t('You have been invited to the social event: @title', ['@title' => $node_title]),
+      'subject' => t('Social Event Invitation: @title', ['@title' => $node_title]),
+    ];
+    $mail_manager->mail('idestination_home', 'social_events_mail', $email, 'en', $params, $from);
+  }
+}
+
+/**
+ * Helper: Get all invited friends for a node from social_events_table.
+ */
+function idestination_social_events_get_all_invited_friends($nid) {
+  $database = \Drupal::database();
+  $result = $database->select('social_events_table', 's')
+    ->fields('s', ['invited_friends_uid'])
+    ->condition('s.node_id', $nid)
+    ->execute()
+    ->fetchAll();
+
+  $final_array = [];
+  foreach ($result as $row) {
+    $arr = explode(',', $row->invited_friends_uid);
+    $final_array = array_merge($final_array, $arr);
+  }
+
+  return array_unique(array_filter($final_array));
+}

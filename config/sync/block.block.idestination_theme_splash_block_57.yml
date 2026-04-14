@@ -1,0 +1,30 @@
+uuid: 68d81472-f2c9-42cb-bac3-71b499b026a7
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7c37873e-184c-4b3a-829b-fe461b13582b'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_57
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:7c37873e-184c-4b3a-829b-fe461b13582b'
+settings:
+  id: 'block_content:7c37873e-184c-4b3a-829b-fe461b13582b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /youtube-intro-video
+      /youtube-intro/*

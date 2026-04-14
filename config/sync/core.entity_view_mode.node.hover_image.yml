@@ -1,0 +1,11 @@
+uuid: 604d747e-4e75-40f4-b8a7-8568610c8c0b
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.hover_image
+label: hover_image
+description: null
+targetEntityType: node
+cache: true

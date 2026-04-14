@@ -1,0 +1,22 @@
+uuid: f8c8dc02-7aca-458b-8422-6b0d7e3d0126
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - splash
+_core:
+  default_config_hash: BZ5tpW7H8X4PVGRm3MImTIHd2tN0eF7zOtp4SpRYUA0
+id: splash_messages
+theme: splash
+region: slider
+weight: -5
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

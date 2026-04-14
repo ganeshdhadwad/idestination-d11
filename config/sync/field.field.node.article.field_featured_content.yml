@@ -1,0 +1,21 @@
+uuid: 3e82a662-9f20-41b3-9820-3146d224d4dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content
+    - node.type.article
+  module:
+    - options
+id: node.article.field_featured_content
+field_name: field_featured_content
+entity_type: node
+bundle: article
+label: 'Featured Content'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

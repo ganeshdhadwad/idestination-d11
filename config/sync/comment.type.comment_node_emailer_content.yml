@@ -1,0 +1,8 @@
+uuid: b5286cc8-7d42-414f-be80-70dd6519a3b1
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_emailer_content
+label: 'Emailer Content comment'
+target_entity_type_id: node
+description: null

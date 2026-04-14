@@ -1,0 +1,15 @@
+idestination_training_videos.end_video:
+  path: '/end-video-tutorial'
+  defaults:
+    _controller: '\Drupal\idestination_training_videos\Controller\TrainingVideosController::endVideoTutorial'
+    _title: 'End of Posh Tutorial'
+  requirements:
+    _access: 'TRUE'
+
+idestination_training_videos.posh_video:
+  path: '/posh-video-tutorial'
+  defaults:
+    _controller: '\Drupal\idestination_training_videos\Controller\TrainingVideosController::showPoshVideo'
+    _title: 'POSH Tutorial'
+  requirements:
+    _permission: 'posh video tutorial'

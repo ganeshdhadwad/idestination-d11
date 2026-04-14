@@ -1,0 +1,8 @@
+uuid: ea7dd00d-c1e9-429e-ab80-ab6238d1ece5
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_generic_emailer
+label: 'Generic Emailer comment'
+target_entity_type_id: node
+description: null

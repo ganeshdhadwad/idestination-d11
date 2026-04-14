@@ -1,0 +1,23 @@
+uuid: 8cb2bb3f-43fb-4e54-b933-f5aa9093bf0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_invite
+    - node.type.social_events
+  module:
+    - options
+id: node.social_events.field_invite
+field_name: field_invite
+entity_type: node
+bundle: social_events
+label: 'Who can attend this event?'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: 'Only Tagged '
+default_value_callback: ''
+settings: {  }
+field_type: list_string

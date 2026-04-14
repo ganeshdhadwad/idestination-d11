@@ -1,0 +1,21 @@
+uuid: df62860a-2cc5-469c-832d-85d733182435
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.deals
+  module:
+    - options
+id: node.deals.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: deals
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

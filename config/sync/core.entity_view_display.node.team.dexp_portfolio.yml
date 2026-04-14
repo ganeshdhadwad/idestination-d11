@@ -1,0 +1,43 @@
+uuid: aa9b5652-1ef7-4128-98e4-2ae3b8307dc6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.team.body
+    - field.field.node.team.comment_node_team
+    - field.field.node.team.field_featured_content_homepage
+    - field.field.node.team.field_homepage_title
+    - field.field.node.team.field_redirect
+    - field.field.node.team.field_team_image
+    - node.type.team
+  module:
+    - image
+    - user
+id: node.team.dexp_portfolio
+targetEntityType: node
+bundle: team
+mode: dexp_portfolio
+content:
+  field_team_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: talent_and_news
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_team: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

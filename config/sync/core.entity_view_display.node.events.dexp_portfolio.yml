@@ -1,0 +1,44 @@
+uuid: f62129c5-df00-4f72-807a-b485b46f7457
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.events.body
+    - field.field.node.events.comment_node_events
+    - field.field.node.events.field_event_location
+    - field.field.node.events.field_event_span
+    - field.field.node.events.field_event_thumbnail
+    - field.field.node.events.field_event_type
+    - field.field.node.events.field_event_year
+    - field.field.node.events.field_featured_content_homepage
+    - field.field.node.events.field_homepage_title
+    - field.field.node.events.field_images_of_events
+    - field.field.node.events.field_media_type
+    - field.field.node.events.field_redirect
+    - node.type.events
+  module:
+    - user
+id: node.events.dexp_portfolio
+targetEntityType: node
+bundle: events
+mode: dexp_portfolio
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_events: true
+  field_event_location: true
+  field_event_span: true
+  field_event_thumbnail: true
+  field_event_type: true
+  field_event_year: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_images_of_events: true
+  field_media_type: true
+  field_redirect: true

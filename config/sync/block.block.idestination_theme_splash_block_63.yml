@@ -1,0 +1,37 @@
+uuid: ca7daf27-e580-4e7e-abc9-e2733f1ae6a8
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:b6177887-159b-430a-aeb1-88e59a798edb'
+  module:
+    - block_content
+    - system
+    - user
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_63
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:b6177887-159b-430a-aeb1-88e59a798edb'
+settings:
+  id: 'block_content:b6177887-159b-430a-aeb1-88e59a798edb'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated
+      administrator: administrator
+  request_path:
+    id: request_path
+    negate: false
+    pages: /news-and-updates

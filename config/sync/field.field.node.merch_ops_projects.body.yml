@@ -1,0 +1,24 @@
+uuid: ad10cb31-4290-4195-ad0a-414259d5584f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.merch_ops_projects
+  module:
+    - text
+id: node.merch_ops_projects.body
+field_name: body
+entity_type: node
+bundle: merch_ops_projects
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

@@ -1,0 +1,21 @@
+uuid: a6d01b2b-b5b9-4b80-8ae4-5ccd5cf8667c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.events
+  module:
+    - options
+id: node.events.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: events
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

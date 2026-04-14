@@ -1,0 +1,11 @@
+uuid: b3e9a340-411c-4258-83e3-c033c1ce3a39
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.product_sidebar
+label: product_sidebar
+description: null
+targetEntityType: node
+cache: true

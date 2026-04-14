@@ -1,0 +1,36 @@
+uuid: 31b01cba-9387-4fdd-a06d-b0ab0fe66db3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.clients.body
+    - field.field.node.clients.comment_node_clients
+    - field.field.node.clients.field_client_url
+    - field.field.node.clients.field_image
+    - node.type.clients
+  module:
+    - text
+    - user
+id: node.clients.teaser
+targetEntityType: node
+bundle: clients
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_clients: true
+  field_client_url: true
+  field_image: true

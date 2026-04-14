@@ -1,0 +1,126 @@
+uuid: f62b7073-d50b-40fa-bc12-30b108e4fe20
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_social_events.default
+    - field.field.node.social_events.body
+    - field.field.node.social_events.comment_node_social_events
+    - field.field.node.social_events.field_enter_friends_limit
+    - field.field.node.social_events.field_event_venue
+    - field.field.node.social_events.field_invite
+    - field.field.node.social_events.field_invite_other_peoples
+    - field.field.node.social_events.field_invite_people
+    - field.field.node.social_events.field_open_invitation
+    - field.field.node.social_events.field_social_event_date
+    - field.field.node.social_events.field_social_event_image
+    - field.field.node.social_events.field_social_event_type
+    - image.style.large
+    - node.type.social_events
+  module:
+    - comment
+    - datetime
+    - image
+    - options
+    - text
+    - user
+id: node.social_events.default
+targetEntityType: node
+bundle: social_events
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  comment_node_social_events:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_enter_friends_limit:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ' '
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_event_venue:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_invite:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_invite_other_peoples:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_invite_people:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_open_invitation:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_social_event_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: idestination
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_social_event_image:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_social_event_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

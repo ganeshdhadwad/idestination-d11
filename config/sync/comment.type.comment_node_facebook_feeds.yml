@@ -1,0 +1,8 @@
+uuid: fd697b91-3fef-4b59-bbc7-5884f66d46f4
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_facebook_feeds
+label: 'facebook feeds comment'
+target_entity_type_id: node
+description: null

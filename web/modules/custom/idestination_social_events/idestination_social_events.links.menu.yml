@@ -1,0 +1,5 @@
+idestination_social_events.list:
+  title: 'Social Events'
+  route_name: idestination_social_events.list
+  menu_name: main
+  weight: 40

@@ -1,0 +1,125 @@
+uuid: 5f33f3f1-b9d1-4e8d-b3bc-27d7ed8503a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.induction_slides.body
+    - field.field.node.induction_slides.comment_node_induction_slides
+    - field.field.node.induction_slides.field_featured_content_homepage
+    - field.field.node.induction_slides.field_homepage_title
+    - field.field.node.induction_slides.field_induction_image
+    - field.field.node.induction_slides.field_introduction_type
+    - field.field.node.induction_slides.field_introductionin_ppt
+    - field.field.node.induction_slides.field_redirect
+    - image.style.thumbnail
+    - node.type.induction_slides
+  module:
+    - comment
+    - file
+    - image
+    - path
+    - text
+id: node.induction_slides.default
+targetEntityType: node
+bundle: induction_slides
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 3
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_induction_slides:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_homepage_title:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_induction_image:
+    type: image_image
+    weight: 8
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_introduction_type:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_introductionin_ppt:
+    type: file_generic
+    weight: 6
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

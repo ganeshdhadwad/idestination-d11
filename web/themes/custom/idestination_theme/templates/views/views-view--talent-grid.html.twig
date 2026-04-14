@@ -1,0 +1,25 @@
+{#
+/**
+ * Talent grid view with category filter tabs.
+ */
+#}
+<div{{ attributes.addClass('view', 'view-talent-grid') }}>
+
+  {# Category filter tabs - matching D7 DrupalExp Portfolio #}
+  <div class="portfolio-filter">
+    <ul class="portfolio-filter-tabs">
+      <li><a href="#" class="filter-tab active" data-filter="all">Show All</a></li>
+      <li><a href="#" class="filter-tab" data-filter="my-outings">My Outings</a></li>
+      <li><a href="#" class="filter-tab" data-filter="my-personal">My Personal</a></li>
+      <li><a href="#" class="filter-tab" data-filter="my-talent">My Talent</a></li>
+    </ul>
+  </div>
+
+  {% if rows %}
+    {{ rows }}
+  {% elseif empty %}
+    {{ empty }}
+  {% endif %}
+
+  {{ pager }}
+</div>

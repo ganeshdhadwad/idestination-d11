@@ -1,0 +1,21 @@
+uuid: 1bb56bef-ad4b-479c-99aa-9c9528b2cc9b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_social_event_type
+    - node.type.social_events
+  module:
+    - options
+id: node.social_events.field_social_event_type
+field_name: field_social_event_type
+entity_type: node
+bundle: social_events
+label: 'Social Event Type'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

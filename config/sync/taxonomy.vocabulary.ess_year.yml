@@ -1,0 +1,9 @@
+uuid: 35b0005e-1f11-473f-b1e1-1e1472756411
+langcode: en
+status: true
+dependencies: {  }
+name: 'ESS Year'
+vid: ess_year
+description: null
+weight: 0
+new_revision: false

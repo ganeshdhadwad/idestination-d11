@@ -1,0 +1,20 @@
+uuid: 791d4d5f-ee8e-40d5-ac4f-9706a87df9c8
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_merchops_project_type
+field_name: field_merchops_project_type
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

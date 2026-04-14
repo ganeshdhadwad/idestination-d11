@@ -1,0 +1,26 @@
+uuid: 8147ed1f-2061-4fe3-9ab0-2c8434b87065
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_essyear
+    - node.type.ess
+    - taxonomy.vocabulary.ess_year
+id: node.ess.field_essyear
+field_name: field_essyear
+entity_type: node
+bundle: ess
+label: Year
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ess_year: ess_year
+    sort:
+      field: _none
+field_type: entity_reference

@@ -1,0 +1,20 @@
+uuid: c15bfc53-04bc-4932-84ec-3e921d1f7f51
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_training_videos
+field_name: comment_node_training_videos
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_training_videos
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

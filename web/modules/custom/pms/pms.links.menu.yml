@@ -1,0 +1,29 @@
+pms.employee_list:
+  title: 'Employee List'
+  route_name: pms.employee_list
+  menu_name: main
+  weight: 10
+
+pms.score_card_view:
+  title: 'Score Card Table'
+  route_name: pms.score_card_view
+  menu_name: main
+  weight: 11
+
+pms.score_definition_view:
+  title: 'Score Card Definitions'
+  route_name: pms.score_definition_view
+  menu_name: main
+  weight: 12
+
+pms.employee_score_view:
+  title: 'Employee Score Table'
+  route_name: pms.employee_score_view
+  menu_name: main
+  weight: 13
+
+pms.employee_score_report:
+  title: 'Employee Score Report'
+  route_name: pms.employee_score_report
+  menu_name: main
+  weight: 14

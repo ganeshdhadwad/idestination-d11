@@ -1,0 +1,33 @@
+uuid: b41b773d-5f71-4ce5-a3af-3e688f26bd47
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.comment_node_homepage_banner
+    - node.type.homepage_banner
+  module:
+    - comment
+id: node.homepage_banner.comment_node_homepage_banner
+field_name: comment_node_homepage_banner
+entity_type: node
+bundle: homepage_banner
+label: Comments
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    status: 1
+    cid: 0
+    last_comment_timestamp: 0
+    last_comment_name: null
+    last_comment_uid: 0
+    comment_count: 0
+default_value_callback: ''
+settings:
+  default_mode: 1
+  per_page: 50
+  anonymous: 0
+  form_location: true
+  preview: 1
+field_type: comment

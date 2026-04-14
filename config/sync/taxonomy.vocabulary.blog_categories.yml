@@ -1,0 +1,9 @@
+uuid: e5be7c47-9aed-4a0c-a39b-22878a4dbe4c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Blog Categories'
+vid: blog_categories
+description: 'Blog Categories'
+weight: 0
+new_revision: false

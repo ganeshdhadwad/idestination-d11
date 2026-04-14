@@ -1,0 +1,44 @@
+uuid: aa6c6fb1-43d0-43bd-ac2f-574a1d22870f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.deals.body
+    - field.field.node.deals.comment_node_deals
+    - field.field.node.deals.field_coupon_code
+    - field.field.node.deals.field_deals_image
+    - field.field.node.deals.field_featured_content_homepage
+    - field.field.node.deals.field_homepage_title
+    - field.field.node.deals.field_redirect
+    - field.field.node.deals.field_shop_from_this_url
+    - node.type.deals
+  module:
+    - text
+    - user
+id: node.deals.teaser
+targetEntityType: node
+bundle: deals
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_deals: true
+  field_coupon_code: true
+  field_deals_image: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_shop_from_this_url: true

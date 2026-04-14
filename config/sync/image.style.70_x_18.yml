@@ -1,0 +1,15 @@
+uuid: 52effe3d-796e-48fc-b40e-4fb04ee0a62a
+langcode: en
+status: true
+dependencies: {  }
+name: 70_x_18
+label: '70 X 18'
+effects:
+  5a2fd7c1-2bfb-4e33-b8ee-c2fc6fbd5050:
+    uuid: 5a2fd7c1-2bfb-4e33-b8ee-c2fc6fbd5050
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 70
+      height: 18
+      anchor: center-center

@@ -1,0 +1,50 @@
+uuid: 43b297a5-1c5a-4abd-9311-bfa8cc880b16
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.social_events.body
+    - field.field.node.social_events.comment_node_social_events
+    - field.field.node.social_events.field_enter_friends_limit
+    - field.field.node.social_events.field_event_venue
+    - field.field.node.social_events.field_invite
+    - field.field.node.social_events.field_invite_other_peoples
+    - field.field.node.social_events.field_invite_people
+    - field.field.node.social_events.field_open_invitation
+    - field.field.node.social_events.field_social_event_date
+    - field.field.node.social_events.field_social_event_image
+    - field.field.node.social_events.field_social_event_type
+    - node.type.social_events
+  module:
+    - text
+    - user
+id: node.social_events.teaser
+targetEntityType: node
+bundle: social_events
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_social_events: true
+  field_enter_friends_limit: true
+  field_event_venue: true
+  field_invite: true
+  field_invite_other_peoples: true
+  field_invite_people: true
+  field_open_invitation: true
+  field_social_event_date: true
+  field_social_event_image: true
+  field_social_event_type: true

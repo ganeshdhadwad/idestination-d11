@@ -1,0 +1,30 @@
+uuid: 4f9af5cf-edfc-4bf1-b4ce-a54c309ebe87
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:2f3915dd-bcf8-4a6c-9af3-1a20c7a44b45'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_74
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:2f3915dd-bcf8-4a6c-9af3-1a20c7a44b45'
+settings:
+  id: 'block_content:2f3915dd-bcf8-4a6c-9af3-1a20c7a44b45'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /ikitkat_admin_page
+      /ikitkat_admin_page/*

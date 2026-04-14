@@ -1,0 +1,42 @@
+uuid: 67511c52-980f-4df0-be74-d210892f93ec
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_igame.default
+    - field.field.node.igame.body
+    - field.field.node.igame.comment_node_igame
+    - field.field.node.igame.field_flash_game
+    - node.type.igame
+  module:
+    - comment
+    - text
+    - user
+id: node.igame.default
+targetEntityType: node
+bundle: igame
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_igame:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_flash_game: true

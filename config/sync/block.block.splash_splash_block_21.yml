@@ -1,0 +1,28 @@
+uuid: ef09d6c0-ea17-46e4-bbc7-6169952fd95c
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:66b27741-4111-499d-98f1-21edcd09fc86'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_21
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:66b27741-4111-499d-98f1-21edcd09fc86'
+settings:
+  id: 'block_content:66b27741-4111-499d-98f1-21edcd09fc86'
+  label: 'My Eductions'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/40

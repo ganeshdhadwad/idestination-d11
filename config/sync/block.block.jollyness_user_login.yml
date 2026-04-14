@@ -1,0 +1,27 @@
+uuid: bbf6df54-5dff-4276-acd0-b7b4028be354
+langcode: en
+status: false
+dependencies:
+  module:
+    - user
+  theme:
+    - jollyness
+id: jollyness_user_login
+theme: jollyness
+region: ''
+weight: 0
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: '<none>'
+  label_display: '0'
+  provider: user
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      anonymous: anonymous

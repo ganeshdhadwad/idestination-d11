@@ -1,0 +1,23 @@
+uuid: 4b402f78-ddb4-4cea-9387-046d0e02a815
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_mrp
+    - node.type.group_buying
+id: node.group_buying.field_mrp
+field_name: field_mrp
+entity_type: node
+bundle: group_buying
+label: MRP
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: 'Rs '
+  suffix: ''
+field_type: integer

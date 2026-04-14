@@ -1,0 +1,20 @@
+uuid: 7b96956e-73ad-4890-ad4e-9171dc55b895
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - jollyness
+id: jollyness_system_main
+theme: jollyness
+region: ''
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

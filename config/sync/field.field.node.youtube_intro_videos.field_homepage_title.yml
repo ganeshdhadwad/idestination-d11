@@ -1,0 +1,19 @@
+uuid: 265668d0-f95c-435b-92b2-3502d6282598
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.youtube_intro_videos
+id: node.youtube_intro_videos.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: youtube_intro_videos
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

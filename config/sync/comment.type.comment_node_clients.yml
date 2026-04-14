@@ -1,0 +1,8 @@
+uuid: 3b546119-0c9a-48f6-8c17-03902e005d62
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_clients
+label: 'Clients comment'
+target_entity_type_id: node
+description: null

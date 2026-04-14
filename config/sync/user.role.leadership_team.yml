@@ -1,0 +1,9 @@
+uuid: 94d84c31-9254-4457-aeb0-fb2e11c700b4
+langcode: en
+status: true
+dependencies: {  }
+id: leadership_team
+label: 'Leadership team'
+weight: 8
+is_admin: false
+permissions: {  }

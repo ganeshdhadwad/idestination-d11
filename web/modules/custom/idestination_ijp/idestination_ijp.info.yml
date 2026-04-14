@@ -1,0 +1,10 @@
+name: 'iDestination IJP'
+type: module
+description: 'Internal Job Posting module - manages job listings, applications, CV uploads, and job status updates.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:user
+  - drupal:taxonomy
+  - drupal:file

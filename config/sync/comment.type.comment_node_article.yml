@@ -1,0 +1,8 @@
+uuid: 0ac33fba-b2cd-4157-8d5b-365d5d2219c7
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_article
+label: 'News & Updates comment'
+target_entity_type_id: node
+description: null

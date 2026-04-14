@@ -1,0 +1,19 @@
+uuid: 39fe4b9f-7930-497f-8676-ed330a7f5336
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.inotes
+id: node.inotes.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: inotes
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

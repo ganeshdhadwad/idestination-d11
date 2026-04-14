@@ -1,0 +1,34 @@
+uuid: 6ebfc2dd-bb82-487a-82d0-dfb8c39e6b9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.todays_special.body
+    - field.field.node.todays_special.comment_node_todays_special
+    - field.field.node.todays_special.field_todays_special_image
+    - node.type.todays_special
+  module:
+    - text
+    - user
+id: node.todays_special.teaser
+targetEntityType: node
+bundle: todays_special
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_todays_special: true
+  field_todays_special_image: true

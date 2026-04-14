@@ -1,0 +1,75 @@
+uuid: 28b916ae-9bd3-46f4-b43c-71500d9cebc6
+langcode: und
+status: true
+dependencies:
+  module:
+    - options
+    - user
+id: user.field_merchops_team
+field_name: field_merchops_team
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'image '
+      label: ' Image'
+    -
+      value: 'content '
+      label: ' Content'
+    -
+      value: 'image_and_content '
+      label: ' Image & Content'
+    -
+      value: 'decert '
+      label: ' DE CERT'
+    -
+      value: 'desmm '
+      label: ' DE SMM'
+    -
+      value: 'depa_dese '
+      label: ' DE Merged / DE SE'
+    -
+      value: 'desmm_debi_dewl '
+      label: ' DE SMM / DE BI / DE WL'
+    -
+      value: 'depa '
+      label: ' DE Merged'
+    -
+      value: 'de_batch_image '
+      label: ' DE Batch Image'
+    -
+      value: 'de_extranet '
+      label: ' DE Extranet'
+    -
+      value: 'all_de_processes '
+      label: ' All DE Processes'
+    -
+      value: 'home_depot '
+      label: ' Home Depot'
+    -
+      value: 'shoes '
+      label: ' Shoes'
+    -
+      value: 'unique_photo '
+      label: ' Unique Photo'
+    -
+      value: 'home_depot_canada '
+      label: ' Home Depot Canada'
+    -
+      value: 'us_taxonomy '
+      label: ' US Taxonomy'
+    -
+      value: 'leadership_team '
+      label: ' Leadership Team'
+    -
+      value: 'ccpa '
+      label: ' CCPA'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

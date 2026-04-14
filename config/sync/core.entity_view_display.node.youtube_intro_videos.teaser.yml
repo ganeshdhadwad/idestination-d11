@@ -1,0 +1,38 @@
+uuid: 6938e957-2230-4f8f-afb3-9153ba4049f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.youtube_intro_videos.body
+    - field.field.node.youtube_intro_videos.comment_node_youtube_intro_vid
+    - field.field.node.youtube_intro_videos.field_featured_content_homepage
+    - field.field.node.youtube_intro_videos.field_homepage_title
+    - field.field.node.youtube_intro_videos.field_redirect
+    - node.type.youtube_intro_videos
+  module:
+    - text
+    - user
+id: node.youtube_intro_videos.teaser
+targetEntityType: node
+bundle: youtube_intro_videos
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_youtube_intro_vid: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

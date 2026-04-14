@@ -1,0 +1,38 @@
+uuid: e7aec69c-f22d-414e-9c63-1442ee5650e9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.icount.body
+    - field.field.node.icount.comment_node_icount
+    - field.field.node.icount.field_featured_content_homepage
+    - field.field.node.icount.field_icount_image
+    - field.field.node.icount.field_redirect
+    - node.type.icount
+  module:
+    - text
+    - user
+id: node.icount.teaser
+targetEntityType: node
+bundle: icount
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_icount: true
+  field_featured_content_homepage: true
+  field_icount_image: true
+  field_redirect: true

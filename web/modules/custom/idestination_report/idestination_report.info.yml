@@ -1,0 +1,8 @@
+name: 'iDestination Report'
+type: module
+description: 'Generates weekly reports on content, messages, emails, profiles, and comments for iDestination.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:user

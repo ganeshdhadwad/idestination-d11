@@ -1,0 +1,9 @@
+name: 'iDestination Social Events'
+type: module
+description: 'Social events management with RSVP functionality, invitation system, and email notifications.'
+package: iDestination
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user
+  - idestination_home:idestination_home

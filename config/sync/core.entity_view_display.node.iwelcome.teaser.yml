@@ -1,0 +1,36 @@
+uuid: 3deb22e4-5658-4228-9fa3-3b6a17c5b7f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.iwelcome.body
+    - field.field.node.iwelcome.comment_node_iwelcome
+    - field.field.node.iwelcome.field_iwelcome_presentation
+    - field.field.node.iwelcome.field_welcome_presentation_thumb
+    - node.type.iwelcome
+  module:
+    - text
+    - user
+id: node.iwelcome.teaser
+targetEntityType: node
+bundle: iwelcome
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_iwelcome: true
+  field_iwelcome_presentation: true
+  field_welcome_presentation_thumb: true

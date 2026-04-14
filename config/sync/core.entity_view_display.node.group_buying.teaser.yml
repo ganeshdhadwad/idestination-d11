@@ -1,0 +1,46 @@
+uuid: 7731773d-57cd-4616-a71a-d0eda30ae2df
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.group_buying.body
+    - field.field.node.group_buying.comment_node_group_buying
+    - field.field.node.group_buying.field_discounted_price
+    - field.field.node.group_buying.field_featured_content_homepage
+    - field.field.node.group_buying.field_group_buying_image
+    - field.field.node.group_buying.field_homepage_title
+    - field.field.node.group_buying.field_mrp
+    - field.field.node.group_buying.field_redirect
+    - field.field.node.group_buying.field_target
+    - node.type.group_buying
+  module:
+    - text
+    - user
+id: node.group_buying.teaser
+targetEntityType: node
+bundle: group_buying
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_group_buying: true
+  field_discounted_price: true
+  field_featured_content_homepage: true
+  field_group_buying_image: true
+  field_homepage_title: true
+  field_mrp: true
+  field_redirect: true
+  field_target: true

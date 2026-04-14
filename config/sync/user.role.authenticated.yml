@@ -1,0 +1,56 @@
+uuid: a3042bed-ff8d-4dd0-988d-54d40d4ed9f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.calender
+    - node.type.contest
+    - node.type.dexp_portfolio
+    - node.type.events
+    - node.type.induction_slides
+    - node.type.pehchaan_kaun
+    - node.type.social_events
+    - node.type.talent
+    - node.type.team
+    - node.type.upload_your_picture
+  module:
+    - comment
+    - node
+    - search
+    - system
+_core:
+  default_config_hash: hcfESiA8tr3D1muRk2KF7tbcun16ZJlG1R5SzKGed6g
+id: authenticated
+label: 'authenticated user'
+weight: 1
+is_admin: false
+permissions:
+  - 'access comments'
+  - 'access content'
+  - 'access user profiles'
+  - 'create calender content'
+  - 'create contest content'
+  - 'create dexp_portfolio content'
+  - 'create events content'
+  - 'create induction_slides content'
+  - 'create pehchaan_kaun content'
+  - 'create social_events content'
+  - 'create talent content'
+  - 'create team content'
+  - 'create upload_your_picture content'
+  - 'delete own contest content'
+  - 'delete own dexp_portfolio content'
+  - 'delete own pehchaan_kaun content'
+  - 'delete own social_events content'
+  - 'delete own talent content'
+  - 'delete own team content'
+  - 'delete own upload_your_picture content'
+  - 'edit any social_events content'
+  - 'edit own calender content'
+  - 'edit own contest content'
+  - 'edit own social_events content'
+  - 'edit own team content'
+  - 'edit own upload_your_picture content'
+  - 'post comments'
+  - 'search content'
+  - 'skip comment approval'

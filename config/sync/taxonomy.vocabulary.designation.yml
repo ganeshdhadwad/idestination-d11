@@ -1,0 +1,9 @@
+uuid: ebeaef99-ad1a-444e-8685-00fbf5fb7d44
+langcode: en
+status: true
+dependencies: {  }
+name: Designation
+vid: designation
+description: null
+weight: 0
+new_revision: false

@@ -1,0 +1,29 @@
+uuid: cb35cf18-8f35-4cb5-9b6a-915f3827041b
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_dexp_portfolio
+    - field.field.comment.comment_node_dexp_portfolio.comment_body
+  module:
+    - text
+id: comment.comment_node_dexp_portfolio.default
+targetEntityType: comment
+bundle: comment_node_dexp_portfolio
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  subject: true

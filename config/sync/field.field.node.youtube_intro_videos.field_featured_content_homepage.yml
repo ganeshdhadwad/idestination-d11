@@ -1,0 +1,21 @@
+uuid: 94d7310b-1d92-40ef-9010-2f0d82163aa7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.youtube_intro_videos
+  module:
+    - options
+id: node.youtube_intro_videos.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: youtube_intro_videos
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

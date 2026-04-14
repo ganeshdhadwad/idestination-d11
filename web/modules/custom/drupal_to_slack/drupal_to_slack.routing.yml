@@ -1,0 +1,7 @@
+drupal_to_slack.config_form:
+  path: '/admin/config/media/slack_to_drupal'
+  defaults:
+    _form: '\Drupal\drupal_to_slack\Form\SlackConfigurationForm'
+    _title: 'Drupal to Slack'
+  requirements:
+    _permission: 'access drupal to slack form'

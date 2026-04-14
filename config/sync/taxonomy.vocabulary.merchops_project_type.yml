@@ -1,0 +1,9 @@
+uuid: 7b7101c6-d836-4c10-862e-a77459476370
+langcode: en
+status: true
+dependencies: {  }
+name: 'Merchops Project Type'
+vid: merchops_project_type
+description: null
+weight: 0
+new_revision: false

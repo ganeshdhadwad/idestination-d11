@@ -1,0 +1,7 @@
+access score card table content:
+  title: 'Access score card table content'
+  description: 'Permission to manage score card tables.'
+
+access score card definition content:
+  title: 'Access score card definition content'
+  description: 'Permission to manage score card definitions.'

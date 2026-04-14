@@ -1,0 +1,14 @@
+uuid: e43965b0-eb53-45d1-b0c0-05ea24fb8b16
+langcode: en
+status: true
+dependencies: {  }
+name: comment_tag_user_image
+label: 'comment tag user image'
+effects:
+  1da8ea47-25d5-478a-932e-bcf45da1b04a:
+    uuid: 1da8ea47-25d5-478a-932e-bcf45da1b04a
+    id: image_resize
+    weight: 1
+    data:
+      width: 24
+      height: 24

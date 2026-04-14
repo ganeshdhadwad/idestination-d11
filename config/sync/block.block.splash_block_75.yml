@@ -1,0 +1,30 @@
+uuid: 6bc7ae22-c7c1-4c90-8645-a81d4cd97348
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:54161539-7fa1-4f9b-bd7f-489c34677922'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_75
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:54161539-7fa1-4f9b-bd7f-489c34677922'
+settings:
+  id: 'block_content:54161539-7fa1-4f9b-bd7f-489c34677922'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /kitkat_display
+      /kitkat_display/*

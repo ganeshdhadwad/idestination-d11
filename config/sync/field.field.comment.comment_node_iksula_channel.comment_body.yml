@@ -1,0 +1,22 @@
+uuid: 2d4b145c-ce07-4a82-8b79-e57b76016d58
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_iksula_channel
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_iksula_channel.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_iksula_channel
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

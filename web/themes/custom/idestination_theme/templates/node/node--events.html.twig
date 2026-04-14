@@ -1,0 +1,108 @@
+{#
+/**
+ * @file
+ * Theme override to display an events node.
+ *
+ * Migrated from the D7 Splash theme node--events.tpl.php.
+ *
+ * Available variables:
+ * - node: The node entity.
+ * - label: The title of the node.
+ * - content: All node items.
+ * - event_images: Array of event images with 'url', 'styled_url', 'alt'.
+ * - event_videos: Array of event videos with 'url', 'mime'.
+ * - event_type: The event type value.
+ * - date_formatted: Formatted creation date.
+ * - view_mode: View mode; e.g., "teaser", "full".
+ * - attributes: HTML attributes for the node wrapper.
+ *
+ * @see template_preprocess_node()
+ * @see idestination_theme_preprocess_node()
+ */
+#}
+
+{% set classes = [
+  'node',
+  'node--type-' ~ node.bundle|clean_class,
+  node.isPromoted() ? 'node--promoted',
+  not node.isPublished() ? 'node--unpublished',
+  view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+  'node-event',
+  'clearfix',
+] %}
+
+<article{{ attributes.addClass(classes) }}>
+
+  {{ title_prefix }}
+  {% if label and not page %}
+    <h2{{ title_attributes.addClass('node__title') }}>
+      <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+    </h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% if event_type %}
+    <div class="event-type-badge">
+      <span class="badge bg-primary">{{ event_type }}</span>
+    </div>
+  {% endif %}
+
+  {% if display_submitted %}
+    <div class="node__meta">
+      <span class="event-date">
+        <i class="fas fa-calendar-alt"></i> {{ date_formatted }}
+      </span>
+    </div>
+  {% endif %}
+
+  <div{{ content_attributes.addClass('node__content', 'clearfix') }}>
+    {{ content|without('field_images_of_events', 'field_event_videos', 'field_event_type', 'links') }}
+  </div>
+
+  {# Event Images Gallery #}
+  {% if event_images is not empty %}
+    <div class="event-gallery">
+      <h3>{{ 'Event Gallery'|t }}</h3>
+      <div class="row g-3">
+        {% for image in event_images %}
+          <div class="col-lg-4 col-md-4 col-sm-6">
+            <div class="event-gallery-item">
+              <a href="{{ image.url }}" data-bs-toggle="lightbox" data-gallery="event-gallery">
+                <img src="{{ image.styled_url }}" alt="{{ image.alt }}" class="img-fluid rounded" loading="lazy" />
+                <div class="gallery-overlay">
+                  <i class="fas fa-search-plus"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {# Event Videos #}
+  {% if event_videos is not empty %}
+    <div class="event-videos">
+      <h3>{{ 'Event Videos'|t }}</h3>
+      <div class="row g-3">
+        {% for video in event_videos %}
+          <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="event-video-item">
+              <video class="w-100" controls preload="metadata">
+                <source src="{{ video.url }}" type="{{ video.mime }}">
+                {{ 'Your browser does not support the video tag.'|t }}
+              </video>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if content.links %}
+    <div class="node__links">
+      {{ content.links }}
+    </div>
+  {% endif %}
+
+</article>

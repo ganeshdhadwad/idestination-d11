@@ -1,0 +1,19 @@
+uuid: 9cf016f0-e0f5-4ad0-bf69-faea2c56be36
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.dexp_portfolio
+id: node.dexp_portfolio.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: dexp_portfolio
+label: redirect
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

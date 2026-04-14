@@ -1,0 +1,8 @@
+uuid: 9a4abdb4-1db9-4e19-aae7-14037e8a36c4
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_calender
+label: 'Calender comment'
+target_entity_type_id: node
+description: null

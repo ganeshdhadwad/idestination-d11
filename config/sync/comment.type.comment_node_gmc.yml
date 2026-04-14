@@ -1,0 +1,8 @@
+uuid: e00a1755-d352-49cc-bbbc-ce0bd9ab4645
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_gmc
+label: 'GMC comment'
+target_entity_type_id: node
+description: null

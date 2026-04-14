@@ -1,0 +1,30 @@
+uuid: c5dd897f-5949-4d51-917d-14008d2c1843
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+  module:
+    - block_content
+    - system
+  theme:
+    - jollyness
+id: jollyness_block_5
+theme: jollyness
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+settings:
+  id: 'block_content:12af3171-0cf7-4c27-8129-1afa5ccc1294'
+  label: 'TEXT WIDGET'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /blog-medium
+      /blog/*

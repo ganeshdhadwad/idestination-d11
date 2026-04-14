@@ -1,0 +1,46 @@
+uuid: 0ff9ceaf-91b6-491f-9084-3aa32f0c2a65
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_calender.default
+    - field.field.node.calender.body
+    - field.field.node.calender.comment_node_calender
+    - field.field.node.calender.field_calender_image
+    - field.field.node.calender.field_featured_content_homepage
+    - field.field.node.calender.field_redirect
+    - node.type.calender
+  module:
+    - comment
+    - text
+    - user
+id: node.calender.default
+targetEntityType: node
+bundle: calender
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_calender:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_calender_image: true
+  field_featured_content_homepage: true
+  field_redirect: true

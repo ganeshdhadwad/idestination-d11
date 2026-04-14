@@ -1,0 +1,8 @@
+uuid: 6f0da58b-b360-4d9a-8068-c1d6b7c286be
+langcode: en
+status: true
+dependencies: {  }
+id: comment_forum
+label: 'Forum topic comment'
+target_entity_type_id: node
+description: null

@@ -1,0 +1,74 @@
+name: idestination-d11
+recipe: drupal11
+config:
+  php: '8.4'
+  webroot: web
+  drush: ^13
+  xdebug: false
+  composer_version: 2
+
+services:
+  appserver:
+    type: php:8.4
+    build_as_root:
+      - apt-get update -y && apt-get install -y libpng-dev libjpeg-dev libfreetype6-dev libzip-dev
+      - docker-php-ext-configure gd --with-freetype --with-jpeg
+      - docker-php-ext-install gd opcache pdo_mysql zip
+    overrides:
+      environment:
+        PHP_MEMORY_LIMIT: 512M
+        DRUSH_OPTIONS_URI: https://idestination-d11.lndo.site
+
+  database:
+    type: mysql:8.4
+    portforward: true
+    creds:
+      user: drupal11
+      password: drupal11
+      database: drupal11
+
+  # D7 source database for migration
+  database_d7:
+    type: mysql:8.4
+    portforward: true
+    creds:
+      user: drupal7
+      password: drupal7
+      database: drupal7
+
+  redis:
+    type: redis:7
+
+  phpmyadmin:
+    type: phpmyadmin
+    hosts:
+      - database
+      - database_d7
+
+  mailhog:
+    type: mailhog
+    portforward: true
+    hogfrom:
+      - appserver
+
+tooling:
+  drush:
+    service: appserver
+    cmd: /app/vendor/bin/drush
+  phpunit:
+    service: appserver
+    cmd: /app/vendor/bin/phpunit
+  migrate-status:
+    service: appserver
+    cmd: /app/vendor/bin/drush migrate:status
+  migrate-import:
+    service: appserver
+    cmd: /app/vendor/bin/drush migrate:import
+
+proxy:
+  appserver:
+    - idestination-d11.lndo.site
+  phpmyadmin:
+    - pma-idestination-d11.lndo.site
+  mailhog:
+    - mail-idestination-d11.lndo.site

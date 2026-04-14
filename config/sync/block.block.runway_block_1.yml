@@ -1,0 +1,23 @@
+uuid: 41ad7560-c3ef-4ebb-bda8-b6a588fd301b
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  module:
+    - block_content
+  theme:
+    - runway
+id: runway_block_1
+theme: runway
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+settings:
+  id: 'block_content:c1b1ddb4-d455-4b45-ba91-9202bcd808ca'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,47 @@
+uuid: ef5d7d66-dca6-43a3-8d07-b3843e309cad
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.induction_slides.body
+    - field.field.node.induction_slides.comment_node_induction_slides
+    - field.field.node.induction_slides.field_featured_content_homepage
+    - field.field.node.induction_slides.field_homepage_title
+    - field.field.node.induction_slides.field_induction_image
+    - field.field.node.induction_slides.field_introduction_type
+    - field.field.node.induction_slides.field_introductionin_ppt
+    - field.field.node.induction_slides.field_redirect
+    - node.type.induction_slides
+  module:
+    - image
+    - user
+id: node.induction_slides.dexp_portfolio
+targetEntityType: node
+bundle: induction_slides
+mode: dexp_portfolio
+content:
+  field_induction_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: talent_and_news
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_induction_slides: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_introduction_type: true
+  field_introductionin_ppt: true
+  field_redirect: true

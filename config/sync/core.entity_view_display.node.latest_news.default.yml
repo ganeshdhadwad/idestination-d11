@@ -1,0 +1,56 @@
+uuid: ec590091-f544-4aa0-8002-84dca49917ab
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_latest_news.default
+    - field.field.node.latest_news.comment_node_latest_news
+    - field.field.node.latest_news.field_event_date
+    - field.field.node.latest_news.field_news_link
+    - node.type.latest_news
+  module:
+    - comment
+    - datetime
+    - link
+    - user
+id: node.latest_news.default
+targetEntityType: node
+bundle: latest_news
+mode: default
+content:
+  comment_node_latest_news:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_event_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: long
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_news_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

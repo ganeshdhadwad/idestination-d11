@@ -1,0 +1,22 @@
+uuid: 9623591f-fb32-46a1-9f8a-e31f0fb80a08
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_self_learning
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_self_learning.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_self_learning
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

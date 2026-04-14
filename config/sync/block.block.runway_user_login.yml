@@ -1,0 +1,27 @@
+uuid: 37c54bbf-5d53-4c81-9802-709c70643736
+langcode: en
+status: false
+dependencies:
+  module:
+    - user
+  theme:
+    - runway
+id: runway_user_login
+theme: runway
+region: ''
+weight: 0
+provider: null
+plugin: user_login_block
+settings:
+  id: user_login_block
+  label: '<none>'
+  label_display: '0'
+  provider: user
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      anonymous: anonymous

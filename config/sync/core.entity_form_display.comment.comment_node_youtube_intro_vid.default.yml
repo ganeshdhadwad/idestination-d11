@@ -1,0 +1,36 @@
+uuid: ddc46658-2db1-4bf9-a250-8890b9668c67
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_youtube_intro_vid
+    - field.field.comment.comment_node_youtube_intro_vid.comment_body
+  module:
+    - text
+id: comment.comment_node_youtube_intro_vid.default
+targetEntityType: comment
+bundle: comment_node_youtube_intro_vid
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

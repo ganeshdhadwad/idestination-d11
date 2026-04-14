@@ -1,0 +1,27 @@
+uuid: d647bfc9-427a-4e50-9278-ac3794cc9258
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_department_group
+    - taxonomy.vocabulary.department_group
+  module:
+    - user
+id: user.user.field_department_group
+field_name: field_department_group
+entity_type: user
+bundle: user
+label: 'Department Group'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      department_group: department_group
+    sort:
+      field: _none
+field_type: entity_reference

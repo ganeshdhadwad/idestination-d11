@@ -1,0 +1,27 @@
+uuid: eb1769c6-fe83-4cc5-8bf7-020bbd54433c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_introductionin_ppt
+    - node.type.induction_slides
+  module:
+    - file
+id: node.induction_slides.field_introductionin_ppt
+field_name: field_introductionin_ppt
+entity_type: node
+bundle: induction_slides
+label: 'Introduction PPT'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: 'ppt pptx'
+  max_filesize: ''
+  description_field: false
+field_type: file

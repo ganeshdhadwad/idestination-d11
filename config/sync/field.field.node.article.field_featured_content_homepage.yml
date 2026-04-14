@@ -1,0 +1,21 @@
+uuid: 12663599-b906-4870-9742-ca011074f70e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.article
+  module:
+    - options
+id: node.article.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: article
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

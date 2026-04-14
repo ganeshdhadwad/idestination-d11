@@ -1,0 +1,11 @@
+uuid: c9083a51-8f55-418a-9866-b960121ca21c
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.portfolio_bxslider
+label: portfolio_bxslider
+description: null
+targetEntityType: node
+cache: true

@@ -1,0 +1,101 @@
+uuid: cbd31ad8-1b9d-4233-acae-42e990f838a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_generic_emailer.default
+    - field.field.node.generic_emailer.comment_node_generic_emailer
+    - field.field.node.generic_emailer.field_did_you_know_redirect_url
+    - field.field.node.generic_emailer.field_email_content
+    - field.field.node.generic_emailer.field_emailer_type
+    - field.field.node.generic_emailer.field_generic_email
+    - field.field.node.generic_emailer.field_header_title
+    - field.field.node.generic_emailer.field_sub_emailer_type
+    - field.field.node.generic_emailer.field_subject
+    - field.field.node.generic_emailer.field_test_email_generic
+    - node.type.generic_emailer
+  module:
+    - comment
+    - options
+    - text
+    - user
+id: node.generic_emailer.default
+targetEntityType: node
+bundle: generic_emailer
+mode: default
+content:
+  comment_node_generic_emailer:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_did_you_know_redirect_url:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_email_content:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_emailer_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_generic_email:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_header_title:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_sub_emailer_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_subject:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_test_email_generic:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

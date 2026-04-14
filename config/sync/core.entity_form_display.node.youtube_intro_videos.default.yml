@@ -1,0 +1,98 @@
+uuid: 99808634-1ce4-497c-803f-5157d7e5ba88
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.youtube_intro_videos.body
+    - field.field.node.youtube_intro_videos.comment_node_youtube_intro_vid
+    - field.field.node.youtube_intro_videos.field_featured_content_homepage
+    - field.field.node.youtube_intro_videos.field_homepage_title
+    - field.field.node.youtube_intro_videos.field_redirect
+    - node.type.youtube_intro_videos
+  module:
+    - comment
+    - path
+    - text
+id: node.youtube_intro_videos.default
+targetEntityType: node
+bundle: youtube_intro_videos
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_youtube_intro_vid:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 43
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_homepage_title:
+    type: string_textfield
+    weight: 47
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 45
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

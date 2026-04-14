@@ -1,0 +1,29 @@
+uuid: c7f724c5-6fce-4054-9689-56497d6919ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_merch_ops_project
+    - field.field.comment.comment_node_merch_ops_project.comment_body
+  module:
+    - text
+id: comment.comment_node_merch_ops_project.default
+targetEntityType: comment
+bundle: comment_node_merch_ops_project
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  subject: true

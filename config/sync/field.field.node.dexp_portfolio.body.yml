@@ -1,0 +1,24 @@
+uuid: 3b2d084a-afdd-407f-ab08-628f6b8eac2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.dexp_portfolio
+  module:
+    - text
+id: node.dexp_portfolio.body
+field_name: body
+entity_type: node
+bundle: dexp_portfolio
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

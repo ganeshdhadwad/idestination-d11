@@ -1,0 +1,20 @@
+uuid: a6b5c834-1f0d-4d24-9249-648362913c87
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - runway
+id: runway_system_powered_by
+theme: runway
+region: ''
+weight: 10
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

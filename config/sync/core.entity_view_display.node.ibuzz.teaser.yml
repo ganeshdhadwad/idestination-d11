@@ -1,0 +1,34 @@
+uuid: d277e369-b66c-4ea7-8e8b-cf1dd8ddd004
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.ibuzz.body
+    - field.field.node.ibuzz.comment_node_ibuzz
+    - field.field.node.ibuzz.field_featured_content_homepage
+    - field.field.node.ibuzz.field_homepage_title
+    - field.field.node.ibuzz.field_ibuzz_date
+    - field.field.node.ibuzz.field_ibuzz_image
+    - field.field.node.ibuzz.field_redirect
+    - node.type.ibuzz
+  module:
+    - user
+id: node.ibuzz.teaser
+targetEntityType: node
+bundle: ibuzz
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_ibuzz: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_ibuzz_date: true
+  field_ibuzz_image: true
+  field_redirect: true

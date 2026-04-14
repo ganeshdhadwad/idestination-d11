@@ -1,0 +1,57 @@
+uuid: 960d539c-da2d-4199-a27d-204cb0afd800
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_facebook_feeds.default
+    - field.field.node.facebook_feeds.body
+    - field.field.node.facebook_feeds.comment_node_facebook_feeds
+    - field.field.node.facebook_feeds.field_image_uri
+    - field.field.node.facebook_feeds.field_share_story
+    - node.type.facebook_feeds
+  module:
+    - comment
+    - text
+    - user
+id: node.facebook_feeds.default
+targetEntityType: node
+bundle: facebook_feeds
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_facebook_feeds:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_image_uri:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_share_story:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

@@ -1,0 +1,6 @@
+idestination_comment_tag.typeahead_json:
+  path: '/typehead/json'
+  defaults:
+    _controller: '\Drupal\idestination_comment_tag\Controller\TypeaheadController::results'
+  requirements:
+    _access: 'TRUE'

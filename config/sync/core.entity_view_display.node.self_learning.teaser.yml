@@ -1,0 +1,40 @@
+uuid: 79d8601a-2855-47a5-8403-ab07285df665
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.self_learning.body
+    - field.field.node.self_learning.comment_node_self_learning
+    - field.field.node.self_learning.field_featured_content_homepage
+    - field.field.node.self_learning.field_homepage_title
+    - field.field.node.self_learning.field_redirect
+    - field.field.node.self_learning.field_selflearning_file_type
+    - node.type.self_learning
+  module:
+    - text
+    - user
+id: node.self_learning.teaser
+targetEntityType: node
+bundle: self_learning
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_self_learning: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_selflearning_file_type: true

@@ -1,0 +1,21 @@
+uuid: 27d112b6-ccba-452b-aa7b-f6b8e03d56f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_span
+    - node.type.events
+  module:
+    - options
+id: node.events.field_event_span
+field_name: field_event_span
+entity_type: node
+bundle: events
+label: 'Event Span'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

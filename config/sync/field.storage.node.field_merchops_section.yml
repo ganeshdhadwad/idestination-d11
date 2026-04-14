@@ -1,0 +1,141 @@
+uuid: 59f39411-5dc2-4333-b10e-d3622c0dbbad
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_merchops_section
+field_name: field_merchops_section
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Image '
+      label: ' Image'
+    -
+      value: 'Content '
+      label: ' Content'
+    -
+      value: 'decert '
+      label: ' DE CERT'
+    -
+      value: 'desmm '
+      label: ' DE SMM'
+    -
+      value: 'depa '
+      label: ' DE Merged'
+    -
+      value: 'de_batch_image '
+      label: ' DE Batch Image'
+    -
+      value: 'pa '
+      label: ' PA'
+    -
+      value: 'en_cert '
+      label: ' EN CERT'
+    -
+      value: 'de_seller_extranet_sku_addition '
+      label: ' DE Seller Extranet/SKU Addition'
+    -
+      value: 'de_while_labeling '
+      label: ' DE While Labeling'
+    -
+      value: 'us_taxonomy '
+      label: ' US Taxonomy'
+    -
+      value: 'extranet_sku_addition '
+      label: ' Extranet SKU Addition'
+    -
+      value: 'catalog_improvement_us '
+      label: ' Catalog Improvement - US'
+    -
+      value: 'finance_invoicing '
+      label: ' Finance Invoicing'
+    -
+      value: 'finance_payments '
+      label: ' Finance Payments'
+    -
+      value: 'finance_statements '
+      label: ' Finance Statements'
+    -
+      value: 'media_wl_editing '
+      label: ' Media WL Editing'
+    -
+      value: 'media_pdf_tickets '
+      label: ' Media PDF Tickets'
+    -
+      value: 'media_angle_and_tilt_tagging '
+      label: ' Media Angle & Tilt Tagging'
+    -
+      value: 'media_vsp '
+      label: ' Media VSP'
+    -
+      value: 'media_events_editing '
+      label: ' Media Events Editing'
+    -
+      value: 'media_creative_breif_tagging '
+      label: ' Media Creative Breif Tagging'
+    -
+      value: 'media_association '
+      label: ' Media Association'
+    -
+      value: 'media_cymax '
+      label: ' Media Cymax'
+    -
+      value: 'media_batch_image '
+      label: ' Media Batch Image'
+    -
+      value: 'merchandising_process_lpds '
+      label: ' Merchandising Process LPDS'
+    -
+      value: 'merchandising_process_csat '
+      label: ' Merchandising Process CSAT'
+    -
+      value: 'merchandising_process_rc '
+      label: ' Merchandising Process RC'
+    -
+      value: 'merchandising_process_nps '
+      label: ' Merchandising Process NPS'
+    -
+      value: 'merchandising_process_tagging_merch '
+      label: ' Merchandising Process Tagging Merch'
+    -
+      value: 'communication_training '
+      label: ' Communication Training'
+    -
+      value: 'cymax_team '
+      label: ' Cymax Team'
+    -
+      value: 'noon '
+      label: ' Noon'
+    -
+      value: 'souq '
+      label: ' SOUQ'
+    -
+      value: 'home_depot '
+      label: ' Home Depot'
+    -
+      value: 'shoes '
+      label: ' Shoes'
+    -
+      value: 'unique_photo '
+      label: ' Unique Photo'
+    -
+      value: 'home_depot_canada '
+      label: ' Home Depot Canada'
+    -
+      value: 'leadership_team '
+      label: ' Leadership team'
+    -
+      value: 'ccpa '
+      label: ' CCPA'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

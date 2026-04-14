@@ -1,0 +1,19 @@
+uuid: 8b177ce0-2923-4742-b0b9-0c3d46e42093
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_coupon_code
+    - node.type.deals
+id: node.deals.field_coupon_code
+field_name: field_coupon_code
+entity_type: node
+bundle: deals
+label: 'Coupon Code'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

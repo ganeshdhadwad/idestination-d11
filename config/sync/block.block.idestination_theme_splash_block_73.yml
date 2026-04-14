@@ -1,0 +1,30 @@
+uuid: 7a40f61d-2c6d-4ecd-ae58-b755dc0692c8
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:67ecc562-7772-4eab-bc27-ae452e793d3e'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_73
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:67ecc562-7772-4eab-bc27-ae452e793d3e'
+settings:
+  id: 'block_content:67ecc562-7772-4eab-bc27-ae452e793d3e'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /set_date_quaterly
+      /set_date_quaterly/*

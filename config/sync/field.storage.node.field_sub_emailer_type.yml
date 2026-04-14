@@ -1,0 +1,27 @@
+uuid: 2fed6059-e7b3-461f-9062-e4455ef438bd
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_sub_emailer_type
+field_name: field_sub_emailer_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: DEAL
+      label: DEAL
+    -
+      value: GROUP_BUY
+      label: 'GROUP BUY'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,20 @@
+uuid: c13b4bb7-babe-4f0e-9ed5-80d575a6ea33
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_induction_slides
+field_name: comment_node_induction_slides
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_induction_slides
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

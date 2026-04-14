@@ -1,0 +1,14 @@
+uuid: 14bd6dc5-0ed9-4aa0-9bfb-d5215e06518d
+langcode: en
+status: true
+dependencies: {  }
+name: group_bying___deals
+label: 'Group Bying & Deals'
+effects:
+  d9f3b088-eae4-4ec2-bbb0-00ceec166558:
+    uuid: d9f3b088-eae4-4ec2-bbb0-00ceec166558
+    id: image_resize
+    weight: 1
+    data:
+      width: 555
+      height: 416

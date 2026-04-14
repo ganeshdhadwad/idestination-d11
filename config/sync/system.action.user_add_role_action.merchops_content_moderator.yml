@@ -1,0 +1,14 @@
+uuid: 9aa8bd7a-55ba-4456-af1f-5f66e3f38673
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.merchops_content_moderator
+  module:
+    - user
+id: user_add_role_action.merchops_content_moderator
+label: 'Add the Merchops Content Moderator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: merchops_content_moderator

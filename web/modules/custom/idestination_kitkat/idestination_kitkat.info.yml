@@ -1,0 +1,8 @@
+name: 'iDestination KitKat'
+type: module
+description: 'KitKat suggestion/complaint form with department-based access and admin solution tracking.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:user
+  - drupal:taxonomy

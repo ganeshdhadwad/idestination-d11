@@ -1,0 +1,23 @@
+uuid: d03d230c-7689-4221-957e-2cc86272e451
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_upload
+    - node.type.talent
+  module:
+    - options
+id: node.talent.field_upload
+field_name: field_upload
+entity_type: node
+bundle: talent
+label: Upload
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: Image
+default_value_callback: ''
+settings: {  }
+field_type: list_string

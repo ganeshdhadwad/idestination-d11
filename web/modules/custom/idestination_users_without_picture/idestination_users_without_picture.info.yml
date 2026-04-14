@@ -1,0 +1,7 @@
+name: 'iDestination Users Without Picture'
+type: module
+description: 'Lists users who have not uploaded a profile picture and provides iLibrary page.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:user

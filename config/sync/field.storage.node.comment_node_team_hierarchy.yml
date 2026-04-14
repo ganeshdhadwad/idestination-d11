@@ -1,0 +1,20 @@
+uuid: 29aa4483-eea0-441d-a7a3-c20368314f82
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_team_hierarchy
+field_name: comment_node_team_hierarchy
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_team_hierarchy
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,28 @@
+uuid: 4dbccbf4-efeb-4a3a-ae3b-e3fc39245278
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.product_sidebar
+    - field.field.node.product_display.body
+    - field.field.node.product_display.comment_node_product_display
+    - field.field.node.product_display.field_brand
+    - field.field.node.product_display.field_product_catalog
+    - node.type.product_display
+  module:
+    - user
+id: node.product_display.product_sidebar
+targetEntityType: node
+bundle: product_display
+mode: product_sidebar
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_product_display: true
+  field_brand: true
+  field_product_catalog: true

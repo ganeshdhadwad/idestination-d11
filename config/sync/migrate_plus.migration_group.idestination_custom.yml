@@ -1,0 +1,14 @@
+uuid: 7f888afb-c385-4246-b32e-62ac8fd5ef12
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NyKhZC_X1bFbDxnHHpPmlqKBvPuCmju0omdzLXRadko
+id: idestination_custom
+label: 'iDestination Custom Data Migrations'
+description: 'Migrates custom table data from D7 to D11 (PMS, Social Events, iNotes).'
+source_type: 'Drupal 7'
+module: null
+shared_configuration:
+  source:
+    key: migrate

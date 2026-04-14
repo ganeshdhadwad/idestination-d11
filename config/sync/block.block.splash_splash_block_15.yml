@@ -1,0 +1,28 @@
+uuid: 35c25597-7d7b-4774-968b-b5631e9402d8
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:2f34a23a-0244-4473-b519-8d50de7f0484'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_15
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:2f34a23a-0244-4473-b519-8d50de7f0484'
+settings:
+  id: 'block_content:2f34a23a-0244-4473-b519-8d50de7f0484'
+  label: 'Current Job Openings'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/38

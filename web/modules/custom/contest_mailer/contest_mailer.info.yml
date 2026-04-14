@@ -1,0 +1,8 @@
+name: 'Contest Mailer'
+type: module
+description: 'Manages iContest page display, ranking, and sends email notifications when rankings change.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node
+  - drupal:user

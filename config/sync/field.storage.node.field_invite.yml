@@ -1,0 +1,27 @@
+uuid: ff826039-4c22-42f7-82a2-bc6e21df25f6
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_invite
+field_name: field_invite
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'All '
+      label: ' All'
+    -
+      value: 'Only Tagged '
+      label: ' Only Tagged'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,36 @@
+uuid: 8449c98b-a8e1-4d1f-b6ef-9f252f091a8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_iksula_channel
+    - field.field.comment.comment_node_iksula_channel.comment_body
+  module:
+    - text
+id: comment.comment_node_iksula_channel.default
+targetEntityType: comment
+bundle: comment_node_iksula_channel
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

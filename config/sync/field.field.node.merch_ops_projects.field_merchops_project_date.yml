@@ -1,0 +1,21 @@
+uuid: 35b4450d-6c40-4f58-92f0-d546834ba22a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_merchops_project_date
+    - node.type.merch_ops_projects
+  module:
+    - datetime
+id: node.merch_ops_projects.field_merchops_project_date
+field_name: field_merchops_project_date
+entity_type: node
+bundle: merch_ops_projects
+label: 'Update Applicable From Date'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

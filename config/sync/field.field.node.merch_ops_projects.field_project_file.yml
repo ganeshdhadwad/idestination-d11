@@ -1,0 +1,27 @@
+uuid: 633a3a54-1223-47c2-827e-9ebe66361877
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_project_file
+    - node.type.merch_ops_projects
+  module:
+    - file
+id: node.merch_ops_projects.field_project_file
+field_name: field_project_file
+entity_type: node
+bundle: merch_ops_projects
+label: 'Project File'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: merchops_project
+  file_extensions: 'jpg jpeg gif png txt doc docx xls xlsx pdf ppt pptx pps odt ods odp flv mp4'
+  max_filesize: '500 MB'
+  description_field: false
+field_type: file

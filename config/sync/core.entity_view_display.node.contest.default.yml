@@ -1,0 +1,85 @@
+uuid: 2c7154fd-cf35-4b0c-8663-1241fdd8e9b6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_contest.default
+    - field.field.node.contest.comment_node_contest
+    - field.field.node.contest.field_contentst_date
+    - field.field.node.contest.field_featured_content_homepage
+    - field.field.node.contest.field_image_of_invoice
+    - field.field.node.contest.field_invoice_thumbnail_image_
+    - field.field.node.contest.field_redirect
+    - node.type.contest
+  module:
+    - comment
+    - datetime
+    - image
+    - options
+    - user
+id: node.contest.default
+targetEntityType: node
+bundle: contest
+mode: default
+content:
+  comment_node_contest:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_contentst_date:
+    type: datetime_default
+    label: hidden
+    settings:
+      timezone_override: ''
+      format_type: long
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_image_of_invoice:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_invoice_thumbnail_image_:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

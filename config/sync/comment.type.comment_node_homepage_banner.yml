@@ -1,0 +1,8 @@
+uuid: cb572933-8242-4b89-9a56-2fce59c98e5b
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_homepage_banner
+label: 'Homepage Banner comment'
+target_entity_type_id: node
+description: null

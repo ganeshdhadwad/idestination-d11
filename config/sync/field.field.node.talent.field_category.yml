@@ -1,0 +1,26 @@
+uuid: b9aa07ab-1db4-479f-a1e0-6400f1464545
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category
+    - node.type.talent
+    - taxonomy.vocabulary.my_corner
+id: node.talent.field_category
+field_name: field_category
+entity_type: node
+bundle: talent
+label: Category
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      my_corner: my_corner
+    sort:
+      field: _none
+field_type: entity_reference

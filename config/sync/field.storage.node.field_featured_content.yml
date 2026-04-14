@@ -1,0 +1,27 @@
+uuid: a5a31020-1662-47cc-b337-335c419b06ac
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_featured_content
+field_name: field_featured_content
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: Featured
+      label: Featured
+    -
+      value: News
+      label: News
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

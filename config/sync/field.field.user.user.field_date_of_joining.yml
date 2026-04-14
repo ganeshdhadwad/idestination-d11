@@ -1,0 +1,21 @@
+uuid: 1073d928-774d-4dc3-906f-eb238531ec43
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_date_of_joining
+  module:
+    - datetime
+    - user
+id: user.user.field_date_of_joining
+field_name: field_date_of_joining
+entity_type: user
+bundle: user
+label: 'Date Of Joining'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

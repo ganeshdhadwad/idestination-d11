@@ -1,0 +1,18 @@
+uuid: acf36391-e51e-4ff8-bb1c-4f5f947d6e3e
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'YouTube Intro Videos'
+type: youtube_intro_videos
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

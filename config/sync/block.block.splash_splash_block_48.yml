@@ -1,0 +1,30 @@
+uuid: f55e94b2-1883-47e5-8645-4bd1f3543a68
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7b972b50-1cb9-4ecf-88ca-b92fd2bac871'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_48
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:7b972b50-1cb9-4ecf-88ca-b92fd2bac871'
+settings:
+  id: 'block_content:7b972b50-1cb9-4ecf-88ca-b92fd2bac871'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /pehchaan-kaun
+      /pehchaan-kaun/*

@@ -1,0 +1,15 @@
+ess.main:
+  path: '/ess'
+  defaults:
+    _controller: '\Drupal\ess\Controller\EssController::essCallback'
+    _title: 'ESS'
+  requirements:
+    _permission: 'ess access'
+
+ess.display:
+  path: '/display-ess/{month}/{year}'
+  defaults:
+    _controller: '\Drupal\ess\Controller\EssController::essDisplayCallback'
+    _title: 'ESS Display'
+  requirements:
+    _permission: 'ess display access'

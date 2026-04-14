@@ -1,0 +1,8 @@
+uuid: a163a7bd-11c0-4b2e-acbe-41f90e62a71d
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_induction_slides
+label: 'Induction Slides comment'
+target_entity_type_id: node
+description: null

@@ -1,0 +1,9 @@
+uuid: a5dc6baf-344b-4e76-bacb-dba80370bdd4
+langcode: en
+status: true
+dependencies: {  }
+id: inotes_view_access_hr
+label: 'iNotes View Access HR'
+weight: 7
+is_admin: false
+permissions: {  }

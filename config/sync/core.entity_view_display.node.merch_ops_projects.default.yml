@@ -1,0 +1,127 @@
+uuid: 2636d4b5-788d-438e-91a8-e7e76282845e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_merch_ops_project.default
+    - field.field.node.merch_ops_projects.body
+    - field.field.node.merch_ops_projects.comment_node_merch_ops_project
+    - field.field.node.merch_ops_projects.field_document_type
+    - field.field.node.merch_ops_projects.field_merchops_categories
+    - field.field.node.merch_ops_projects.field_merchops_file
+    - field.field.node.merch_ops_projects.field_merchops_project_date
+    - field.field.node.merch_ops_projects.field_merchops_project_departmen
+    - field.field.node.merch_ops_projects.field_merchops_project_image
+    - field.field.node.merch_ops_projects.field_merchops_project_type
+    - field.field.node.merch_ops_projects.field_merchops_section
+    - field.field.node.merch_ops_projects.field_noticeboard
+    - field.field.node.merch_ops_projects.field_project_file
+    - field.field.node.merch_ops_projects.field_send_email
+    - field.field.node.merch_ops_projects.field_team_tag
+    - node.type.merch_ops_projects
+  module:
+    - comment
+    - datetime
+    - file
+    - options
+    - text
+    - user
+id: node.merch_ops_projects.default
+targetEntityType: node
+bundle: merch_ops_projects
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  comment_node_merch_ops_project:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_document_type:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_merchops_project_date:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: long
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_merchops_project_departmen:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_merchops_project_type:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_merchops_section:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_noticeboard:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_project_file:
+    type: file_default
+    label: above
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_send_email:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_team_tag:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_merchops_categories: true
+  field_merchops_file: true
+  field_merchops_project_image: true

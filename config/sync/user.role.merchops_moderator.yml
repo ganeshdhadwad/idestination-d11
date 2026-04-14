@@ -1,0 +1,20 @@
+uuid: 0af811aa-3c60-4a3f-9ca2-4b73509c015d
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.merch_ops_projects
+  module:
+    - comment
+    - node
+id: merchops_moderator
+label: 'Merchops Moderator'
+weight: 5
+is_admin: false
+permissions:
+  - 'administer comments'
+  - 'create merch_ops_projects content'
+  - 'delete own merch_ops_projects content'
+  - 'edit any merch_ops_projects content'
+  - 'edit own comments'
+  - 'edit own merch_ops_projects content'

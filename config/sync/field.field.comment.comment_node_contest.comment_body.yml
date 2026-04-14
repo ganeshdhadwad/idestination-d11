@@ -1,0 +1,22 @@
+uuid: db2fe244-76ab-47cc-9276-e298c75bac88
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_contest
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_contest.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_contest
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

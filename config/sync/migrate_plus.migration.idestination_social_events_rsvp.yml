@@ -1,0 +1,42 @@
+uuid: bc900ddb-27fc-493d-9f6f-7c29d6e36a39
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 5f0d0tHObyWQqG1opR22A0cqA5wO-PG1fLR3idlsS6w
+id: idestination_social_events_rsvp
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - iDestination
+  - 'Social Events'
+migration_group: idestination_custom
+label: 'Migrate Social Events RSVP data from D7'
+source:
+  plugin: social_events_rsvp
+  key: migrate
+process:
+  id: id
+  nid:
+    plugin: migration_lookup
+    migration: upgrade_d7_node_social_events
+    source: nid
+  uid:
+    plugin: migration_lookup
+    migration: upgrade_d7_user
+    source: uid
+  rsvp_status: rsvp_status
+  created: created
+destination:
+  plugin: table
+  table_name: social_events_rsvp
+  id_fields:
+    id:
+      type: integer
+migration_dependencies:
+  required:
+    - upgrade_d7_user
+    - upgrade_d7_node_social_events
+include: null

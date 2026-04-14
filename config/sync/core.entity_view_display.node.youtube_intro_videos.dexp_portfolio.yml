@@ -1,0 +1,30 @@
+uuid: d97b0284-536c-4f07-a430-73460d81c6f8
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.youtube_intro_videos.body
+    - field.field.node.youtube_intro_videos.comment_node_youtube_intro_vid
+    - field.field.node.youtube_intro_videos.field_featured_content_homepage
+    - field.field.node.youtube_intro_videos.field_homepage_title
+    - field.field.node.youtube_intro_videos.field_redirect
+    - node.type.youtube_intro_videos
+  module:
+    - user
+id: node.youtube_intro_videos.dexp_portfolio
+targetEntityType: node
+bundle: youtube_intro_videos
+mode: dexp_portfolio
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_youtube_intro_vid: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true

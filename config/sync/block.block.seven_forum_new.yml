@@ -1,0 +1,19 @@
+uuid: 170d49ff-7e91-42eb-9a84-0dfdc2e2c46a
+langcode: en
+status: true
+dependencies:
+  theme:
+    - claro
+id: seven_forum_new
+theme: claro
+region: content
+weight: 0
+provider: null
+plugin: forum_new_block
+settings:
+  id: broken
+  label: ''
+  label_display: '0'
+  provider: core
+  block_count: 5
+visibility: {  }

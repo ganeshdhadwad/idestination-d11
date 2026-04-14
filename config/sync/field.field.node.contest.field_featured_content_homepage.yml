@@ -1,0 +1,21 @@
+uuid: bed489c4-a36d-4518-98e0-10c02461afb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.contest
+  module:
+    - options
+id: node.contest.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: contest
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

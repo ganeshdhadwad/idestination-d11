@@ -1,0 +1,120 @@
+uuid: afad93e5-1eb6-4ac6-a138-5732fdab72a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.iksula_channel
+    - user.role.authenticated
+  module:
+    - node
+    - user
+    - views_bootstrap
+id: iksula_channel
+label: 'iksula Channel'
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'iksula Channel'
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          plugin_id: field
+          label: ''
+          element_label_colon: false
+          settings:
+            link_to_entity: true
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: field
+          label: ''
+          element_label_colon: false
+          type: timestamp
+          settings:
+            date_format: custom
+            custom_date_format: 'd M Y'
+      pager:
+        type: full
+        options:
+          items_per_page: 60
+      access:
+        type: role
+        options:
+          role:
+            authenticated: authenticated
+      cache:
+        type: tag
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: date
+          order: DESC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          plugin_id: bundle
+          value:
+            iksula_channel: iksula_channel
+          group: 1
+      style:
+        type: views_bootstrap_grid
+        options:
+          col_xs: col-6
+          col_sm: col-sm-4
+          col_md: col-md-3
+          col_lg: col-lg-3
+          col_xl: col-xl-2
+      row:
+        type: fields
+        options:
+          default_field_elements: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.roles
+      tags: {  }
+  page_1:
+    id: page_1
+    display_title: 'iksula Channel Page'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: iksula-channel
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.roles
+      tags: {  }

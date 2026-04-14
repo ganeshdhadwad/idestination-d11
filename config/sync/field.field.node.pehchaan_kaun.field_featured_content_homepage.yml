@@ -1,0 +1,21 @@
+uuid: a30614c6-900b-420a-a7e1-d9cdc0de9741
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_featured_content_homepage
+    - node.type.pehchaan_kaun
+  module:
+    - options
+id: node.pehchaan_kaun.field_featured_content_homepage
+field_name: field_featured_content_homepage
+entity_type: node
+bundle: pehchaan_kaun
+label: 'Featured Content Homepage'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

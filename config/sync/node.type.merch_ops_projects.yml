@@ -1,0 +1,18 @@
+uuid: 164954b5-a4a8-4ab4-bc32-848bcc653edb
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Merch-Ops Projects'
+type: merch_ops_projects
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

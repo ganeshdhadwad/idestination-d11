@@ -1,0 +1,15 @@
+administer merchops department page:
+  title: 'Administer merchops department page'
+  description: 'Administer merchops department page Permission'
+
+administer understood people page:
+  title: 'Administer understood people page'
+  description: 'Administer understood people page Permission'
+
+administer not understood people page:
+  title: 'Administer not understood people page'
+  description: 'Administer not understood people page Permission'
+
+administer not responded people page:
+  title: 'Administer not responded people page'
+  description: 'Administer not responded people page Permission'

@@ -1,0 +1,8 @@
+uuid: 44cd5a98-28ff-494e-b159-5465a61386a2
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_igame
+label: 'igame comment'
+target_entity_type_id: node
+description: null

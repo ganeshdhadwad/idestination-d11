@@ -1,0 +1,19 @@
+uuid: 3db3aa2f-8876-44b3-bbe7-706cca54df86
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.calender
+id: node.calender.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: calender
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

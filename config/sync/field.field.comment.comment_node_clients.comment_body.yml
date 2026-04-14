@@ -1,0 +1,22 @@
+uuid: ee734798-a0fc-43cd-8c34-51b2259018ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_clients
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_clients.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_clients
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

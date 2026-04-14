@@ -1,0 +1,26 @@
+uuid: a5a980cc-8dc0-4e69-a272-0d25aec40424
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_esslocation
+    - node.type.ess
+    - taxonomy.vocabulary.ess_location
+id: node.ess.field_esslocation
+field_name: field_esslocation
+entity_type: node
+bundle: ess
+label: Location
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ess_location: ess_location
+    sort:
+      field: _none
+field_type: entity_reference

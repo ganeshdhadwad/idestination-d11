@@ -1,0 +1,26 @@
+uuid: 828a433b-b694-4068-8532-1b9bf7abc6b5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_year
+    - node.type.events
+    - taxonomy.vocabulary.event_year
+id: node.events.field_event_year
+field_name: field_event_year
+entity_type: node
+bundle: events
+label: 'Event year'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      event_year: event_year
+    sort:
+      field: _none
+field_type: entity_reference

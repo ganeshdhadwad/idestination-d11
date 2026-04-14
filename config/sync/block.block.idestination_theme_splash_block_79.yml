@@ -1,0 +1,32 @@
+uuid: b121aa25-1748-46ca-97e4-9fc3f91ad914
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:3c61f79a-0370-4594-8437-2883127d7c1b'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_79
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:3c61f79a-0370-4594-8437-2883127d7c1b'
+settings:
+  id: 'block_content:3c61f79a-0370-4594-8437-2883127d7c1b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /ess
+      /ess/*
+      /display-ess/*
+      /content/employee-satisfaction-survey*

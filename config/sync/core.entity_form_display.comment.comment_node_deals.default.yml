@@ -1,0 +1,36 @@
+uuid: 1a3b5c2e-9004-4acf-bcae-85a6b5e2c012
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_deals
+    - field.field.comment.comment_node_deals.comment_body
+  module:
+    - text
+id: comment.comment_node_deals.default
+targetEntityType: comment
+bundle: comment_node_deals
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

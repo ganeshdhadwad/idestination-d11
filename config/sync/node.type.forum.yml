@@ -1,0 +1,11 @@
+uuid: 4e51fdac-4665-48f1-942d-bffdff92e788
+langcode: en
+status: true
+dependencies: {  }
+name: 'Forum topic'
+type: forum
+description: 'A <em>forum topic</em> starts a new discussion thread within a forum.'
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

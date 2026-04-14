@@ -1,0 +1,24 @@
+uuid: 4476717a-f4fe-456d-96a5-c21f156cfff1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.upload_your_picture
+  module:
+    - text
+id: node.upload_your_picture.body
+field_name: body
+entity_type: node
+bundle: upload_your_picture
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

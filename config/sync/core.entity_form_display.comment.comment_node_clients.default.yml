@@ -1,0 +1,29 @@
+uuid: fe16caca-add1-4525-80d0-ecc4fd94380c
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_clients
+    - field.field.comment.comment_node_clients.comment_body
+  module:
+    - text
+id: comment.comment_node_clients.default
+targetEntityType: comment
+bundle: comment_node_clients
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  subject: true

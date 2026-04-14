@@ -1,0 +1,13 @@
+idestination_handler.admin_org_hierarchy:
+  title: 'Organisation Hierarchy'
+  description: 'Organisation Hierarchy Configuration'
+  route_name: idestination_handler.admin_org_hierarchy
+  parent: system.admin_config
+  weight: 20
+
+idestination_handler.admin_todays_special:
+  title: "Todays Special Mail Configuration"
+  description: "Todays Special Configuration"
+  route_name: idestination_handler.admin_todays_special
+  parent: system.admin_config
+  weight: 21

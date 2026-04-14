@@ -1,0 +1,28 @@
+uuid: 28d57512-2f70-4e35-b3d1-43bdb960d248
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:77aa7f19-8650-40c0-af97-f6fbd40af932'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_53
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:77aa7f19-8650-40c0-af97-f6fbd40af932'
+settings:
+  id: 'block_content:77aa7f19-8650-40c0-af97-f6fbd40af932'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /deals

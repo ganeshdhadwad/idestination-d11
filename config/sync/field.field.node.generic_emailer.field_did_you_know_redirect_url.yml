@@ -1,0 +1,19 @@
+uuid: 3d0c3eda-cd0e-4f9d-8152-989f0e354fd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_did_you_know_redirect_url
+    - node.type.generic_emailer
+id: node.generic_emailer.field_did_you_know_redirect_url
+field_name: field_did_you_know_redirect_url
+entity_type: node
+bundle: generic_emailer
+label: 'Did You Know Redirect Url'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,15 @@
+uuid: 5c9198be-5cbc-4b88-8a42-f820658330fe
+langcode: en
+status: true
+dependencies: {  }
+name: awards_and_achivements
+label: 'Awards and Achivements'
+effects:
+  5a685f90-0cc0-432a-8239-a128f3e6e964:
+    uuid: 5a685f90-0cc0-432a-8239-a128f3e6e964
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 358
+      height: 358
+      anchor: center-center

@@ -1,0 +1,191 @@
+uuid: 71eb3694-dc1a-46fb-a541-d7660cfa606f
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_url_alias
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'URL aliases'
+source:
+  plugin: d7_url_alias
+  constants:
+    slash: /
+process:
+  id:
+    -
+      plugin: get
+      source: pid
+  _path:
+    -
+      plugin: concat
+      source:
+        - constants/slash
+        - source
+  alias:
+    -
+      plugin: concat
+      source:
+        - constants/slash
+        - alias
+  node_translation:
+    -
+      plugin: explode
+      source: source
+      delimiter: /
+    -
+      plugin: extract
+      default: INVALID_NID
+      index:
+        - 1
+    -
+      plugin: migration_lookup
+      migration:
+        - upgrade_d7_node_complete_article
+        - upgrade_d7_node_complete_calender
+        - upgrade_d7_node_complete_clients
+        - upgrade_d7_node_complete_contest
+        - upgrade_d7_node_complete_deals
+        - upgrade_d7_node_complete_dexp_portfolio
+        - upgrade_d7_node_complete_emailer_content
+        - upgrade_d7_node_complete_ess
+        - upgrade_d7_node_complete_events
+        - upgrade_d7_node_complete_facebook_feeds
+        - upgrade_d7_node_complete_feed
+        - upgrade_d7_node_complete_feed_item
+        - upgrade_d7_node_complete_forum
+        - upgrade_d7_node_complete_generic_emailer
+        - upgrade_d7_node_complete_gmc
+        - upgrade_d7_node_complete_group_buying
+        - upgrade_d7_node_complete_homepage_banner
+        - upgrade_d7_node_complete_ibuzz
+        - upgrade_d7_node_complete_icount
+        - upgrade_d7_node_complete_igame
+        - upgrade_d7_node_complete_iksula_channel
+        - upgrade_d7_node_complete_induction_slides
+        - upgrade_d7_node_complete_inotes
+        - upgrade_d7_node_complete_iservices
+        - upgrade_d7_node_complete_iwelcome
+        - upgrade_d7_node_complete_latest_news
+        - upgrade_d7_node_complete_merch_ops_projects
+        - upgrade_d7_node_complete_page
+        - upgrade_d7_node_complete_pehchaan_kaun
+        - upgrade_d7_node_complete_product_display
+        - upgrade_d7_node_complete_rewards_and_recognition
+        - upgrade_d7_node_complete_self_learning
+        - upgrade_d7_node_complete_social_events
+        - upgrade_d7_node_complete_talent
+        - upgrade_d7_node_complete_team
+        - upgrade_d7_node_complete_team_hierarchy
+        - upgrade_d7_node_complete_test_content
+        - upgrade_d7_node_complete_todays_special
+        - upgrade_d7_node_complete_training_videos
+        - upgrade_d7_node_complete_upload_your_picture
+        - upgrade_d7_node_complete_youtube_intro_videos
+    -
+      plugin: node_complete_node_translation_lookup
+  langcode:
+    -
+      plugin: null_coalesce
+      source:
+        - '@node_translation/1'
+        - language
+  path:
+    -
+      plugin: path_set_translated
+      source:
+        - '@_path'
+        - '@node_translation'
+destination:
+  plugin: 'entity:path_alias'
+idMap: {  }
+migration_dependencies:
+  required: {  }
+  optional:
+    - upgrade_d7_node_complete_article
+    - upgrade_d7_node_complete_calender
+    - upgrade_d7_node_complete_clients
+    - upgrade_d7_node_complete_contest
+    - upgrade_d7_node_complete_deals
+    - upgrade_d7_node_complete_dexp_portfolio
+    - upgrade_d7_node_complete_emailer_content
+    - upgrade_d7_node_complete_ess
+    - upgrade_d7_node_complete_events
+    - upgrade_d7_node_complete_facebook_feeds
+    - upgrade_d7_node_complete_feed
+    - upgrade_d7_node_complete_feed_item
+    - upgrade_d7_node_complete_forum
+    - upgrade_d7_node_complete_generic_emailer
+    - upgrade_d7_node_complete_gmc
+    - upgrade_d7_node_complete_group_buying
+    - upgrade_d7_node_complete_homepage_banner
+    - upgrade_d7_node_complete_ibuzz
+    - upgrade_d7_node_complete_icount
+    - upgrade_d7_node_complete_igame
+    - upgrade_d7_node_complete_iksula_channel
+    - upgrade_d7_node_complete_induction_slides
+    - upgrade_d7_node_complete_inotes
+    - upgrade_d7_node_complete_iservices
+    - upgrade_d7_node_complete_iwelcome
+    - upgrade_d7_node_complete_latest_news
+    - upgrade_d7_node_complete_merch_ops_projects
+    - upgrade_d7_node_complete_page
+    - upgrade_d7_node_complete_pehchaan_kaun
+    - upgrade_d7_node_complete_product_display
+    - upgrade_d7_node_complete_rewards_and_recognition
+    - upgrade_d7_node_complete_self_learning
+    - upgrade_d7_node_complete_social_events
+    - upgrade_d7_node_complete_talent
+    - upgrade_d7_node_complete_team
+    - upgrade_d7_node_complete_team_hierarchy
+    - upgrade_d7_node_complete_test_content
+    - upgrade_d7_node_complete_todays_special
+    - upgrade_d7_node_complete_training_videos
+    - upgrade_d7_node_complete_upload_your_picture
+    - upgrade_d7_node_complete_youtube_intro_videos
+    - upgrade_d7_node_complete_article
+    - upgrade_d7_node_complete_calender
+    - upgrade_d7_node_complete_clients
+    - upgrade_d7_node_complete_contest
+    - upgrade_d7_node_complete_deals
+    - upgrade_d7_node_complete_dexp_portfolio
+    - upgrade_d7_node_complete_emailer_content
+    - upgrade_d7_node_complete_ess
+    - upgrade_d7_node_complete_events
+    - upgrade_d7_node_complete_facebook_feeds
+    - upgrade_d7_node_complete_feed
+    - upgrade_d7_node_complete_feed_item
+    - upgrade_d7_node_complete_forum
+    - upgrade_d7_node_complete_generic_emailer
+    - upgrade_d7_node_complete_gmc
+    - upgrade_d7_node_complete_group_buying
+    - upgrade_d7_node_complete_homepage_banner
+    - upgrade_d7_node_complete_ibuzz
+    - upgrade_d7_node_complete_icount
+    - upgrade_d7_node_complete_igame
+    - upgrade_d7_node_complete_iksula_channel
+    - upgrade_d7_node_complete_induction_slides
+    - upgrade_d7_node_complete_inotes
+    - upgrade_d7_node_complete_iservices
+    - upgrade_d7_node_complete_iwelcome
+    - upgrade_d7_node_complete_latest_news
+    - upgrade_d7_node_complete_merch_ops_projects
+    - upgrade_d7_node_complete_page
+    - upgrade_d7_node_complete_pehchaan_kaun
+    - upgrade_d7_node_complete_product_display
+    - upgrade_d7_node_complete_rewards_and_recognition
+    - upgrade_d7_node_complete_self_learning
+    - upgrade_d7_node_complete_social_events
+    - upgrade_d7_node_complete_talent
+    - upgrade_d7_node_complete_team
+    - upgrade_d7_node_complete_team_hierarchy
+    - upgrade_d7_node_complete_test_content
+    - upgrade_d7_node_complete_todays_special
+    - upgrade_d7_node_complete_training_videos
+    - upgrade_d7_node_complete_upload_your_picture
+    - upgrade_d7_node_complete_youtube_intro_videos
+include: null

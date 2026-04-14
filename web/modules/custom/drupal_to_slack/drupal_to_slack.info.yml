@@ -1,0 +1,7 @@
+name: 'Drupal to Slack'
+type: module
+description: 'Sends Slack notifications when configured content types are submitted.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:node

@@ -1,0 +1,14 @@
+uuid: 26fde50f-e94e-4beb-af9e-bfabc736d723
+langcode: en
+status: true
+dependencies: {  }
+name: profile_pic
+label: 'Profile Pic'
+effects:
+  de7be6d3-e194-4ae5-891a-a6c1db7a1fee:
+    uuid: de7be6d3-e194-4ae5-891a-a6c1db7a1fee
+    id: image_resize
+    weight: 1
+    data:
+      width: 50
+      height: 50

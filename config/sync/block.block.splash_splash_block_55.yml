@@ -1,0 +1,30 @@
+uuid: 35483443-765a-45de-af07-4a67f364cf9b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:e2dbaced-5505-4e95-b1c7-f3544519982b'
+  module:
+    - block_content
+    - system
+  theme:
+    - splash
+id: splash_splash_block_55
+theme: splash
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:e2dbaced-5505-4e95-b1c7-f3544519982b'
+settings:
+  id: 'block_content:e2dbaced-5505-4e95-b1c7-f3544519982b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /iksula-channel
+      /iksula-channel/*

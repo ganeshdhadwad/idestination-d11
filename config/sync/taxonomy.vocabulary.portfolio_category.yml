@@ -1,0 +1,9 @@
+uuid: 200b3005-29aa-4715-8cf1-bfadabfa20e1
+langcode: en
+status: true
+dependencies: {  }
+name: 'Portfolio Category'
+vid: portfolio_category
+description: 'List of categories used to filter the portfolio'
+weight: 0
+new_revision: false

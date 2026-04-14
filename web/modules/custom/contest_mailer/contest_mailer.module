@@ -1,0 +1,124 @@
+<?php
+
+/**
+ * @file
+ * Contest Mailer module for iDestination D11.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for node entities.
+ *
+ * Sends ranking change emails when a contest node is published.
+ */
+function contest_mailer_node_update(NodeInterface $node) {
+  if ($node->getType() !== 'contest' || !$node->isPublished()) {
+    return;
+  }
+
+  $config = \Drupal::config('contest_mailer.settings');
+  $start = $config->get('set_start_date') ?? '';
+  $end = $config->get('set_end_date') ?? '';
+
+  if (empty($start) || empty($end)) {
+    return;
+  }
+
+  $node_creator = $node->getOwnerId();
+  $updated_time = $node->getChangedTime() - 1;
+
+  $old_data = _contest_mailer_get_rank_data($start, $end, $updated_time);
+  $new_data = _contest_mailer_get_rank_data($start, $end);
+
+  $old_rank = $old_data[$node_creator]['rank'] ?? NULL;
+  $new_rank = $new_data[$node_creator]['rank'] ?? NULL;
+
+  if ($old_rank && $old_rank != $new_rank) {
+    $today = strtotime(date('Y-m-d'));
+    $already_sent = _contest_mailer_check_today_sent($today);
+    if ($already_sent) {
+      return;
+    }
+
+    $mailManager = \Drupal::service('plugin.manager.mail');
+    $base_url = \Drupal::request()->getSchemeAndHttpHost();
+
+    foreach ($new_data as $uid => $data) {
+      $user = \Drupal::entityTypeManager()->getStorage('user')->load($uid);
+      if (!$user) {
+        continue;
+      }
+      $first_name = $user->hasField('field_first_name') ? ($user->get('field_first_name')->value ?? '') : '';
+      $mailManager->mail('contest_mailer', 'icontest_ranking_change', $user->getEmail(), 'en', [
+        'user_name' => $first_name,
+        'base_url' => $base_url,
+      ], 'idestination1@iksula.com');
+    }
+
+    // Record that mail was sent today.
+    \Drupal::database()->insert('contest_mailer')
+      ->fields(['mail_send_date_timestamp' => $today])
+      ->execute();
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function contest_mailer_mail($key, &$message, $params) {
+  if ($key === 'icontest_ranking_change') {
+    $message['subject'] = 'iContest - Ranking Change Notification';
+    $message['body'][] = '<h4>Hi ' . ($params['user_name'] ?? '') . ',</h4>'
+      . '<p>The ratings have changed. Upload more bills to regain your position and stay updated with us. '
+      . '<a href="' . ($params['base_url'] ?? '') . '/icontest">Click here</a> to view the ratings.</p>'
+      . '<h4>Regards,<br>iDestination Team</h4>';
+  }
+}
+
+/**
+ * Get ranked user data for contest.
+ */
+function _contest_mailer_get_rank_data($start_date, $end_date, $end_timestamp = NULL) {
+  $database = \Drupal::database();
+  $start_time = strtotime($start_date . ' 00:00:00');
+  $end_time = $end_timestamp ?: strtotime($end_date . ' 23:59:59');
+
+  $query = $database->select('node_field_data', 'n');
+  $query->leftJoin('node__field_contentst_date', 'dc', 'n.nid = dc.entity_id');
+  $query->fields('n', ['uid']);
+  $query->condition('n.type', 'contest');
+  $query->condition('n.status', 1);
+  $query->condition('n.changed', [$start_time, $end_time], 'BETWEEN');
+  $query->condition('dc.field_contentst_date_value', [$start_date, $end_date], 'BETWEEN');
+  $query->orderBy('n.changed', 'DESC');
+  $result = $query->execute()->fetchCol();
+
+  $counts = array_count_values($result);
+  arsort($counts);
+
+  $ranked = [];
+  $rank = 1;
+  foreach ($counts as $uid => $count) {
+    $ranked[$uid] = ['count' => $count, 'rank' => $rank];
+    $rank++;
+  }
+  return $ranked;
+}
+
+/**
+ * Check if contest mailer was already sent today.
+ */
+function _contest_mailer_check_today_sent($today) {
+  try {
+    return (bool) \Drupal::database()->select('contest_mailer', 'cm')
+      ->fields('cm', ['mail_send_date_timestamp'])
+      ->condition('cm.mail_send_date_timestamp', $today)
+      ->execute()
+      ->fetchField();
+  }
+  catch (\Exception $e) {
+    return FALSE;
+  }
+}

@@ -1,0 +1,8 @@
+uuid: 4c071387-ed3b-4c73-8de3-060429c820be
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_group_buying
+label: 'Group Buying comment'
+target_entity_type_id: node
+description: null

@@ -1,0 +1,13 @@
+uuid: 04ac0503-211d-4195-a70e-809c2db61d14
+langcode: en
+status: false
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: ZbXunWS_xAvMZXFfinyvClDAb_RCVLt7gAzE3v16E-Q
+id: user.full
+label: Full
+description: ''
+targetEntityType: user
+cache: true

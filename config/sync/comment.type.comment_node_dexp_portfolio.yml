@@ -1,0 +1,8 @@
+uuid: d3ef2c19-c7bf-4d7c-ae10-e82cec992678
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_dexp_portfolio
+label: 'iFamily Board comment'
+target_entity_type_id: node
+description: null

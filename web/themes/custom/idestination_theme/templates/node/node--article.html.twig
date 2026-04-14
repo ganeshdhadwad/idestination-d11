@@ -1,0 +1,75 @@
+{#
+/**
+ * @file
+ * Theme override to display an article node.
+ *
+ * Available variables:
+ * - node: The node entity.
+ * - label: The title of the node.
+ * - content: All node items.
+ * - author_name: Authored by name.
+ * - date_formatted: Formatted creation date.
+ * - categories: Array of category terms with 'name' and 'url'.
+ * - view_mode: View mode; e.g., "teaser", "full".
+ * - attributes: HTML attributes for the node wrapper.
+ * - title_attributes: HTML attributes for the title.
+ * - content_attributes: HTML attributes for the content.
+ * - url: Direct URL of the current node.
+ *
+ * @see template_preprocess_node()
+ * @see idestination_theme_preprocess_node()
+ */
+#}
+
+{% set classes = [
+  'node',
+  'node--type-' ~ node.bundle|clean_class,
+  node.isPromoted() ? 'node--promoted',
+  node.isSticky() ? 'node--sticky',
+  not node.isPublished() ? 'node--unpublished',
+  view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
+  'clearfix',
+] %}
+
+<article{{ attributes.addClass(classes) }}>
+
+  {{ title_prefix }}
+  {% if label and not page %}
+    <h2{{ title_attributes.addClass('node__title') }}>
+      <a href="{{ url }}" rel="bookmark">{{ label }}</a>
+    </h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  <div class="node__meta">
+    {% if display_submitted %}
+      <div class="node__submitted">
+        <span class="field--name-uid">
+          <i class="fas fa-user"></i> {{ author_name }}
+        </span>
+        <span class="field--name-created">
+          <i class="fas fa-calendar-alt"></i> {{ date_formatted }}
+        </span>
+      </div>
+    {% endif %}
+    {% if categories is not empty %}
+      <div class="node__categories">
+        <i class="fas fa-tags"></i>
+        {% for category in categories %}
+          <a href="{{ category.url }}">{{ category.name }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div{{ content_attributes.addClass('node__content', 'clearfix') }}>
+    {{ content|without('field_tags', 'links') }}
+  </div>
+
+  {% if content.links %}
+    <div class="node__links">
+      {{ content.links }}
+    </div>
+  {% endif %}
+
+</article>

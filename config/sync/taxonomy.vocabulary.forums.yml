@@ -1,0 +1,9 @@
+uuid: 661fd6ed-e4c9-41ec-8e9b-ec4a58204314
+langcode: en
+status: true
+dependencies: {  }
+name: Forums
+vid: forums
+description: 'Forum navigation vocabulary'
+weight: -10
+new_revision: false

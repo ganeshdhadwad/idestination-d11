@@ -1,0 +1,12 @@
+uuid: 5cf6190e-74fb-48ef-b637-39e95c5b3695
+langcode: en
+status: true
+dependencies: {  }
+id: migrate_drupal_
+label: 'Import from Drupal '
+description: 'Migrations originally generated from drush migrate-upgrade --configure-only'
+source_type: 'Drupal '
+module: null
+shared_configuration:
+  source:
+    key: migrate

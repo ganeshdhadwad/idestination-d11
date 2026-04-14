@@ -1,0 +1,30 @@
+uuid: d1ffd62a-ca51-4911-9c30-e4fd8dad4eb1
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:27a52854-b81d-4467-b873-39579742f130'
+  module:
+    - block_content
+    - system
+  theme:
+    - olivero
+id: splash_block_68
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:27a52854-b81d-4467-b873-39579742f130'
+settings:
+  id: 'block_content:27a52854-b81d-4467-b873-39579742f130'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /gmc_page
+      /gmc_page/*

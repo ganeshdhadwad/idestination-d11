@@ -1,0 +1,14 @@
+uuid: b527adcb-30df-4dfc-8c18-667b73cbb458
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.inotes_view_access_hr
+  module:
+    - user
+id: user_remove_role_action.inotes_view_access_hr
+label: 'Remove the iNotes View Access HR role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: inotes_view_access_hr

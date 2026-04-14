@@ -1,0 +1,28 @@
+uuid: e998f95d-c38c-4c45-add8-a513498f0233
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7f4713a1-a380-418b-be77-fd2f3e1b42de'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_39
+theme: idestination_theme
+region: content
+weight: -70
+provider: null
+plugin: 'block_content:7f4713a1-a380-418b-be77-fd2f3e1b42de'
+settings:
+  id: 'block_content:7f4713a1-a380-418b-be77-fd2f3e1b42de'
+  label: 'What We Do'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /node/63

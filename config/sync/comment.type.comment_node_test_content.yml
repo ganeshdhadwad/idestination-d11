@@ -1,0 +1,8 @@
+uuid: 5bca4038-4635-4e80-b2ae-72c506109ff7
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_test_content
+label: 'test content comment'
+target_entity_type_id: node
+description: null

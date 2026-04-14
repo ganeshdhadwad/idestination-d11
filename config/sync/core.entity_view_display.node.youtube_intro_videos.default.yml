@@ -1,0 +1,67 @@
+uuid: 81439be5-dd6d-483b-a697-ef8af1be7cf6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_youtube_intro_vid.default
+    - field.field.node.youtube_intro_videos.body
+    - field.field.node.youtube_intro_videos.comment_node_youtube_intro_vid
+    - field.field.node.youtube_intro_videos.field_featured_content_homepage
+    - field.field.node.youtube_intro_videos.field_homepage_title
+    - field.field.node.youtube_intro_videos.field_redirect
+    - node.type.youtube_intro_videos
+  module:
+    - comment
+    - options
+    - text
+    - user
+id: node.youtube_intro_videos.default
+targetEntityType: node
+bundle: youtube_intro_videos
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  comment_node_youtube_intro_vid:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_homepage_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_redirect:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

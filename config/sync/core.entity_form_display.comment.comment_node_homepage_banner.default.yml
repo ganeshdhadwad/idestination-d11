@@ -1,0 +1,36 @@
+uuid: 28e6960a-21ee-430a-8d60-745d88a25911
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_homepage_banner
+    - field.field.comment.comment_node_homepage_banner.comment_body
+  module:
+    - text
+id: comment.comment_node_homepage_banner.default
+targetEntityType: comment
+bundle: comment_node_homepage_banner
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  subject:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

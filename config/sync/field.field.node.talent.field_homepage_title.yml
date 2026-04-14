@@ -1,0 +1,19 @@
+uuid: 2e7771c3-1913-4e1e-a3fa-692e9fd1c84b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_homepage_title
+    - node.type.talent
+id: node.talent.field_homepage_title
+field_name: field_homepage_title
+entity_type: node
+bundle: talent
+label: 'Homepage Title'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

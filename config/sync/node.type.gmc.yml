@@ -1,0 +1,18 @@
+uuid: 1245a68a-ada2-43ee-8c8d-5f9b70b85bdd
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: GMC
+type: gmc
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

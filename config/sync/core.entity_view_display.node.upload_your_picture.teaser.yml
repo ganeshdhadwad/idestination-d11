@@ -1,0 +1,34 @@
+uuid: cb5c0b6e-4adc-4992-9a3f-a722c91321a5
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.upload_your_picture.body
+    - field.field.node.upload_your_picture.comment_node_upload_your_pictu
+    - field.field.node.upload_your_picture.field_upload_your_pic_image
+    - node.type.upload_your_picture
+  module:
+    - text
+    - user
+id: node.upload_your_picture.teaser
+targetEntityType: node
+bundle: upload_your_picture
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_upload_your_pictu: true
+  field_upload_your_pic_image: true

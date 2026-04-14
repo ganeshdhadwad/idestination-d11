@@ -1,0 +1,33 @@
+uuid: 6ee7d247-6651-4e79-86a6-ed28d775985d
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_social_event_type
+field_name: field_social_event_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: 'Social Cause '
+      label: ' Social Cause'
+    -
+      value: 'Sports '
+      label: ' Sports'
+    -
+      value: 'Outing '
+      label: ' Outing'
+    -
+      value: 'Others '
+      label: ' Others'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

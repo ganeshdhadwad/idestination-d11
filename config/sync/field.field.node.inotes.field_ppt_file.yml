@@ -1,0 +1,27 @@
+uuid: a39b54a9-fe04-424c-98c9-32d72afb6521
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ppt_file
+    - node.type.inotes
+  module:
+    - file
+id: node.inotes.field_ppt_file
+field_name: field_ppt_file
+entity_type: node
+bundle: inotes
+label: 'ppt file'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: ''
+  file_extensions: 'ppt pptx'
+  max_filesize: '20 MB'
+  description_field: false
+field_type: file

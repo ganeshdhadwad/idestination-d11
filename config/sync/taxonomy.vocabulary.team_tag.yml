@@ -1,0 +1,9 @@
+uuid: a69f9193-bac1-4425-ba9e-a5889d70d9d3
+langcode: en
+status: true
+dependencies: {  }
+name: 'Team tag'
+vid: team_tag
+description: null
+weight: 0
+new_revision: false

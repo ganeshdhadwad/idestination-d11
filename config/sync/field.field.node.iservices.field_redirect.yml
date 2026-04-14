@@ -1,0 +1,19 @@
+uuid: de86bc52-b94a-4627-844f-6d71b403c9c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_redirect
+    - node.type.iservices
+id: node.iservices.field_redirect
+field_name: field_redirect
+entity_type: node
+bundle: iservices
+label: redirect
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

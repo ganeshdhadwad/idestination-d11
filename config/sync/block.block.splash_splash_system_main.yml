@@ -1,0 +1,22 @@
+uuid: cf59d539-817d-4121-8897-dad5ce44f2e7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - splash
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: splash_splash_system_main
+theme: splash
+region: content
+weight: -74
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: ''
+  label_display: '0'
+  provider: system
+visibility: {  }

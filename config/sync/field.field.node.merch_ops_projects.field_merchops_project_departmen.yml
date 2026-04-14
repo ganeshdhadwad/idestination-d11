@@ -1,0 +1,26 @@
+uuid: 78721eec-c85c-4446-85ae-03e739c0d6b0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_merchops_project_departmen
+    - node.type.merch_ops_projects
+    - taxonomy.vocabulary.merchops_sub_department
+id: node.merch_ops_projects.field_merchops_project_departmen
+field_name: field_merchops_project_departmen
+entity_type: node
+bundle: merch_ops_projects
+label: 'Merchops Sub Department'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      merchops_sub_department: merchops_sub_department
+    sort:
+      field: _none
+field_type: entity_reference

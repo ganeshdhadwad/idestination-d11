@@ -1,0 +1,21 @@
+uuid: 61559ee5-bdcb-4dc0-b754-7554f99fdd91
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_merchops_section
+    - node.type.merch_ops_projects
+  module:
+    - options
+id: node.merch_ops_projects.field_merchops_section
+field_name: field_merchops_section
+entity_type: node
+bundle: merch_ops_projects
+label: 'Team Type'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

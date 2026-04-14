@@ -1,0 +1,9 @@
+uuid: 0322f892-0b11-4ece-837e-31f161ded787
+langcode: en
+status: true
+dependencies: {  }
+name: 'Product Brand'
+vid: product_brand
+description: 'Brand of Product'
+weight: 0
+new_revision: false

@@ -1,0 +1,8 @@
+uuid: c19f0f9f-f83a-42b2-946b-5c725b3141f3
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_team
+label: 'Awards and Achievements comment'
+target_entity_type_id: node
+description: null

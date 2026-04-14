@@ -1,0 +1,36 @@
+uuid: d2c6e419-68ad-4609-b459-60a0cd929d18
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.product_display.body
+    - field.field.node.product_display.comment_node_product_display
+    - field.field.node.product_display.field_brand
+    - field.field.node.product_display.field_product_catalog
+    - node.type.product_display
+  module:
+    - text
+    - user
+id: node.product_display.teaser
+targetEntityType: node
+bundle: product_display
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_product_display: true
+  field_brand: true
+  field_product_catalog: true

@@ -1,0 +1,27 @@
+uuid: 64ca059d-6f76-4962-990f-d42d5a64af3d
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_generic_email
+field_name: field_generic_email
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: test_email
+      label: 'Test Email'
+    -
+      value: live_email
+      label: 'Live Email'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

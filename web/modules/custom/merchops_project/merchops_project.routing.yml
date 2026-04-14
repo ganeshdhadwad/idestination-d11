@@ -1,0 +1,51 @@
+merchops_project.project_list:
+  path: '/project-list'
+  defaults:
+    _controller: '\Drupal\merchops_project\Controller\MerchopsProjectController::projectList'
+    _title: 'Projects'
+  requirements:
+    _permission: 'access content'
+
+merchops_project.department_display:
+  path: '/merchops_department_display'
+  defaults:
+    _form: '\Drupal\merchops_project\Form\MerchopsProjectForm'
+    _title: 'Who Can see Merchops Project'
+  requirements:
+    _permission: 'administer merchops department page'
+
+merchops_project.understood_people:
+  path: '/understood-people/{node}'
+  defaults:
+    _controller: '\Drupal\merchops_project\Controller\MerchopsProjectController::understoodPeople'
+    _title: 'Understood People'
+  requirements:
+    _permission: 'administer understood people page'
+  options:
+    parameters:
+      node:
+        type: entity:node
+
+merchops_project.not_understood_people:
+  path: '/not-understood-people/{node}'
+  defaults:
+    _controller: '\Drupal\merchops_project\Controller\MerchopsProjectController::notUnderstoodPeople'
+    _title: 'Not Understood People'
+  requirements:
+    _permission: 'administer not understood people page'
+  options:
+    parameters:
+      node:
+        type: entity:node
+
+merchops_project.not_responded_people:
+  path: '/not-responded-people/{node}'
+  defaults:
+    _controller: '\Drupal\merchops_project\Controller\MerchopsProjectController::notRespondedPeople'
+    _title: 'Not Responded People'
+  requirements:
+    _permission: 'administer not responded people page'
+  options:
+    parameters:
+      node:
+        type: entity:node

@@ -1,0 +1,36 @@
+uuid: 48c9106d-da8a-4cb6-a1ea-5a743768ca6d
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.facebook_feeds.body
+    - field.field.node.facebook_feeds.comment_node_facebook_feeds
+    - field.field.node.facebook_feeds.field_image_uri
+    - field.field.node.facebook_feeds.field_share_story
+    - node.type.facebook_feeds
+  module:
+    - text
+    - user
+id: node.facebook_feeds.teaser
+targetEntityType: node
+bundle: facebook_feeds
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_facebook_feeds: true
+  field_image_uri: true
+  field_share_story: true

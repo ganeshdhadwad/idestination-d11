@@ -1,0 +1,22 @@
+uuid: 958b2e05-1aeb-409e-828c-6a7f3358c155
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_training_videos
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_training_videos.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_training_videos
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

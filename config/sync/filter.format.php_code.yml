@@ -1,0 +1,14 @@
+uuid: 1ce565bc-91d4-419c-9b94-82107dcb2f65
+langcode: en
+status: true
+dependencies: {  }
+name: 'PHP code'
+format: php_code
+weight: 11
+filters:
+  filter_null:
+    id: filter_null
+    provider: filter
+    status: true
+    weight: 0
+    settings: {  }

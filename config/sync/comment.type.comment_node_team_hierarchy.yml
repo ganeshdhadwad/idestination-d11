@@ -1,0 +1,8 @@
+uuid: d4447402-eb3b-43a5-a87f-2bb013340316
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_team_hierarchy
+label: 'Team Hierarchy comment'
+target_entity_type_id: node
+description: null

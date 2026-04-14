@@ -1,0 +1,8 @@
+uuid: 6c0e69ac-2ae4-4710-a952-6f93e248a3e6
+langcode: en
+status: true
+dependencies: {  }
+id: comment_node_inotes
+label: 'inotes comment'
+target_entity_type_id: node
+description: null

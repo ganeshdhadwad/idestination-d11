@@ -1,0 +1,23 @@
+uuid: 3029cde0-2df1-4111-8e85-053b01b2f452
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_target
+    - node.type.group_buying
+id: node.group_buying.field_target
+field_name: field_target
+entity_type: node
+bundle: group_buying
+label: Target
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ' Purchasers'
+field_type: integer

@@ -1,0 +1,202 @@
+<?php
+
+/**
+ * @file
+ * Functions to support theming in the iDestination theme.
+ *
+ * Migrated from Drupal 7 Splash theme (template.php).
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+use Drupal\file\Entity\File;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\Core\Render\Markup;
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ */
+function idestination_theme_preprocess_html(&$variables) {
+  // Add node type class to body.
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $variables['attributes']['class'][] = 'page-node-type-' . $node->bundle();
+  }
+
+  // Add path-based class to body.
+  $current_path = \Drupal::service('path.current')->getPath();
+  $path_alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+  $path_alias = ltrim($path_alias, '/');
+  $variables['attributes']['class'][] = 'path-' . \Drupal\Component\Utility\Html::cleanCssIdentifier($path_alias);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ */
+function idestination_theme_preprocess_page(&$variables) {
+  // Pass theme path to templates.
+  $variables['theme_path'] = \Drupal::service('extension.list.theme')->getPath('idestination_theme');
+
+  // Load the site name from config.
+  $config = \Drupal::config('system.site');
+  $variables['site_name'] = $config->get('name');
+  $variables['site_slogan'] = $config->get('slogan');
+
+  // Pass logged-in state and user display name for top header.
+  $current_user = \Drupal::currentUser();
+  $variables['logged_in'] = $current_user->isAuthenticated();
+  if ($variables['logged_in']) {
+    $variables['user_display_name'] = $current_user->getDisplayName();
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node.html.twig.
+ *
+ * Migrated from splash_preprocess_node() in template.php.
+ */
+function idestination_theme_preprocess_node(&$variables) {
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables['node'];
+  $bundle = $node->bundle();
+
+  // Add node creation date formatted.
+  $variables['date_formatted'] = \Drupal::service('date.formatter')->format(
+    $node->getCreatedTime(),
+    'custom',
+    'F j, Y'
+  );
+
+  // Add author name.
+  $owner = $node->getOwner();
+  $variables['author_name'] = $owner->getDisplayName();
+
+  // Event-specific preprocessing (migrated from D7 splash_preprocess_node).
+  if ($bundle === 'events') {
+    $variables['event_images'] = [];
+    $variables['event_videos'] = [];
+
+    // Process event images.
+    if ($node->hasField('field_images_of_events') && !$node->get('field_images_of_events')->isEmpty()) {
+      foreach ($node->get('field_images_of_events') as $item) {
+        /** @var \Drupal\file\Entity\File $file */
+        $file = $item->entity;
+        if ($file) {
+          $image_uri = $file->getFileUri();
+          $style = ImageStyle::load('large');
+          $variables['event_images'][] = [
+            'url' => \Drupal::service('file_url_generator')->generateAbsoluteString($image_uri),
+            'styled_url' => $style ? $style->buildUrl($image_uri) : \Drupal::service('file_url_generator')->generateAbsoluteString($image_uri),
+            'alt' => $item->alt ?? $node->getTitle(),
+          ];
+        }
+      }
+    }
+
+    // Process event videos.
+    if ($node->hasField('field_event_videos') && !$node->get('field_event_videos')->isEmpty()) {
+      foreach ($node->get('field_event_videos') as $item) {
+        /** @var \Drupal\file\Entity\File $file */
+        $file = $item->entity;
+        if ($file) {
+          $variables['event_videos'][] = [
+            'url' => \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri()),
+            'mime' => $file->getMimeType(),
+          ];
+        }
+      }
+    }
+
+    // Process event type field.
+    if ($node->hasField('field_event_type') && !$node->get('field_event_type')->isEmpty()) {
+      $variables['event_type'] = $node->get('field_event_type')->value;
+    }
+  }
+
+  // Article-specific preprocessing.
+  if ($bundle === 'article') {
+    // Add formatted category terms.
+    $variables['categories'] = [];
+    if ($node->hasField('field_tags') && !$node->get('field_tags')->isEmpty()) {
+      foreach ($node->get('field_tags') as $item) {
+        $term = $item->entity;
+        if ($term) {
+          $variables['categories'][] = [
+            'name' => $term->getName(),
+            'url' => $term->toUrl()->toString(),
+          ];
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block.html.twig.
+ */
+function idestination_theme_preprocess_block(&$variables) {
+  // Add block bundle class.
+  if (isset($variables['elements']['#plugin_id'])) {
+    $variables['attributes']['class'][] = 'block-' . \Drupal\Component\Utility\Html::cleanCssIdentifier($variables['elements']['#plugin_id']);
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for page templates.
+ */
+function idestination_theme_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $suggestions[] = 'page__' . $node->bundle();
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for node templates.
+ */
+function idestination_theme_theme_suggestions_node_alter(array &$suggestions, array $variables) {
+  $node = $variables['elements']['#node'];
+  $view_mode = $variables['elements']['#view_mode'];
+  $suggestions[] = 'node__' . $node->bundle() . '__' . $view_mode;
+}
+
+
+
+/**
+ * Implements hook_preprocess_views_bootstrap_grid() for talent_grid.
+ */
+function idestination_theme_preprocess_views_bootstrap_grid(&$variables) {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || $view->id() !== 'talent_grid') {
+    return;
+  }
+  $variables['row_categories'] = [];
+  foreach ($view->result as $index => $row) {
+    $entity = $row->_entity ?? NULL;
+    $cat = '';
+    if ($entity && $entity->hasField('field_category') && !$entity->get('field_category')->isEmpty()) {
+      $term = $entity->get('field_category')->entity;
+      if ($term) {
+        $cat = \Drupal\Component\Utility\Html::cleanCssIdentifier(strtolower($term->getName()));
+      }
+    }
+    $variables['row_categories'][$index] = $cat;
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ *
+ * Redirect users to the front page after login.
+ */
+function idestination_theme_form_user_login_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['#submit'][] = '_idestination_theme_user_login_redirect';
+}
+
+/**
+ * Custom submit handler to redirect to front page after login.
+ */
+function _idestination_theme_user_login_redirect(&$form, FormStateInterface $form_state) {
+  $form_state->setRedirectUrl(Url::fromRoute('<front>'));
+}

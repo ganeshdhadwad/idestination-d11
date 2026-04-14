@@ -1,0 +1,21 @@
+uuid: 9018050d-df16-4f77-99e2-d4f276339086
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_event_date
+    - node.type.latest_news
+  module:
+    - datetime
+id: node.latest_news.field_event_date
+field_name: field_event_date
+entity_type: node
+bundle: latest_news
+label: 'Event Date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

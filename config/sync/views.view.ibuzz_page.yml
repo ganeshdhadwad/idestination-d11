@@ -1,0 +1,120 @@
+uuid: ecd7ab7c-5cba-4a88-b302-c75b7e53bad7
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.ibuzz
+    - user.role.authenticated
+  module:
+    - node
+    - user
+    - views_bootstrap
+id: ibuzz_page
+label: iBuzz
+module: views
+description: ''
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: iBuzz
+      fields:
+        title:
+          id: title
+          table: node_field_data
+          field: title
+          plugin_id: field
+          label: ''
+          element_label_colon: false
+          settings:
+            link_to_entity: true
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: field
+          label: ''
+          element_label_colon: false
+          type: timestamp
+          settings:
+            date_format: custom
+            custom_date_format: 'd M Y'
+      pager:
+        type: full
+        options:
+          items_per_page: 60
+      access:
+        type: role
+        options:
+          role:
+            authenticated: authenticated
+      cache:
+        type: tag
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: date
+          order: DESC
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          plugin_id: bundle
+          value:
+            ibuzz: ibuzz
+          group: 1
+      style:
+        type: views_bootstrap_grid
+        options:
+          col_xs: col-6
+          col_sm: col-sm-4
+          col_md: col-md-3
+          col_lg: col-lg-3
+          col_xl: col-xl-2
+      row:
+        type: fields
+        options:
+          default_field_elements: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.roles
+      tags: {  }
+  page_1:
+    id: page_1
+    display_title: 'iBuzz Page'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: ibuzz
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - 'user.node_grants:view'
+        - user.roles
+      tags: {  }

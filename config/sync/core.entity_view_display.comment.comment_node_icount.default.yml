@@ -1,0 +1,27 @@
+uuid: 9786b8d5-e721-4e67-8c8a-fdb3717fb415
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_icount
+    - field.field.comment.comment_node_icount.comment_body
+  module:
+    - text
+id: comment.comment_node_icount.default
+targetEntityType: comment
+bundle: comment_node_icount
+mode: default
+content:
+  comment_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

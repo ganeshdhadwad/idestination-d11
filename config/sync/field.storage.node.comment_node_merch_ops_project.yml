@@ -1,0 +1,20 @@
+uuid: ed778edd-61ca-48ad-bd78-ba338ba665a7
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_merch_ops_project
+field_name: comment_node_merch_ops_project
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_merch_ops_project
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

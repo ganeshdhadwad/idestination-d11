@@ -1,0 +1,24 @@
+uuid: 537173ca-621a-446f-a8a7-a4e2d5fab0bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.product_display
+  module:
+    - text
+id: node.product_display.body
+field_name: body
+entity_type: node
+bundle: product_display
+label: Body
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

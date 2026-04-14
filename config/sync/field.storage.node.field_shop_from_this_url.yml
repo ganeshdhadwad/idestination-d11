@@ -1,0 +1,19 @@
+uuid: 6e464af6-d83c-47ae-8197-9ce20cda354c
+langcode: und
+status: true
+dependencies:
+  module:
+    - link
+    - node
+id: node.field_shop_from_this_url
+field_name: field_shop_from_this_url
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

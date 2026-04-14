@@ -1,0 +1,29 @@
+uuid: 2e15809e-ed92-4406-aa91-d9de38c56e6f
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.latest_news_d11
+  module:
+    - system
+    - views
+  theme:
+    - idestination_theme
+id: idestination_theme_latest_news
+theme: idestination_theme
+region: footer_second
+weight: 0
+provider: null
+plugin: 'views_block:latest_news_d11-block_1'
+settings:
+  id: 'views_block:latest_news_d11-block_1'
+  label: 'Latest News'
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: null
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

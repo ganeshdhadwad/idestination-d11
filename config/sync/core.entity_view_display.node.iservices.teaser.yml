@@ -1,0 +1,38 @@
+uuid: 75b5ff99-5833-415c-86c5-4e73609e76f1
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.iservices.body
+    - field.field.node.iservices.comment_node_iservices
+    - field.field.node.iservices.field_featured_content_homepage
+    - field.field.node.iservices.field_iservices_image
+    - field.field.node.iservices.field_redirect
+    - node.type.iservices
+  module:
+    - text
+    - user
+id: node.iservices.teaser
+targetEntityType: node
+bundle: iservices
+mode: teaser
+content:
+  body:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 600
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  comment_node_iservices: true
+  field_featured_content_homepage: true
+  field_iservices_image: true
+  field_redirect: true

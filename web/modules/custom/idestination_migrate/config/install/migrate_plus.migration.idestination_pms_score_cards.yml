@@ -1,0 +1,21 @@
+id: idestination_pms_score_cards
+label: 'Migrate PMS Score Cards from D7'
+migration_group: idestination_custom
+migration_tags:
+  - 'iDestination'
+  - 'PMS'
+source:
+  plugin: pms_score_card
+  key: migrate
+process:
+  id: id
+  score_card_name: score_card_name
+  score_card_weight: score_card_weight
+  score_card_status: score_card_status
+destination:
+  plugin: 'table'
+  table_name: 'pms_score_card'
+  id_fields:
+    id:
+      type: integer
+migration_dependencies: {}

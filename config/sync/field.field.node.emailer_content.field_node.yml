@@ -1,0 +1,43 @@
+uuid: 56c8e9b3-855f-4422-ada8-3914cdd2ae66
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_node
+    - node.type.deals
+    - node.type.dexp_portfolio
+    - node.type.emailer_content
+    - node.type.events
+    - node.type.group_buying
+    - node.type.ibuzz
+    - node.type.induction_slides
+    - node.type.pehchaan_kaun
+    - node.type.self_learning
+    - node.type.talent
+id: node.emailer_content.field_node
+field_name: field_node
+entity_type: node
+bundle: emailer_content
+label: Node
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      deals: deals
+      events: events
+      group_buying: group_buying
+      ibuzz: ibuzz
+      induction_slides: induction_slides
+      pehchaan_kaun: pehchaan_kaun
+      self_learning: self_learning
+      talent: talent
+      dexp_portfolio: dexp_portfolio
+    sort:
+      field: _none
+      direction: ASC
+field_type: entity_reference

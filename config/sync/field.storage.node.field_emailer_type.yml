@@ -1,0 +1,48 @@
+uuid: 65e9cb04-9504-4ce7-91e2-2b05c31be4e4
+langcode: und
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_emailer_type
+field_name: field_emailer_type
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: ibuzz
+      label: IBuzz
+    -
+      value: deals
+      label: Deals
+    -
+      value: events
+      label: Events
+    -
+      value: todays_special
+      label: "Today's Special"
+    -
+      value: weekly_update1
+      label: 'Weekly Update 1'
+    -
+      value: weekls_update2
+      label: 'Weekly Update 2'
+    -
+      value: birthday_anniversary
+      label: 'Birthday & Anniversaries'
+    -
+      value: did_you_know
+      label: 'Did You Know'
+    -
+      value: rewards_and_recognition
+      label: 'Rewards and recognition'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

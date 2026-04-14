@@ -1,0 +1,14 @@
+uuid: f0c14517-6f55-4eb0-869c-5173c0d92f06
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.leadership_team
+  module:
+    - user
+id: user_add_role_action.leadership_team
+label: 'Add the Leadership team role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: leadership_team

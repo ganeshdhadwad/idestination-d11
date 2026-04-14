@@ -1,0 +1,32 @@
+uuid: 090840ee-82f5-46cf-912c-e3cf3a2c810a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.dexp_portfolio
+    - field.field.node.self_learning.body
+    - field.field.node.self_learning.comment_node_self_learning
+    - field.field.node.self_learning.field_featured_content_homepage
+    - field.field.node.self_learning.field_homepage_title
+    - field.field.node.self_learning.field_redirect
+    - field.field.node.self_learning.field_selflearning_file_type
+    - node.type.self_learning
+  module:
+    - user
+id: node.self_learning.dexp_portfolio
+targetEntityType: node
+bundle: self_learning
+mode: dexp_portfolio
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_self_learning: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_selflearning_file_type: true

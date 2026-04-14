@@ -1,0 +1,42 @@
+uuid: acf56e1c-959c-49c4-ab17-ba453d3f97af
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_display.comment.comment_node_gmc.default
+    - field.field.node.gmc.body
+    - field.field.node.gmc.comment_node_gmc
+    - field.field.node.gmc.field_featured_content_homepage
+    - node.type.gmc
+  module:
+    - comment
+    - options
+    - user
+id: node.gmc.default
+targetEntityType: node
+bundle: gmc
+mode: default
+content:
+  comment_node_gmc:
+    type: comment_default
+    label: hidden
+    settings:
+      view_mode: default
+      pager_id: 0
+    third_party_settings: {  }
+    weight: 20
+    region: content
+  field_featured_content_homepage:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true

@@ -1,0 +1,15 @@
+idestination_users_without_picture.missing_users:
+  path: '/profile-picture-missing-users'
+  defaults:
+    _controller: '\Drupal\idestination_users_without_picture\Controller\UsersWithoutPictureController::missingUsers'
+    _title: 'Users List Who has No Profile Picture'
+  requirements:
+    _access: 'TRUE'
+
+idestination_users_without_picture.ilibrary:
+  path: '/ilibrary'
+  defaults:
+    _controller: '\Drupal\idestination_users_without_picture\Controller\UsersWithoutPictureController::iLibrary'
+    _title: 'iLibrary'
+  requirements:
+    _access: 'TRUE'

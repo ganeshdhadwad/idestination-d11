@@ -1,0 +1,32 @@
+home:
+  js:
+    js/idestination_home.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+profile_pic:
+  css:
+    component:
+      css/profile_pic.css: {}
+
+iconference:
+  js:
+    js/iconference.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+generic_emailer:
+  js:
+    js/generic_emailer.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+
+node_scripts:
+  js:
+    js/idestination_home_node.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery

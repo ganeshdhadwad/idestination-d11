@@ -1,0 +1,133 @@
+uuid: 04273d58-9951-4cb2-a73f-83a99a59cd65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.group_buying.body
+    - field.field.node.group_buying.comment_node_group_buying
+    - field.field.node.group_buying.field_discounted_price
+    - field.field.node.group_buying.field_featured_content_homepage
+    - field.field.node.group_buying.field_group_buying_image
+    - field.field.node.group_buying.field_homepage_title
+    - field.field.node.group_buying.field_mrp
+    - field.field.node.group_buying.field_redirect
+    - field.field.node.group_buying.field_target
+    - image.style.thumbnail
+    - node.type.group_buying
+  module:
+    - comment
+    - image
+    - path
+    - text
+id: node.group_buying.default
+targetEntityType: node
+bundle: group_buying
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 31
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  comment_node_group_buying:
+    type: comment_default
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_discounted_price:
+    type: number
+    weight: 44
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_featured_content_homepage:
+    type: options_buttons
+    weight: 47
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_group_buying_image:
+    type: image_image
+    weight: 42
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_homepage_title:
+    type: string_textfield
+    weight: 51
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_mrp:
+    type: number
+    weight: 43
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_redirect:
+    type: string_textfield
+    weight: 49
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_target:
+    type: number
+    weight: 45
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 120
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  promote: true
+  sticky: true

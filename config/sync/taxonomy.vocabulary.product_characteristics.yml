@@ -1,0 +1,9 @@
+uuid: ec0b85d5-560b-40d9-a674-4538ae085d37
+langcode: en
+status: true
+dependencies: {  }
+name: 'Product Characteristics'
+vid: product_characteristics
+description: 'Characteristics of Product such as New, Featured, Sale...'
+weight: 0
+new_revision: false

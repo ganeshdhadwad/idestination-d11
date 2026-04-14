@@ -1,0 +1,7 @@
+name: 'PMS Importer'
+type: module
+description: 'Imports score card and employee data from CSV files.'
+core_version_requirement: ^11
+package: iDestination
+dependencies:
+  - drupal:file

@@ -1,0 +1,20 @@
+uuid: 407c1318-c743-4e6a-8ec4-5b0eda5c7760
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_calender
+field_name: comment_node_calender
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_calender
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

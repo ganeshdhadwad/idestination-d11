@@ -1,0 +1,9 @@
+uuid: 222d587d-20f2-4983-aae1-4214070cc48f
+langcode: en
+status: true
+dependencies: {  }
+name: 'ESS Location'
+vid: ess_location
+description: null
+weight: 0
+new_revision: false

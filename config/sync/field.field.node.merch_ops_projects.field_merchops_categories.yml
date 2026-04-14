@@ -1,0 +1,28 @@
+uuid: 0113e993-7e67-4057-b058-777ab6950df2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_merchops_categories
+    - node.type.merch_ops_projects
+    - taxonomy.vocabulary.merchops_categorys
+id: node.merch_ops_projects.field_merchops_categories
+field_name: field_merchops_categories
+entity_type: node
+bundle: merch_ops_projects
+label: Categories
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    tid: 0
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      merchops_categorys: merchops_categorys
+    sort:
+      field: _none
+field_type: entity_reference

@@ -1,0 +1,23 @@
+idestination_kitkat.form:
+  path: '/kitkat/form'
+  defaults:
+    _form: '\Drupal\idestination_kitkat\Form\KitkatForm'
+    _title: 'Kitkat'
+  requirements:
+    _access: 'TRUE'
+
+idestination_kitkat.form_edit:
+  path: '/kitkat/form/{suggestion_id}'
+  defaults:
+    _form: '\Drupal\idestination_kitkat\Form\KitkatForm'
+    _title: 'Kitkat'
+  requirements:
+    _access: 'TRUE'
+
+idestination_kitkat.display:
+  path: '/kitkat_display'
+  defaults:
+    _form: '\Drupal\idestination_kitkat\Form\KitkatDisplayForm'
+    _title: 'Who Can see Kitkat Form?'
+  requirements:
+    _role: 'administrator'

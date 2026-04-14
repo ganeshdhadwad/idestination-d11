@@ -1,0 +1,29 @@
+uuid: 2ec6e635-79c9-4893-a39f-550ec3922a7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_pehchaan_kaun
+    - field.field.comment.comment_node_pehchaan_kaun.comment_body
+  module:
+    - text
+id: comment.comment_node_pehchaan_kaun.default
+targetEntityType: comment
+bundle: comment_node_pehchaan_kaun
+mode: default
+content:
+  author:
+    weight: -2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  comment_body:
+    type: text_textarea
+    weight: 11
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  subject: true

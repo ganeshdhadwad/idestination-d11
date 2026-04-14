@@ -1,0 +1,23 @@
+uuid: 72b08c7c-7dcc-4e39-bd57-1613857c70b4
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:5aa81ba8-093e-487b-8f4a-7631803ace2c'
+  module:
+    - block_content
+  theme:
+    - jollyness
+id: jollyness_block_3
+theme: jollyness
+region: ''
+weight: 0
+provider: null
+plugin: 'block_content:5aa81ba8-093e-487b-8f4a-7631803ace2c'
+settings:
+  id: 'block_content:5aa81ba8-093e-487b-8f4a-7631803ace2c'
+  label: 'Splash Intro'
+  label_display: visible
+  provider: block_content
+  view_mode: full
+visibility: {  }

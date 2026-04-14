@@ -1,0 +1,20 @@
+uuid: 3c4bb1dc-15a5-46c5-89a1-ec01e7a6b34d
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - node
+id: node.comment_node_latest_news
+field_name: comment_node_latest_news
+entity_type: node
+type: comment
+settings:
+  comment_type: comment_node_latest_news
+module: comment
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

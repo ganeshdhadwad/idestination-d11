@@ -1,0 +1,22 @@
+uuid: 0416fa87-1eb7-4c19-9417-a87f306dd9ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_homepage_banner
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_homepage_banner.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_homepage_banner
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

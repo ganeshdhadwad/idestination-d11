@@ -1,0 +1,9 @@
+uuid: 889984a9-0c5e-4303-aa9e-24aca57c20ad
+langcode: en
+status: true
+dependencies: {  }
+id: merchops_content_moderator
+label: 'Merchops Content Moderator'
+weight: 6
+is_admin: false
+permissions: {  }

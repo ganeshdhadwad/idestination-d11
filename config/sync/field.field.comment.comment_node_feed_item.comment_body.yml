@@ -1,0 +1,22 @@
+uuid: c6083d3a-4d6a-43d6-913f-464d6cecc6f3
+langcode: en
+status: true
+dependencies:
+  config:
+    - comment.type.comment_node_feed_item
+    - field.storage.comment.comment_body
+  module:
+    - text
+id: comment.comment_node_feed_item.comment_body
+field_name: comment_body
+entity_type: comment
+bundle: comment_node_feed_item
+label: Comment
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,35 @@
+uuid: de13b212-8ce6-4f62-b76b-ddf87ad42a1b
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+  module:
+    - block_content
+    - system
+  theme:
+    - idestination_theme
+id: idestination_theme_splash_block_23
+theme: idestination_theme
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+settings:
+  id: 'block_content:0cd55ed0-d051-442c-82a8-7772ba7c118b'
+  label: '<none>'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: |-
+      /products-fullwidth
+      /products-sidebar
+      /content/product/*
+      /cart
+      /wishlist
+      /checkout
+      /checkout/*

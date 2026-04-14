@@ -1,0 +1,10 @@
+uuid: c840ec88-4e35-47f9-86bc-23b2f432b0d9
+langcode: und
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: M_Bh81osDyUQ4wV0GgU_NdBNqkzM87sLxjaCdFj9mnw
+id: account
+label: 'User menu'
+description: "The <em>User</em> menu contains links related to the user's account, as well as the 'Log out' link."
+locked: true

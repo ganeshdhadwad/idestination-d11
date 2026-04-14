@@ -1,0 +1,8 @@
+name: 'PMS - Performance Management System'
+type: module
+description: 'Performance Management System - score cards, definitions, and employee scores management.'
+package: iDestination
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:user

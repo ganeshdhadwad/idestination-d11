@@ -1,0 +1,160 @@
+<?php
+
+/**
+ * @file
+ * MerchOps Project module for iDestination D11.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Session\AccountInterface;
+
+/**
+ * Implements hook_node_access().
+ */
+function merchops_project_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  if ($node->getType() === 'merch_ops_projects' && in_array($op, ['view', 'update'])) {
+    $user = \Drupal::entityTypeManager()->getStorage('user')->load($account->id());
+    if ($user && $user->hasField('field_merchops_sub_department') && $node->hasField('field_merchops_project_departmen')) {
+      $user_dept = $user->get('field_merchops_sub_department')->target_id ?? NULL;
+      $node_dept = $node->get('field_merchops_project_departmen')->target_id ?? NULL;
+      if ($user_dept && $node_dept && $user_dept != $node_dept) {
+        return AccessResult::forbidden()->addCacheableDependency($node);
+      }
+    }
+  }
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function merchops_project_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $current_user = \Drupal::currentUser();
+
+  if ($form_id === 'node_merch_ops_projects_form' || $form_id === 'node_merch_ops_projects_edit_form') {
+    $user = \Drupal::entityTypeManager()->getStorage('user')->load($current_user->id());
+
+    if ($user && $user->hasField('field_merchops_sub_department')) {
+      $term_id = $user->get('field_merchops_sub_department')->target_id ?? NULL;
+      if ($term_id) {
+        $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($term_id);
+        if (isset($form['field_merchops_project_departmen'])) {
+          $form['field_merchops_project_departmen']['widget']['#default_value'] = [$term_id];
+        }
+      }
+    }
+
+    // Get user's merchops team type.
+    $merchops_team = '';
+    if ($user && $user->hasField('field_merchops_team')) {
+      $merchops_team = trim($user->get('field_merchops_team')->value ?? '');
+    }
+
+    // Auto-set section based on team and hide field.
+    $team_section_map = [
+      'image' => 'Image',
+      'content' => 'Content',
+      'decert' => 'decert',
+      'desmm' => 'desmm',
+      'depa_dese' => 'depa_dese',
+      'desmm_debi_dewl' => 'desmm_debi_dewl',
+      'depa' => 'depa',
+      'de_batch_image' => 'de_batch_image',
+      'de_extranet' => 'de_extranet',
+    ];
+
+    if (isset($team_section_map[$merchops_team]) && isset($form['field_merchops_section'])) {
+      $form['field_merchops_section']['widget']['#default_value'] = [$team_section_map[$merchops_team]];
+      $form['field_merchops_section']['#access'] = FALSE;
+    }
+
+    if (isset($form['revision_information'])) {
+      $form['revision_information']['#access'] = FALSE;
+    }
+    if (isset($form['actions']['preview'])) {
+      $form['actions']['preview']['#access'] = FALSE;
+    }
+
+    // Add custom submit handler for email notification.
+    $form['actions']['submit']['#submit'][] = '_merchops_project_node_after_submission';
+  }
+
+  // Hide author info on merch_ops_projects comment form.
+  if (str_starts_with($form_id, 'comment_comment_') && isset($form['author'])) {
+    $form['author']['#access'] = FALSE;
+  }
+
+  // Merchops Moderator role: hide comment settings.
+  if ($current_user->hasRole('merchops_moderator') && isset($form['comment_settings'])) {
+    $form['comment_settings']['#access'] = FALSE;
+  }
+}
+
+/**
+ * Custom submit handler for merch_ops_projects node form.
+ */
+function _merchops_project_node_after_submission(array &$form, FormStateInterface $form_state) {
+  $node = $form_state->getFormObject()->getEntity();
+  if (!$node || $node->getType() !== 'merch_ops_projects') {
+    return;
+  }
+
+  $send_email = $node->hasField('field_send_email') ? $node->get('field_send_email')->value : 0;
+  if ($send_email) {
+    $node_department = $node->hasField('field_merchops_project_departmen') ? $node->get('field_merchops_project_departmen')->target_id : NULL;
+    $team_type = $node->hasField('field_merchops_section') ? strtolower(trim($node->get('field_merchops_section')->value ?? '')) : '';
+
+    if ($node_department && $team_type) {
+      $emails = _merchops_project_get_users_email($node_department, $team_type);
+      $mailManager = \Drupal::service('plugin.manager.mail');
+      foreach ($emails as $email) {
+        $mailManager->mail('merchops_project', 'merchops_user_mail', $email, 'en', [
+          'body' => _merchops_project_get_email_content($node),
+          'subject' => $node->getTitle(),
+        ]);
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_mail().
+ */
+function merchops_project_mail($key, &$message, $params) {
+  if ($key === 'merchops_user_mail') {
+    $message['subject'] = $params['subject'] ?? 'MerchOps Project Update';
+    $message['body'][] = $params['body'] ?? '';
+  }
+}
+
+/**
+ * Get merchops users email by department and team.
+ */
+function _merchops_project_get_users_email($department_tid, $team) {
+  $database = \Drupal::database();
+  $query = $database->select('users_field_data', 'u');
+  $query->leftJoin('user__field_merchops_sub_department', 'msd', 'msd.entity_id = u.uid');
+  $query->leftJoin('user__field_merchops_team', 'fmt', 'fmt.entity_id = u.uid');
+  $query->fields('u', ['mail']);
+  $query->condition('msd.field_merchops_sub_department_target_id', $department_tid);
+  $query->condition('fmt.field_merchops_team_value', $team);
+  return $query->execute()->fetchCol();
+}
+
+/**
+ * Build email content for merchops project notification.
+ */
+function _merchops_project_get_email_content(NodeInterface $node) {
+  $base_url = \Drupal::request()->getSchemeAndHttpHost();
+  $url = $node->toUrl()->toString();
+  $title = $node->getTitle();
+  $body = $node->hasField('body') ? strip_tags($node->get('body')->value ?? '') : '';
+
+  return '<!DOCTYPE html><html><head><title>iDestination</title></head><body>'
+    . '<p>' . $title . '</p>'
+    . '<p>' . $body . '</p>'
+    . '<p><a href="' . $base_url . $url . '">Click to view updates</a></p>'
+    . '</body></html>';
+}

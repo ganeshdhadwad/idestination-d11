@@ -1,0 +1,19 @@
+uuid: e65f7218-70ed-4898-bf46-69ecad07cbf0
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - search
+    - system
+_core:
+  default_config_hash: xLG41YbRo2NP-0SgRNTkMzLEuaeibanGXgUTbdIcIIg
+id: anonymous
+label: 'anonymous user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access comments'
+  - 'access content'
+  - 'post comments'
+  - 'search content'

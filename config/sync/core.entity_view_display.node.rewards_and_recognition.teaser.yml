@@ -1,0 +1,34 @@
+uuid: 8fca74ea-79f3-4eb7-a88e-1a8c58ed0d35
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.rewards_and_recognition.body
+    - field.field.node.rewards_and_recognition.comment_node_rewards_and_recog
+    - field.field.node.rewards_and_recognition.field_featured_content_homepage
+    - field.field.node.rewards_and_recognition.field_homepage_title
+    - field.field.node.rewards_and_recognition.field_redirect
+    - field.field.node.rewards_and_recognition.field_rewards_and_recognition_im
+    - field.field.node.rewards_and_recognition.field_rnr_date
+    - node.type.rewards_and_recognition
+  module:
+    - user
+id: node.rewards_and_recognition.teaser
+targetEntityType: node
+bundle: rewards_and_recognition
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  comment_node_rewards_and_recog: true
+  field_featured_content_homepage: true
+  field_homepage_title: true
+  field_redirect: true
+  field_rewards_and_recognition_im: true
+  field_rnr_date: true

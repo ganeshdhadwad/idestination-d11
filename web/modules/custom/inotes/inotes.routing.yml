@@ -1,0 +1,50 @@
+inotes.preview_feedback:
+  path: '/preview_feedback/{uid}'
+  defaults:
+    _controller: '\Drupal\inotes\Controller\InotesController::previewFeedback'
+    _title: 'Preview Feedback'
+  requirements:
+    _access: 'TRUE'
+    uid: \d+
+
+inotes.feedback_form:
+  path: '/feedback_form/{uid}'
+  defaults:
+    _form: '\Drupal\inotes\Form\UsersFeedbackForm'
+    _title: 'Feedback Form'
+  requirements:
+    _access: 'TRUE'
+    uid: \d+
+
+inotes.feedback_preview:
+  path: '/feedback_preview/{uid}'
+  defaults:
+    _controller: '\Drupal\inotes\Controller\InotesController::feedbackPreviewPage'
+    _title: 'Feedback Preview'
+  requirements:
+    _access: 'TRUE'
+    uid: \d+
+
+inotes.view:
+  path: '/inotes_view'
+  defaults:
+    _controller: '\Drupal\inotes\Controller\InotesController::inotesView'
+    _title: 'iNotes View'
+  requirements:
+    _access: 'TRUE'
+
+inotes.download_excel:
+  path: '/download_excel'
+  defaults:
+    _controller: '\Drupal\inotes\Controller\InotesController::downloadExcel'
+    _title: 'Download Excel'
+  requirements:
+    _access: 'TRUE'
+
+inotes.reports:
+  path: '/inotes_reports'
+  defaults:
+    _controller: '\Drupal\inotes\Controller\InotesController::inotesReports'
+    _title: 'iNotes Reports'
+  requirements:
+    _access: 'TRUE'

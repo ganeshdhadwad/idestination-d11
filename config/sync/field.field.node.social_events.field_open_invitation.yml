@@ -1,0 +1,23 @@
+uuid: 683df977-da42-44e4-aa30-96ebaec0037a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_open_invitation
+    - node.type.social_events
+  module:
+    - options
+id: node.social_events.field_open_invitation
+field_name: field_open_invitation
+entity_type: node
+bundle: social_events
+label: 'Guests can invite others?'
+description: ''
+required: true
+translatable: false
+default_value:
+  -
+    value: 'Yes '
+default_value_callback: ''
+settings: {  }
+field_type: list_string
